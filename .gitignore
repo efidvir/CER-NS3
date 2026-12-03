@@ -1,0 +1,8 @@
+**/__pycache__/
+.env
+topologies/*
+!topologies/.gitkeep
+certs/*
+!certs/.gitkeep
+third_party/*.oci.tar
+/*.tar.gz

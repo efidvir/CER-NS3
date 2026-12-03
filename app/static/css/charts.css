@@ -1,0 +1,98 @@
+/* Styles of js/charts.js (DESIGN.md section 7).  Colours come from tokens.css only; series colours are set by the module.
+   Order: frame, legend, plot, marks, small charts, table, floating parts, special modes. */
+/* inline-size containment: the drawing never holds its container wide, so charts shrink inside grids and flex rows */
+.ch-fig { position: relative; margin: 0; min-width: 0; contain: inline-size; color: var(--ink); font: var(--t-s)/1.4 var(--f-ui); text-align: left }
+.ch-fig [hidden], .ch-pop [hidden], .ch-tip[hidden] { display: none !important }
+.ch-fig.busy .ch-plot, .ch-fig.busy .ch-table { opacity: .5; transition: opacity .15s }
+.ch-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; min-height: 26px; padding: 2px 56px 2px 0 }
+.ch-fig.bare .ch-head { padding-right: 0 } .ch-fig.slim .ch-legend { padding-right: 56px; min-height: 24px }
+.ch-title { font: 600 var(--t-m)/1.35 var(--f-head); letter-spacing: .01em; overflow-wrap: anywhere }
+.ch-unit { color: var(--ink-3); font-size: var(--t-xs) }
+.ch-sub { color: var(--ink-2); font-size: var(--t-s) }
+.ch-read { margin-left: auto; font: var(--t-m)/1.35 var(--f-head); font-variant-numeric: tabular-nums; white-space: nowrap }
+.ch-chip + .ch-read { margin-left: 8px }
+.ch-tools { position: absolute; top: 0; right: 0; display: flex; gap: 1px; z-index: 1 }
+.ch-btn { display: grid; place-items: center; width: 26px; height: 24px; padding: 0; border: 1px solid transparent; border-radius: var(--r-s); background: none; color: var(--ink-3); cursor: pointer }
+.ch-btn svg { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round }
+.ch-btn:hover { color: var(--ink); background: var(--panel-3) } .ch-btn[aria-pressed=true] { color: var(--ink); border-color: var(--accent); background: var(--accent-soft) }
+.ch-txt { min-height: 22px; padding: 1px 8px; border: 1px solid var(--line-2); border-radius: var(--r-s); background: var(--panel-2); color: var(--ink); font: var(--t-s)/1.4 var(--f-ui); cursor: pointer }
+.ch-txt:hover:not(:disabled) { border-color: var(--accent-line); background: var(--panel-3) } .ch-txt:disabled { opacity: .45; cursor: default }
+.ch-chip { margin-left: auto; border-color: var(--accent-line); background: var(--accent-soft); font-variant-numeric: tabular-nums; white-space: pre }
+.ch-fig :focus-visible, .ch-pop :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: var(--r-s) }
+.ch-note { margin: 4px 0 0; color: var(--ink-3); font-size: var(--t-xs); max-width: 90ch }
+.ch-empty { display: grid; place-items: center; margin: 0; padding: 12px 16px; border: 1px dashed var(--line-2); border-radius: var(--r-s); color: var(--ink-2); text-align: center; max-width: none; text-wrap: balance }
+.ch-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+
+/* ---------------------------------------------------------------- legend */
+.ch-legend { display: flex; flex-wrap: wrap; gap: 2px 4px; margin: 0 0 4px -6px }
+.ch-leg { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; padding: 1px 6px; border: 0; border-radius: var(--r-s); background: none; color: var(--ink-2); font: var(--t-s)/1.4 var(--f-ui); text-align: left }
+button.ch-leg { cursor: pointer } button.ch-leg:hover { background: var(--panel-3); color: var(--ink) }
+.ch-leg[aria-pressed=false] { opacity: .45 } .ch-leg[aria-pressed=false] .ch-key { filter: grayscale(1) }
+.ch-leg b { color: var(--ink); font: var(--t-s)/1.4 var(--f-head); font-variant-numeric: tabular-nums }
+/* room for the value under the cursor, so that the legend keeps its place */
+.ch-time .ch-now { min-width: 5ch }
+.ch-key { flex: none; display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--c) }
+.ch-key.line { width: 14px; height: 2px; border-radius: 1px } .ch-key.area { height: 8px; border-radius: 0; background: color-mix(in srgb, var(--c) 22%, transparent); border-top: 2px solid var(--c); width: 14px }
+.ch-key.band { width: 14px; border-radius: 1px; background: color-mix(in srgb, var(--c) 45%, transparent) } .ch-key.pale { background: color-mix(in srgb, var(--c) 55%, var(--panel)) }
+.ch-key.circle { border-radius: 50% } .ch-key.square { border-radius: 0; width: 9px; height: 9px } .ch-key.triangle { border-radius: 0; clip-path: polygon(50% 4%, 100% 96%, 0 96%) } .ch-key.diamond { border-radius: 0; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%) }
+.ch-key.ramp { width: 72px } .ch-key.frame { box-shadow: inset 0 0 0 1px var(--ink-3) } .ch-key.hatch { background: repeating-linear-gradient(135deg, var(--ink-3) 0 1px, transparent 1px 3px); border: 1px solid var(--line-2) }
+
+/* ---------------------------------------------------------------- plot */
+.ch-plot { position: relative; min-width: 0; touch-action: pan-y; user-select: none; -webkit-user-select: none }
+.ch-heat .ch-plot { touch-action: auto } .ch-plot:focus-visible { outline-offset: 2px }
+.ch-plot:focus-visible::after { content: attr(data-keys); position: absolute; right: 0; bottom: 100%; max-width: 100%; padding: 2px 8px; border-radius: var(--r-s); background: var(--panel-3); color: var(--ink-2); font-size: var(--t-xs); pointer-events: none; z-index: 2 }
+.ch-plot:focus-visible[data-keys=""]::after { content: none }
+.ch-plot.link { cursor: pointer }
+.ch-fig svg { display: block; overflow: visible } .ch-time svg { cursor: crosshair }
+.ch-fig .ch-over { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 1 }
+.ch-scroll { overflow: hidden auto; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent } .ch-scroll.both { overflow: auto }
+.ch-size { position: relative } .ch-size canvas { position: sticky; left: 0; top: 0; display: block }
+.ch-grid { stroke: var(--grid-2); stroke-width: 1; fill: none; shape-rendering: crispEdges } .ch-vgrid { stroke: var(--grid); stroke-width: 1; fill: none; shape-rendering: crispEdges }
+.ch-base { stroke: var(--line-2); stroke-width: 1; fill: none; shape-rendering: crispEdges }
+.ch-tick { font: 11px var(--f-head); fill: var(--ink-3); font-variant-numeric: tabular-nums } .ch-tick.ui { font-family: var(--f-ui); fill: var(--ink-2) } .ch-tick.dim { opacity: .8 }
+.ch-lab { font: 12px var(--f-ui); fill: var(--ink-2) } .ch-valt { font: 12px var(--f-head); fill: var(--ink); font-variant-numeric: tabular-nums } .ch-valt.sm { font-size: 11px }
+.ch-band { font: 11px var(--f-ui); fill: var(--ink-2); paint-order: stroke; stroke: var(--panel); stroke-width: 3px; stroke-opacity: .85; stroke-linejoin: round } .ch-in { font: 11px var(--f-head) } .ch-in.b { font: 600 12px var(--f-head) }
+
+/* ---------------------------------------------------------------- marks */
+.ch-line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round } .ch-line.thin { stroke-width: 1.5 }
+.ch-area { fill-opacity: .12; stroke: none } .ch-area.band { fill-opacity: .3 }
+.ch-dot { stroke: var(--panel); stroke-width: 2 }
+.ch-flag { stroke-width: 1; opacity: .75; fill: none; shape-rendering: crispEdges } .ch-edge { stroke-width: 2; fill: none }
+.ch-ref { fill: none; stroke: var(--ink-3); stroke-width: 1.2; stroke-dasharray: 5 4 } .ch-nowline { stroke: var(--accent); stroke-width: 1.5; fill: none }
+.ch-cross { stroke: var(--ink-3); stroke-width: 1; fill: none; shape-rendering: crispEdges } .ch-pin { stroke: var(--accent); stroke-width: 1.5; fill: none } .ch-pinhead { fill: var(--accent) }
+.ch-mask { fill: var(--panel) } .ch-pill { fill: var(--panel-3); stroke: var(--line-2) } .ch-pillt { font: 11px var(--f-head); fill: var(--ink); font-variant-numeric: tabular-nums }
+.ch-sel { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1 } .ch-grip { fill: var(--accent) }
+.ch-lane { fill: var(--accent-soft) } .ch-focus { fill: none; stroke: var(--ink); stroke-width: 1.5 }
+.ch-b .pale { fill-opacity: .55 } .ch-plot.pick .ch-b:not(.on) path { opacity: .72 } .ch-row { fill: transparent } .ch-b.on .ch-row { fill: var(--panel-3); fill-opacity: .6 } .ch-b.sel .ch-row { fill: var(--accent-soft) } .ch-b.on .ch-lab { fill: var(--ink) } .ch-b.sel .ch-lab { fill: var(--ink); font-weight: 600 }
+.ch-pt { stroke: var(--panel); stroke-width: 1.5; paint-order: stroke } .ch-pts { fill-opacity: .6 } .ch-hit { stroke: var(--ink); stroke-width: 2 }
+
+/* ---------------------------------------------------------------- small charts */
+.ch-mini .ch-tools { top: -2px; right: -2px; opacity: 0; transition: opacity .12s } .ch-mini:hover .ch-tools, .ch-mini:focus-within .ch-tools { opacity: 1 }
+.ch-mini .ch-btn { width: 20px; height: 16px; background: var(--panel-3) } .ch-mini .ch-head { padding-right: 24px; min-height: 22px }
+.ch-mini .ch-empty { padding: 4px 8px; border: 0; justify-items: start; text-align: left; color: var(--ink-3) }
+.ch-spark, .ch-seg { min-width: 60px } .ch-ring { contain: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px } .ch-ring .ch-head { flex: 1 0 100% } .ch-ring .ch-plot { order: 1; flex: none } .ch-ring .ch-legend { order: 2; flex-direction: column; margin: 0 } .ch-ring .ch-note { order: 3; flex: 1 0 100% }
+.ch-ring .ch-plot { border-radius: 50% } .ch-track { fill: none; stroke-opacity: .2 } .ch-arc { fill: none } .ch-arc.on { stroke-opacity: .8 } .ch-big { font-family: var(--f-head); font-weight: 600; fill: var(--ink) }
+.ch-seg .ch-legend { margin-top: 4px; margin-bottom: 0 } .ch-seg { display: flex; flex-direction: column } .ch-seg .ch-legend { order: 2 } .ch-seg .ch-note { order: 3 } .ch-rest { fill: var(--panel-3) }
+.ch-plot.pick .ch-part:not(.on) { opacity: .6 }
+
+/* ---------------------------------------------------------------- table view */
+.ch-tw { max-height: 340px; overflow: auto; border: 1px solid var(--line); border-radius: var(--r-s); scrollbar-width: thin; scrollbar-color: var(--line-2) transparent }
+.ch-table table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: var(--t-s) }
+.ch-table th { position: sticky; top: 0; padding: 0; background: var(--panel-2); border-bottom: 1px solid var(--line-2); text-align: left; white-space: nowrap }
+.ch-table th button { width: 100%; padding: 5px 10px; border: 0; background: none; color: var(--ink-3); font: 600 var(--t-s)/1.4 var(--f-ui); text-align: left; cursor: pointer } .ch-table th button:hover { color: var(--ink) }
+.ch-table th[aria-sort] button::after { content: " \2193"; color: var(--accent) } .ch-table th[aria-sort=ascending] button::after { content: " \2191" }
+.ch-table td { padding: 4px 10px; border-bottom: 1px solid var(--line); white-space: nowrap } .ch-table tr:last-child td { border-bottom: 0 } .ch-table tbody tr:hover td { background: var(--panel-2) }
+.ch-table .n, .ch-table .n button { text-align: right; font-variant-numeric: tabular-nums } .ch-pages { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-top: 6px; color: var(--ink-2) }
+
+/* ---------------------------------------------------------------- tooltip and floating panel */
+.ch-tip { position: fixed; z-index: 90; max-width: min(420px, calc(100vw - 16px)); padding: 7px 10px; border: 1px solid var(--line-2); border-radius: var(--r-s); background: var(--panel-2); color: var(--ink); box-shadow: var(--shadow); font: var(--t-s)/1.45 var(--f-ui); pointer-events: none }
+.ch-tip-h { color: var(--ink-2); font-size: var(--t-xs); font-variant-numeric: tabular-nums; margin-bottom: 3px; overflow-wrap: anywhere }
+.ch-tip-g { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 1px 8px; align-items: center } .ch-tip-g b { font: 600 var(--t-m)/1.4 var(--f-head); font-variant-numeric: tabular-nums } .ch-tip-g span { color: var(--ink-2); overflow-wrap: anywhere }
+.ch-tip-f { color: var(--ink-2); font-size: var(--t-xs); margin-top: 3px; overflow-wrap: anywhere }
+.ch-pop { position: fixed; z-index: 91; max-width: calc(100vw - 8px); padding: 5px; border: 1px solid var(--line-2); border-radius: var(--r-s); background: var(--panel-2); color: var(--ink); box-shadow: var(--shadow); font: var(--t-s)/1.4 var(--f-ui) }
+.ch-menu { display: grid; min-width: 150px } .ch-menu button { padding: 6px 10px; border: 0; border-radius: 3px; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer } .ch-menu button:hover { background: var(--accent-soft) }
+.ch-panel { display: grid; gap: 6px; padding: 4px; min-width: 240px } .ch-panel .ch-menu { grid-template-columns: repeat(3, auto) } .ch-panel .ch-tw { max-height: 260px }
+
+/* ---------------------------------------------------------------- special modes */
+@media (forced-colors: active) { .ch-key, .ch-fig svg path, .ch-fig svg rect, .ch-fig svg circle { forced-color-adjust: none } }
+@media print { .ch-tools, .ch-tip, .ch-pop { display: none } }

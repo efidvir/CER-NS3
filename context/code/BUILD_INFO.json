@@ -1,0 +1,9 @@
+{
+ "simulator": "simulator v8, public edition",
+ "source_md5": "be8f6cee4e356d940f81d9935d8799c7",
+ "sets": [
+  "generator_orig",
+  "generator_orig_rf",
+  "generator_real"
+ ]
+}

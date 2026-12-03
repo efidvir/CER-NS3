@@ -1,0 +1,77 @@
+/* Colour, type and spacing tokens of the dashboard (DESIGN.md section 7).  Pages and modules use only these.
+   Radio operations console: ink-blue surfaces, thin graticule lines, DIN lettering for headings and figures.
+   --truth --algo --crit --mark were checked together (all pairs, both themes) with the dataviz skill's palette validator;
+   every one of them also has its own shape on the map.  --s1..--s8 are the skill's validated categorical order. */
+/* Bahnschrift sits high in its line; these metrics put its letters on the same line as Segoe UI beside it.  A machine without
+   Bahnschrift takes the next family of --f-head. */
+@font-face { font-family: "Console DIN"; src: local("Bahnschrift Regular"), local("Bahnschrift"); font-weight: 400; ascent-override: 100%; descent-override: 17%; line-gap-override: 0% }
+@font-face { font-family: "Console DIN"; src: local("Bahnschrift SemiBold"); font-weight: 600; ascent-override: 100%; descent-override: 17%; line-gap-override: 0% }
+:root {
+  color-scheme: dark;
+  /* surfaces */
+  --bg: #0a1018; --panel: #10171f; --panel-2: #15202b; --panel-3: #1b2733; --overlay: rgba(6, 10, 15, .72);
+  --line: #223140; --line-2: #31465a; --grid: rgba(125, 160, 195, .07); --grid-2: rgba(125, 160, 195, .13);
+  /* input fields: the edge has at least 3:1 to every surface it stands on */
+  --field: #0a1018; --field-line: #5b7691;
+  /* text */
+  --ink: #e7eef5; --ink-2: #a9b8c7; --ink-3: #8799ab;
+  /* interaction */
+  --accent: #4cc9ee; --accent-ink: #04141b; --accent-soft: rgba(76, 201, 238, .13); --accent-line: rgba(76, 201, 238, .45);
+  /* meaning (map and charts); the -ink colours are for text; alarm severities: --crit --major --minor --sev-warning, and --sev-none without a severity.  --minor is lemon, and so is --warn: amber belongs to --truth alone */
+  --truth: #c99013; --truth-ink: #f0bb4c; --truth-soft: rgba(201, 144, 19, .16);
+  --affected: #a9812f;
+  --algo: #8470ec; --algo-ink: #b3a5ff; --algo-soft: rgba(132, 112, 236, .18);
+  --mark: #30a6cc;
+  --crit: #e6454c; --crit-ink: #f4777c; --major: #f18a59; --minor: #dfe35a; --sev-warning: #7d8fa1; --sev-none: #30a6cc; --crit-soft: rgba(230, 69, 76, .16);
+  --warn: #dfe35a; --warn-soft: rgba(223, 227, 90, .12); --ok: #3fc472; --ok-soft: rgba(53, 184, 102, .14);
+  --info: #7d8fa1;
+  /* network */
+  --net-node: #7f9bb5; --net-core: #cfe3f5; --net-link: #3d566d; --net-link-2: #5d7d9a; --net-leased: #587a6d; --net-down: #e6454c;
+  --net-tree: #4a7f96;
+  --map-water: #0a1018; --map-land: #0f1822; --map-coast: #2b4256; --map-border: #24384a; --map-label: #6c8298; --map-river: #15293a;
+  /* chart series: fixed order, never cycled */
+  --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23; --s7: #9887ef; --s8: #eb6263;
+  --other: #5b6b7b;
+  /* one-hue ramp for magnitude, low to high on this surface; q2 to q6 pass the validator's ordinal checks in both themes */
+  --q0: #14212d; --q1: #123b5e; --q2: #145287; --q3: #1b6cb4; --q4: #338ced; --q5: #6aabf1; --q6: #a9cff9;
+  /* diverging: blue - neutral - red */
+  --dn: #338ced; --d0: #2b333b; --dp: #e6454c;
+  /* time bands behind charts */
+  --band-fault: rgba(201, 144, 19, .16); --band-onset: rgba(230, 69, 76, .14); --band-window: rgba(76, 201, 238, .08);
+  --band-base: rgba(125, 160, 195, .07);
+  --shadow: 0 10px 34px rgba(0, 0, 0, .45);
+  --glow: 0 0 0 1px var(--accent-line), 0 0 18px rgba(76, 201, 238, .22);
+  /* type: local faces only, the container works offline */
+  --f-ui: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --f-head: "Console DIN", Bahnschrift, "DIN Alternate", "Roboto Condensed", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "Cascadia Mono", "Cascadia Code", Consolas, ui-monospace, "SF Mono", Menlo, monospace;
+  --t-xs: 11px; --t-s: 12px; --t-m: 13px; --t-l: 15px; --t-xl: 19px; --t-2xl: 26px; --t-3xl: 38px;
+  --r-s: 4px; --r-m: 7px; --r-l: 10px;
+  --g-1: 4px; --g-2: 8px; --g-3: 12px; --g-4: 16px; --g-5: 24px;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #eef2f6; --panel: #ffffff; --panel-2: #f5f8fb; --panel-3: #e9eff5; --overlay: rgba(28, 40, 54, .42);
+  --line: #d3dde6; --line-2: #b3c2d0; --grid: rgba(40, 80, 120, .07); --grid-2: rgba(40, 80, 120, .13);
+  --field: #ffffff; --field-line: #74889c;
+  --ink: #152231; --ink-2: #43546a; --ink-3: #5c6d82;
+  --accent: #0a7396; --accent-ink: #ffffff; --accent-soft: rgba(10, 134, 173, .11); --accent-line: rgba(10, 134, 173, .5);
+  --truth: #bf8400; --truth-ink: #7d5600; --truth-soft: rgba(201, 139, 0, .15);
+  --affected: #a37a1f;
+  --algo: #5b3fd6; --algo-ink: #4a31b8; --algo-soft: rgba(91, 63, 214, .12);
+  --mark: #0a86ad;
+  --crit: #a8122f; --crit-ink: #a8122f; --major: #d94400; --minor: #7a7300; --sev-warning: #5c6d82; --sev-none: #0a86ad; --crit-soft: rgba(200, 38, 63, .11);
+  --warn: #6c6700; --warn-soft: rgba(190, 180, 0, .16); --ok: #0f6d33; --ok-soft: rgba(20, 122, 59, .12);
+  --info: #5c6d82;
+  --net-node: #55728c; --net-core: #152f47; --net-link: #9fb3c5; --net-link-2: #6d879e; --net-leased: #5f8a74; --net-down: #a8122f;
+  --net-tree: #3f8fa8;
+  --map-water: #dbe6ef; --map-land: #f7f9fb; --map-coast: #8ea6ba; --map-border: #c0cdd9; --map-label: #5f7488; --map-river: #c5d8e7;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; --s6: #008a17; --s7: #6a4ce2; --s8: #ec4647;
+  --other: #93a2b1;
+  --q0: #eef3f8; --q1: #cce3fd; --q2: #86b7ee; --q3: #5c9fea; --q4: #2c7fdd; --q5: #1b5fb4; --q6: #0e3d7e;
+  --dn: #257de0; --d0: #e4e8ec; --dp: #c8263f;
+  --band-fault: rgba(201, 139, 0, .17); --band-onset: rgba(200, 38, 63, .13); --band-window: rgba(10, 134, 173, .08);
+  --band-base: rgba(40, 80, 120, .06);
+  --shadow: 0 10px 30px rgba(28, 45, 66, .18);
+  --glow: 0 0 0 1px var(--accent-line), 0 0 14px rgba(10, 134, 173, .18);
+}

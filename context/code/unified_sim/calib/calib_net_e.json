@@ -1,0 +1,1561 @@
+{
+ "population": "net_e",
+ "schema": "calibration file of the simulator",
+ "method_version": "1.0",
+ "link": {
+  "rsl_nominal_dbm": {
+   "p10": -48.0,
+   "p25": -44.0,
+   "p50": -39.0,
+   "p75": -36.0,
+   "p90": -34.0,
+   "mean": -40.498
+  },
+  "tsl_dbm": {
+   "p10": 12.0,
+   "p25": 17.0,
+   "p50": 17.0,
+   "p75": 21.0,
+   "p90": 22.0,
+   "mean": 17.762
+  },
+  "mse_nominal_db": {
+   "p10": -46.25,
+   "p25": -45.0,
+   "p50": -43.4,
+   "p75": -41.9,
+   "p90": -40.55,
+   "mean": -43.132
+  },
+  "xpi_nominal_db": {
+   "p10": 28.5,
+   "p25": 31.25,
+   "p50": 34.5,
+   "p75": 38.0,
+   "p90": 41.0,
+   "mean": 36.147
+  },
+  "xpic_share": 0.727,
+  "carriers_hist": {
+   "1": 0.4264,
+   "2": 0.3804,
+   "3": 0.0031,
+   "4": 0.1902
+  },
+  "length_km": {
+   "p10": 1.643,
+   "p25": 2.528,
+   "p50": 4.045,
+   "p75": 7.094,
+   "p90": 13.128,
+   "mean": 6.166
+  },
+  "xpic_share_inventory": 0.0,
+  "protection_hist": {
+   "1+0": 0.4264,
+   "2+0": 0.3804,
+   "3+0": 0.0031,
+   "4+0": 0.1902
+  },
+  "device_type_hist": {
+   "IP-20G": 0.3742,
+   "IP-20N": 0.6258
+  },
+  "device_profiles": {
+   "by_device": {
+    "IP-20G": {
+     "band_center_mhz": {
+      "15000": 15100.0,
+      "18000": 18200.0,
+      "23000": 22200.0,
+      "38000": 37600.0,
+      "6000": 6500.0,
+      "7000": 6800.0,
+      "8000": 7800.0
+     },
+     "bw_by": {
+      "multi|leaf": {
+       "14.0": 0.03125,
+       "28.0": 0.03125,
+       "56.0": 0.9375
+      },
+      "multi|trunk": {
+       "28.0": 0.04,
+       "56.0": 0.96
+      },
+      "single|leaf": {
+       "14.0": 0.04255,
+       "28.0": 0.38298,
+       "56.0": 0.14894,
+       "7.0": 0.42553
+      },
+      "single|trunk": {
+       "28.0": 0.55556,
+       "56.0": 0.44444
+      }
+     },
+     "config": {
+      "1|0|1+0": 0.47321,
+      "1|1|1+0": 0.02679,
+      "2|0|2+0": 0.01786,
+      "2|1|2+0": 0.48214
+     },
+     "config_min_links": 2,
+     "freq_by_class": {
+      "leaf|long": {
+       "15000": 0.35897,
+       "18000": 0.20513,
+       "23000": 0.07692,
+       "38000": 0.15385,
+       "6000": 0.02564,
+       "7000": 0.02564,
+       "8000": 0.15385
+      },
+      "leaf|short": {
+       "15000": 0.075,
+       "18000": 0.325,
+       "23000": 0.275,
+       "38000": 0.325
+      },
+      "trunk|long": {
+       "15000": 0.0625,
+       "18000": 0.0625,
+       "6000": 0.0625,
+       "7000": 0.125,
+       "8000": 0.6875
+      },
+      "trunk|short": {
+       "15000": 0.16667,
+       "18000": 0.61111,
+       "23000": 0.16667,
+       "38000": 0.05556
+      }
+     },
+     "max_profile_by_pos": {
+      "leaf": {
+       "0": 0.05405,
+       "1": 0.06306,
+       "2": 0.04505,
+       "3": 0.16216,
+       "4": 0.51351,
+       "5": 0.15315,
+       "6": 0.00901
+      },
+      "trunk": {
+       "0": 0.01695,
+       "2": 0.0339,
+       "3": 0.08475,
+       "4": 0.72881,
+       "5": 0.10169,
+       "6": 0.0339
+      }
+     },
+     "tx_dbm_q": {
+      "p10": 18.0,
+      "p25": 20.0,
+      "p50": 21.0,
+      "p75": 22.0,
+      "p90": 24.0
+     }
+    },
+    "IP-20N": {
+     "band_center_mhz": {
+      "18000": 18900.0,
+      "23000": 22200.0,
+      "6000": 6200.0,
+      "7000": 6900.0,
+      "8000": 8000.0
+     },
+     "bw_by": {
+      "multi|leaf": {
+       "28.0": 0.7037,
+       "56.0": 0.2963
+      },
+      "multi|trunk": {
+       "28.0": 0.84375,
+       "56.0": 0.15625
+      },
+      "single|trunk": {
+       "28.0": 1.0
+      }
+     },
+     "config": {
+      "2|0|2+0": 0.375,
+      "2|1|2+0": 0.03571,
+      "3|0|3+0": 0.16071,
+      "3|1|3+0": 0.05357,
+      "4|0|4+0": 0.16071,
+      "4|1|4+0": 0.125,
+      "5|0|5+0": 0.05357,
+      "6|0|6+0": 0.03571
+     },
+     "config_min_links": 2,
+     "freq_by_class": {
+      "leaf|long": {
+       "6000": 0.4,
+       "7000": 0.15,
+       "8000": 0.45
+      },
+      "leaf|short": {
+       "18000": 0.57143,
+       "23000": 0.42857
+      },
+      "trunk|long": {
+       "6000": 0.5625,
+       "7000": 0.15625,
+       "8000": 0.28125
+      },
+      "trunk|short": {
+       "18000": 1.0
+      }
+     },
+     "max_profile_by_pos": {
+      "leaf": {
+       "3": 0.09524,
+       "4": 0.17857,
+       "6": 0.14286,
+       "7": 0.02381,
+       "8": 0.55952
+      },
+      "trunk": {
+       "4": 0.03738,
+       "5": 0.1215,
+       "6": 0.1028,
+       "7": 0.02804,
+       "8": 0.71028
+      }
+     },
+     "tx_dbm_q": null
+    }
+   },
+   "device": {
+    "IP-20N": 0.6258,
+    "IP-20G": 0.3742
+   },
+   "far_device": {
+    "IP-20G": {
+     "IP-20G": 1.0
+    },
+    "IP-20N": {
+     "IP-20N": 1.0
+    }
+   },
+   "length_split_km": 4.045,
+   "radio_ports": {
+    "IP-10": 3,
+    "IP-20A": 2,
+    "IP-20C": 2,
+    "IP-20G": 2,
+    "IP-20GX": 1,
+    "IP-20N": 8,
+    "IP-20S": 1,
+    "IP-50E": 1
+   },
+   "unit": "logical link; device = A end"
+  },
+  "freq_mhz_hist": {
+   "6000": 0.1504,
+   "7000": 0.0656,
+   "8000": 0.2704,
+   "13000": 0.0016,
+   "15000": 0.0432,
+   "16000": 0.0016,
+   "18000": 0.0944,
+   "19000": 0.1216,
+   "20000": 0.0032,
+   "22000": 0.072,
+   "23000": 0.0464,
+   "25000": 0.0016,
+   "26000": 0.0032,
+   "37000": 0.0608,
+   "38000": 0.0512,
+   "39000": 0.0128
+  },
+  "bandwidth_mhz_hist": {
+   "7": 0.064,
+   "14": 0.008,
+   "28": 0.3568,
+   "56": 0.5712
+  },
+  "planned_rx_dbm": {
+   "p10": -45.077,
+   "p25": -42.262,
+   "p50": -38.26,
+   "p75": -33.648,
+   "p90": -26.384,
+   "mean": -36.983
+  },
+  "planned_tx_dbm": {
+   "p10": 16.0,
+   "p25": 20.0,
+   "p50": 20.0,
+   "p75": 24.0,
+   "p90": 26.0,
+   "mean": 20.963
+  }
+ },
+ "acm": {
+  "bandwidth_join_share_of_rows": 1.0,
+  "profiles": [
+   {
+    "profile": 0,
+    "bitrate_mbps": 9.547,
+    "bitrate_p10": 9.547,
+    "bitrate_p90": 40.978
+   },
+   {
+    "profile": 1,
+    "bitrate_mbps": 57.37,
+    "bitrate_p10": 13.707,
+    "bitrate_p90": 122.837
+   },
+   {
+    "profile": 2,
+    "bitrate_mbps": 19.121,
+    "bitrate_p10": 19.121,
+    "bitrate_p90": 171.642
+   },
+   {
+    "profile": 3,
+    "bitrate_mbps": 219.082,
+    "bitrate_p10": 108.377,
+    "bitrate_p90": 230.251
+   },
+   {
+    "profile": 4,
+    "bitrate_mbps": 268.771,
+    "bitrate_p10": 263.264,
+    "bitrate_p90": 276.686
+   },
+   {
+    "profile": 5,
+    "bitrate_mbps": 169.562,
+    "bitrate_p10": 156.633,
+    "bitrate_p90": 334.304
+   },
+   {
+    "profile": 6,
+    "bitrate_mbps": 363.554,
+    "bitrate_p10": 173.888,
+    "bitrate_p90": 393.553
+   },
+   {
+    "profile": 7,
+    "bitrate_mbps": 394.665,
+    "bitrate_p10": 200.968,
+    "bitrate_p90": 423.211
+   },
+   {
+    "profile": 8,
+    "bitrate_mbps": 224.704,
+    "bitrate_p10": 224.704,
+    "bitrate_p90": 224.704
+   },
+   {
+    "profile": 10,
+    "bitrate_mbps": 529.505,
+    "bitrate_p10": 529.505,
+    "bitrate_p90": 529.505
+   }
+  ],
+  "share_bins_profile_change": 0.00589,
+  "share_bins_profile_change_per_link": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 7e-05,
+   "p75": 0.00074,
+   "p90": 0.00975,
+   "mean": 0.00581
+  },
+  "max_profile_hist": {
+   "0": 0.0378,
+   "1": 0.0148,
+   "2": 0.0213,
+   "3": 0.2841,
+   "4": 0.2611,
+   "5": 0.0706,
+   "6": 0.046,
+   "7": 0.0279,
+   "8": 0.2069,
+   "10": 0.0296
+  },
+  "profiles_by_bandwidth_mhz": {
+   "7": [
+    {
+     "profile": 0,
+     "bitrate_mbps": 9.547
+    },
+    {
+     "profile": 1,
+     "bitrate_mbps": 13.707
+    },
+    {
+     "profile": 2,
+     "bitrate_mbps": 19.121
+    },
+    {
+     "profile": 3,
+     "bitrate_mbps": 25.197
+    },
+    {
+     "profile": 4,
+     "bitrate_mbps": 30.898
+    }
+   ],
+   "14": [
+    {
+     "profile": 0,
+     "bitrate_mbps": 20.386
+    },
+    {
+     "profile": 1,
+     "bitrate_mbps": 30.198
+    },
+    {
+     "profile": 3,
+     "bitrate_mbps": 53.87
+    },
+    {
+     "profile": 4,
+     "bitrate_mbps": 65.976
+    }
+   ],
+   "28": [
+    {
+     "profile": 0,
+     "bitrate_mbps": 40.978
+    },
+    {
+     "profile": 1,
+     "bitrate_mbps": 57.37
+    },
+    {
+     "profile": 2,
+     "bitrate_mbps": 82.635
+    },
+    {
+     "profile": 3,
+     "bitrate_mbps": 114.825
+    },
+    {
+     "profile": 4,
+     "bitrate_mbps": 141.114
+    },
+    {
+     "profile": 5,
+     "bitrate_mbps": 156.633
+    },
+    {
+     "profile": 6,
+     "bitrate_mbps": 173.888
+    },
+    {
+     "profile": 7,
+     "bitrate_mbps": 200.968
+    },
+    {
+     "profile": 8,
+     "bitrate_mbps": 224.704
+    }
+   ],
+   "56": [
+    {
+     "profile": 0,
+     "bitrate_mbps": 81.178
+    },
+    {
+     "profile": 1,
+     "bitrate_mbps": 122.837
+    },
+    {
+     "profile": 2,
+     "bitrate_mbps": 171.642
+    },
+    {
+     "profile": 3,
+     "bitrate_mbps": 219.082
+    },
+    {
+     "profile": 4,
+     "bitrate_mbps": 268.771
+    },
+    {
+     "profile": 5,
+     "bitrate_mbps": 324.634
+    },
+    {
+     "profile": 6,
+     "bitrate_mbps": 363.554
+    },
+    {
+     "profile": 7,
+     "bitrate_mbps": 402.861
+    },
+    {
+     "profile": 10,
+     "bitrate_mbps": 529.505
+    }
+   ]
+  }
+ },
+ "mse_vs_depth": [
+  [
+   1.0,
+   -43.1
+  ],
+  [
+   3.0,
+   -42.7
+  ],
+  [
+   5.0,
+   -41.6
+  ],
+  [
+   7.0,
+   -41.1
+  ],
+  [
+   9.0,
+   -40.2
+  ],
+  [
+   11.0,
+   -39.6
+  ],
+  [
+   13.0,
+   -39.0
+  ],
+  [
+   15.0,
+   -37.6
+  ],
+  [
+   17.0,
+   -35.6
+  ],
+  [
+   19.0,
+   -34.0
+  ],
+  [
+   21.0,
+   -32.2
+  ],
+  [
+   23.0,
+   -30.6
+  ],
+  [
+   25.0,
+   -27.0
+  ],
+  [
+   27.0,
+   -27.5
+  ],
+  [
+   29.0,
+   -26.4
+  ],
+  [
+   31.0,
+   -24.6
+  ],
+  [
+   33.0,
+   -23.3
+  ],
+  [
+   35.0,
+   -21.1
+  ],
+  [
+   37.0,
+   -19.6
+  ],
+  [
+   39.0,
+   -17.6
+  ],
+  [
+   41.0,
+   -16.1
+  ],
+  [
+   43.0,
+   -14.0
+  ]
+ ],
+ "wander": {
+  "sigma_db": 0.75,
+  "sigma_db_per_link": {
+   "p10": 0.393,
+   "p25": 0.596,
+   "p50": 0.75,
+   "p75": 0.929,
+   "p90": 1.169,
+   "mean": 0.798
+  },
+  "tau_s": 7585.0,
+  "tau_s_per_link": {
+   "p10": 2235.0,
+   "p25": 3508.0,
+   "p50": 7585.0,
+   "p75": 12917.0,
+   "p90": 21800.0,
+   "mean": 10631.0,
+   "max_lag_s": 604800
+  },
+  "fast_sigma_db": 0.212,
+  "intra_bin_range_db": {
+   "p10": 0.0,
+   "p50": 1.0,
+   "p90": 3.0,
+   "p99": 7.0,
+   "mean": 1.36
+  },
+  "bin_to_bin_step_sd_db": 0.535,
+  "diurnal_db_by_hour": [
+   -0.11,
+   -0.113,
+   -0.173,
+   -0.209,
+   -0.235,
+   -0.193,
+   -0.136,
+   -0.003,
+   0.058,
+   0.053,
+   0.086,
+   0.111,
+   0.097,
+   0.171,
+   0.132,
+   0.166,
+   0.148,
+   0.129,
+   0.131,
+   0.076,
+   -0.017,
+   -0.017,
+   -0.039,
+   -0.113
+  ],
+  "hour_clock": "hour of PM_TIMESTAMP_NE minus 15 min"
+ },
+ "fades": {
+  "threshold_db": 10.0,
+  "rate_per_link_day": 0.70848,
+  "rate_per_link_day_ge20db": 0.21977,
+  "rate_per_link_day_per_link": {
+   "p10": 0.0,
+   "p25": 0.14286,
+   "p50": 0.43902,
+   "p75": 1.0,
+   "p90": 1.4307,
+   "mean": 0.73483
+  },
+  "depth_db": {
+   "p10": 10.0,
+   "p25": 11.0,
+   "p50": 14.0,
+   "p75": 22.0,
+   "p90": 32.0,
+   "p99": 43.0,
+   "mean": 17.66
+  },
+  "duration_min": {
+   "p10": 15.0,
+   "p25": 15.0,
+   "p50": 15.0,
+   "p75": 45.0,
+   "p90": 60.0,
+   "p99": 165.0,
+   "mean": 33.6
+  }
+ },
+ "g826": {
+  "es_gt0_share": 0.01654,
+  "ses_gt0_share": 3.6e-05,
+  "uas_gt0_share": 0.014717,
+  "bbe_gt0_share": 0.016213,
+  "es_given_depth": [
+   [
+    1.0,
+    0.00947
+   ],
+   [
+    3.0,
+    0.01707
+   ],
+   [
+    5.0,
+    0.02926
+   ],
+   [
+    7.0,
+    0.03207
+   ],
+   [
+    9.0,
+    0.03232
+   ],
+   [
+    11.0,
+    0.03723
+   ],
+   [
+    13.0,
+    0.05201
+   ],
+   [
+    15.0,
+    0.08456
+   ],
+   [
+    17.0,
+    0.10479
+   ],
+   [
+    19.0,
+    0.11279
+   ],
+   [
+    21.0,
+    0.17549
+   ],
+   [
+    23.0,
+    0.26511
+   ],
+   [
+    25.0,
+    0.31783
+   ],
+   [
+    27.0,
+    0.16224
+   ],
+   [
+    29.0,
+    0.19286
+   ],
+   [
+    31.0,
+    0.21107
+   ],
+   [
+    33.0,
+    0.26601
+   ],
+   [
+    35.0,
+    0.20312
+   ],
+   [
+    37.0,
+    0.15672
+   ],
+   [
+    39.0,
+    0.20792
+   ],
+   [
+    41.0,
+    0.16667
+   ],
+   [
+    43.0,
+    0.21053
+   ]
+  ],
+  "uas_given_depth": [
+   [
+    1.0,
+    0.00475
+   ],
+   [
+    3.0,
+    0.00903
+   ],
+   [
+    5.0,
+    0.01601
+   ],
+   [
+    7.0,
+    0.02552
+   ],
+   [
+    9.0,
+    0.01711
+   ],
+   [
+    11.0,
+    0.01818
+   ],
+   [
+    13.0,
+    0.01479
+   ],
+   [
+    15.0,
+    0.01149
+   ],
+   [
+    17.0,
+    0.01497
+   ],
+   [
+    19.0,
+    0.00138
+   ],
+   [
+    21.0,
+    0.00303
+   ],
+   [
+    23.0,
+    0.02534
+   ],
+   [
+    25.0,
+    0.00775
+   ],
+   [
+    27.0,
+    0.00885
+   ],
+   [
+    29.0,
+    0.04643
+   ],
+   [
+    31.0,
+    0.05882
+   ],
+   [
+    33.0,
+    0.05911
+   ],
+   [
+    35.0,
+    0.05208
+   ],
+   [
+    37.0,
+    0.06716
+   ],
+   [
+    39.0,
+    0.08911
+   ],
+   [
+    41.0,
+    0.06667
+   ],
+   [
+    43.0,
+    0.11842
+   ]
+  ],
+  "uas_gt0_share_when_rsl_sentinel": 0.6867,
+  "rsl_sentinel_bin_share": 0.011301,
+  "mse_unlocked_share_given_depth": [
+   [
+    1.0,
+    0.0036
+   ],
+   [
+    3.0,
+    0.0085
+   ],
+   [
+    5.0,
+    0.016
+   ],
+   [
+    7.0,
+    0.0256
+   ],
+   [
+    9.0,
+    0.0171
+   ],
+   [
+    11.0,
+    0.0185
+   ],
+   [
+    13.0,
+    0.0153
+   ],
+   [
+    15.0,
+    0.0107
+   ],
+   [
+    17.0,
+    0.015
+   ],
+   [
+    19.0,
+    0.0041
+   ],
+   [
+    21.0,
+    0.0076
+   ],
+   [
+    23.0,
+    0.037
+   ],
+   [
+    25.0,
+    0.0349
+   ],
+   [
+    27.0,
+    0.0354
+   ],
+   [
+    29.0,
+    0.0679
+   ],
+   [
+    31.0,
+    0.09
+   ],
+   [
+    33.0,
+    0.1084
+   ],
+   [
+    35.0,
+    0.0729
+   ],
+   [
+    37.0,
+    0.097
+   ],
+   [
+    39.0,
+    0.0792
+   ],
+   [
+    41.0,
+    0.05
+   ],
+   [
+    43.0,
+    0.0789
+   ]
+  ],
+  "es_s_when_gt0": {
+   "p10": 1.0,
+   "p25": 1.0,
+   "p50": 2.0,
+   "p75": 11.0,
+   "p90": 73.0,
+   "mean": 29.1
+  },
+  "uas_s_when_gt0": {
+   "p10": 900.0,
+   "p25": 900.0,
+   "p50": 900.0,
+   "p75": 900.0,
+   "p90": 900.0,
+   "mean": 843.4
+  }
+ },
+ "pm_gaps": {
+  "missing_share": 0.00569,
+  "run_bins": {
+   "p10": 1.0,
+   "p25": 4.0,
+   "p50": 6.0,
+   "p75": 14.0,
+   "p90": 44.0,
+   "p99": 71.2,
+   "mean": 12.7,
+   "max": 109
+  },
+  "network_gap_share": 0.0,
+  "network_gap_timestamp_share": 0.0,
+  "network_gap_run_bins": {},
+  "incomplete_integrity_flag_share": 0.26608
+ },
+ "eth": {
+  "util_avg_pct": {
+   "p10": 0.0,
+   "p25": 1.0,
+   "p50": 2.0,
+   "p75": 7.0,
+   "p90": 16.0,
+   "p99": 46.0,
+   "mean": 5.81
+  },
+  "util_avg_pct_per_link_median": {
+   "p10": 0.0,
+   "p25": 1.0,
+   "p50": 2.0,
+   "p75": 8.0,
+   "p90": 14.0,
+   "mean": 5.81
+  },
+  "diurnal_by_hour": [
+   0.854,
+   0.5533,
+   0.3891,
+   0.3045,
+   0.2573,
+   0.3141,
+   0.5184,
+   0.7793,
+   0.9173,
+   0.9968,
+   1.0562,
+   1.0811,
+   1.1354,
+   1.1878,
+   1.2525,
+   1.287,
+   1.3155,
+   1.3426,
+   1.3482,
+   1.4647,
+   1.5311,
+   1.5164,
+   1.4276,
+   1.1719
+  ],
+  "weekend_factor": 1.2455,
+  "peak_to_avg_util_ratio": {
+   "p10": 1.37,
+   "p50": 2.0,
+   "p90": 4.0,
+   "mean": 2.467
+  },
+  "capacity_avg_mbps": {
+   "p10": 2.0,
+   "p25": 3.0,
+   "p50": 9.0,
+   "p75": 34.0,
+   "p90": 70.0,
+   "mean": 26.5
+  },
+  "diurnal_definition": "mean AU in hour h divided by overall mean AU",
+  "hour_clock": "hour/weekday of PM_TIMESTAMP_NE minus 15 min"
+ },
+ "alarms": {
+  "rate_per_ne_day_by_key": {
+   "1727": 16.424574,
+   "1610": 15.272202,
+   "1501": 7.609793,
+   "603": 1.910888,
+   "401": 1.166058,
+   "1703": 0.246046,
+   "40000": 0.190693,
+   "1756": 0.148418,
+   "1735": 0.081813,
+   "1721": 0.033455,
+   "32000": 0.007603
+  },
+  "duration_s_by_key": {
+   "1610": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 6.0,
+     "p50": 6.0,
+     "p90": 8.0,
+     "p99": 767.4,
+     "mean": 74.9
+    }
+   },
+   "401": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 2.0,
+     "p50": 6.0,
+     "p90": 110.0,
+     "p99": 4128.5,
+     "mean": 350.0
+    }
+   },
+   "1727": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 5.0,
+     "p50": 5.0,
+     "p90": 5.0,
+     "p99": 270.0,
+     "mean": 46.8
+    }
+   },
+   "1501": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 6.0,
+     "p50": 6.0,
+     "p90": 6.0,
+     "p99": 84.0,
+     "mean": 11.0
+    }
+   },
+   "1721": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 11.8,
+     "p50": 20.0,
+     "p90": 50.0,
+     "p99": 671.1,
+     "mean": 47.8
+    }
+   },
+   "1735": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 1.0,
+     "p50": 1.0,
+     "p90": 1.0,
+     "p99": 104.3,
+     "mean": 4.6
+    }
+   },
+   "603": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 1.0,
+     "p50": 1.0,
+     "p90": 5.0,
+     "p99": 125.0,
+     "mean": 5.1
+    }
+   },
+   "40000": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 27.6,
+     "p50": 165.0,
+     "p90": 10309.4,
+     "p99": 59493.2,
+     "mean": 3496.1
+    }
+   },
+   "1703": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 7.0,
+     "p50": 27.0,
+     "p90": 294.4,
+     "p99": 119903.3,
+     "mean": 4388.4
+    }
+   },
+   "1756": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 15.0,
+     "p50": 63.0,
+     "p90": 8744.0,
+     "p99": 63363.1,
+     "mean": 3278.7
+    }
+   },
+   "32000": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 96.0,
+     "p50": 96.0,
+     "p90": 105.0,
+     "p99": 605.1,
+     "mean": 124.8
+    }
+   }
+  },
+  "key_description": {
+   "1610": "Radio Receive Signal Level is below the configured threshold",
+   "401": "Loss of Carrier",
+   "1727": "RFU RX level out of range",
+   "1501": "Remote communication failure",
+   "1721": "RFU reset",
+   "1735": "RFU TX Mute",
+   "603": "Radio loss of frame",
+   "40000": "LOST CONTACT",
+   "1703": "RFU communication failure",
+   "1756": "Extreme Temperature",
+   "32000": "Under voltage"
+  },
+  "key_convention": "ALARM_ID string; LOST CONTACT = 40000; 'noid:<description>' when ALARM_ID is absent",
+  "device_share_by_key": {
+   "eth_loss_of_carrier": {
+    "IP-20G": 0.22979,
+    "IP-20N": 0.77021
+   },
+   "lost_contact": {
+    "IP-20G": 0.76715,
+    "IP-20N": 0.23285
+   },
+   "power_under_voltage": {
+    "IP-20G": 0.04,
+    "IP-20N": 0.96
+   },
+   "radio_lof": {
+    "IP-20G": 0.02037,
+    "IP-20N": 0.97963
+   },
+   "remote_comm_failure": {
+    "IP-20G": 0.08165,
+    "IP-20N": 0.91835
+   },
+   "rfu_comm_failure": {
+    "IP-20G": 0.14586,
+    "IP-20N": 0.85414
+   },
+   "rfu_reset": {
+    "IP-20G": 0.00909,
+    "IP-20N": 0.99091
+   },
+   "rfu_tx_mute": {
+    "IP-20G": 0.05576,
+    "IP-20N": 0.94424
+   },
+   "rsl_below_threshold": {
+    "IP-20G": 0.16212,
+    "IP-20N": 0.83788
+   },
+   "rsl_out_of_range": {
+    "IP-20G": 0.60397,
+    "IP-20N": 0.39603
+   },
+   "temperature_extreme": {
+    "IP-20G": 0.79508,
+    "IP-20N": 0.20492
+   }
+  },
+  "ems_minus_ne_s": {
+   "raise": {
+    "p50": 4.0,
+    "p90": 6.0,
+    "p99": 7.0
+   },
+   "clear": {
+    "p50": 0.0,
+    "p90": 4.0,
+    "p99": 9.0
+   }
+  }
+ },
+ "propagation": {
+  "poll_delay_s_per_hop": {
+   "1": {
+    "p10": 3.0,
+    "p50": 17.0,
+    "p90": 28.0,
+    "mean": 16.0
+   },
+   "2": {
+    "p10": 7.0,
+    "p50": 14.0,
+    "p90": 24.0,
+    "mean": 15.0
+   },
+   "3": {
+    "p10": 4.0,
+    "p50": 12.0,
+    "p90": 20.0,
+    "mean": 12.0
+   },
+   "4": {
+    "p10": 10.0,
+    "p50": 15.0,
+    "p90": 67.0,
+    "mean": 32.0
+   },
+   "5": {
+    "p10": 31.0,
+    "p50": 69.0,
+    "p90": 83.0,
+    "mean": 60.0
+   },
+   "6": {
+    "p10": 59.0,
+    "p50": 82.0,
+    "p90": 98.0,
+    "mean": 80.0
+   }
+  },
+  "poll_delay_s_per_hop_all_lc_bursts": {
+   "1": {
+    "p10": 4.0,
+    "p50": 16.0,
+    "p90": 28.0,
+    "mean": 16.0
+   },
+   "2": {
+    "p10": 5.0,
+    "p50": 15.0,
+    "p90": 30.0,
+    "mean": 23.0
+   },
+   "3": {
+    "p10": 3.0,
+    "p50": 14.0,
+    "p90": 151.0,
+    "mean": 52.0
+   },
+   "4": {
+    "p10": 9.0,
+    "p50": 104.0,
+    "p90": 143.0,
+    "mean": 91.0
+   },
+   "5": {
+    "p10": 15.0,
+    "p50": 79.0,
+    "p90": 149.0,
+    "mean": 87.0
+   },
+   "6": {
+    "p10": 16.0,
+    "p50": 74.0,
+    "p90": 139.0,
+    "mean": 78.0
+   }
+  },
+  "mgmt_outage_min": {
+   "p10": 0.46,
+   "p25": 0.74,
+   "p50": 2.75,
+   "p75": 12.19,
+   "p90": 171.82,
+   "p99": 991.55,
+   "mean": 58.27
+  },
+  "lc_burst": {
+   "onset_spread_s": {
+    "p10": 20.0,
+    "p50": 81.0,
+    "p90": 150.0,
+    "mean": 82.0
+   },
+   "size_ne": {
+    "p50": 5.0,
+    "p90": 14.4,
+    "mean": 7.0,
+    "max": 23
+   },
+   "duration_to_last_clear_min": {
+    "p10": 7.9,
+    "p50": 18.3,
+    "p90": 446.8,
+    "mean": 163.2
+   },
+   "lcc_frac": {
+    "p50": 0.667,
+    "mean": 0.697
+   }
+  },
+  "rf_lof_to_lc_by_hop": {
+   "0": {
+    "hit_share": 0.0406,
+    "baseline_hit_share_plus1day": 0.0025,
+    "delay_s": {
+     "p10": 76.0,
+     "p50": 160.0,
+     "p90": 520.0,
+     "mean": 257.0
+    }
+   },
+   "1": {
+    "hit_share": 0.132,
+    "baseline_hit_share_plus1day": 0.0228,
+    "delay_s": {
+     "p10": 29.0,
+     "p50": 82.0,
+     "p90": 489.0,
+     "mean": 182.0
+    }
+   },
+   "2": {
+    "hit_share": 0.074,
+    "baseline_hit_share_plus1day": 0.0102,
+    "delay_s": {
+     "p10": 42.0,
+     "p50": 183.0,
+     "p90": 612.0,
+     "mean": 268.0
+    }
+   },
+   "3": {
+    "hit_share": 0.1148,
+    "baseline_hit_share_plus1day": 0.0153,
+    "delay_s": {
+     "p10": 61.0,
+     "p50": 278.0,
+     "p90": 754.0,
+     "mean": 346.0
+    }
+   },
+   "4": {
+    "hit_share": 0.1407,
+    "baseline_hit_share_plus1day": 0.0205,
+    "delay_s": {
+     "p10": 95.0,
+     "p50": 325.0,
+     "p90": 840.0,
+     "mean": 417.0
+    }
+   }
+  },
+  "definitions": "LC = LOST CONTACT (40000); onsets de-flapped per NE (1800 s); LC bursts = LC onsets chained with gaps <= 120 s covering >= 3 sites; per-hop delay = first LC onset at a site minus the burst's first LC onset, hop = radio-site-graph distance from that first site; poll_delay_s_per_hop uses bursts whose sites form a connected radio subgraph (LCC fraction >= 0.6).",
+  "poll_period_s": 34.0
+ },
+ "not_supported": {
+  "link.freq_mhz_hist": "filled: fallback net_a (see _fallback)",
+  "link.bandwidth_mhz_hist": "filled: fallback net_a (see _fallback)",
+  "link.planned_rx_dbm": "filled: fallback net_a (see _fallback)",
+  "link.planned_tx_dbm": "filled: fallback net_a (see _fallback)",
+  "acm.profiles": "filled: fallback net_a (see _fallback)",
+  "acm.share_bins_profile_change": "filled: fallback net_a (see _fallback)",
+  "acm.share_bins_profile_change_per_link": "filled: fallback net_a (see _fallback)",
+  "acm.max_profile_hist": "filled: fallback net_a (see _fallback)",
+  "acm.profiles_by_bandwidth_mhz": "filled: fallback net_a (see _fallback)",
+  "pm_gaps.incomplete_integrity_flag_share": "filled: fallback net_a (see _fallback)",
+  "scheduled_ops": "filled: [] (none)"
+ },
+ "scheduled_ops": [],
+ "_fallback": {
+  "population": "net_a",
+  "paths": {
+   "acm": "the measurements have no ACM profile / bitrate counters (D11)",
+   "link.freq_mhz_hist": "no radio frequency in the export (topologies carry the planning frequency)",
+   "link.bandwidth_mhz_hist": "no channel bandwidth in the export",
+   "link.planned_rx_dbm": "no planned RX level in the export",
+   "link.planned_tx_dbm": "no planned TX power in the export",
+   "pm_gaps.incomplete_integrity_flag_share": "the measurements have no integrity flag (Insight artefact)",
+   "link.device_profiles": "Network A IP-20N / IP-20G profiles (Network E has no MRMC / band / TX configuration); device mix and length split from Network E",
+   "thresholds": "RSL_T1 / RSL_T2 / TSL_T1 / MSE_TH_EXC / TH_XPIC: no calibration key, built-in simulator thresholds (as for Network A)",
+   "propagation.sync_delay_s_per_hop": "built-in value: there is no sync alarm"
+  }
+ },
+ "model": {
+  "c3": {
+   "hold_share": 0.31,
+   "lag_s": {
+    "p0": 0,
+    "p52": 0,
+    "p53": 1,
+    "p84": 1,
+    "p90": 6,
+    "p92": 10,
+    "p100": 60
+   },
+   "hits": {
+    "p0": 1,
+    "p60": 1,
+    "p90": 3,
+    "p98": 8,
+    "p100": 20
+   },
+   "gap_s": {
+    "p0": 1,
+    "p10": 1,
+    "p50": 24,
+    "p90": 789,
+    "p100": 1799
+   },
+   "hold_s": {
+    "p0": 1,
+    "p30": 60,
+    "p68": 1065,
+    "p90": 2600,
+    "p100": 5523
+   },
+   "fanout": {
+    "p0": 0,
+    "p82.8": 0,
+    "p82.9": 1,
+    "p91.4": 1,
+    "p91.5": 2,
+    "p97.1": 2,
+    "p97.2": 3,
+    "p98.5": 3,
+    "p98.6": 4,
+    "p100": 4
+   }
+  },
+  "c4": {
+   "rate_per_15min": {
+    "p0": 45,
+    "p10": 52,
+    "p50": 64,
+    "p90": 95,
+    "p100": 125
+   },
+   "dwell_s": 5,
+   "dwell_max_s": 9,
+   "gap_min_s": 2,
+   "overshoot_db": {
+    "p0": 0.4,
+    "p50": 1.0,
+    "p90": 4.2,
+    "p100": 6.0
+   },
+   "es_p": 0.0008,
+   "es_len_s": 12,
+   "margin_db": 1.0,
+   "hyst_db": 0.0
+  },
+  "rsl_oor_threshold": {
+   "share_tight": 0.005,
+   "tight_offset_db_q": {
+    "p10": 6.0,
+    "p25": 8.0,
+    "p50": 10.5,
+    "p75": 13.5,
+    "p90": 15.0
+   },
+   "abs_dbm_q": {
+    "p5": -97.0,
+    "p10": -94.0,
+    "p25": -90.0,
+    "p50": -87.0,
+    "p75": -84.0,
+    "p90": -81.0,
+    "p95": -78.0
+   },
+   "min_headroom_db": 12.0
+  }
+ },
+ "realism_2_2": {
+  "scint_fade_per_db": 0.0
+ },
+ "source": {
+  "kind": "anonymised statistics"
+ }
+}

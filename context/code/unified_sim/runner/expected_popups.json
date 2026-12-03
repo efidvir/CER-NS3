@@ -1,0 +1,297 @@
+{
+ "version": 1,
+ "written": "expected alarms of every scenario, in simulator alarm keys",
+ "source": "docs/SCENARIOS.md §2.2 (fault-caused alarms, Insight DESCRIPTION) and §4 (signature per scenario); keys are the simulator alarm keys of mw-unified.cc kAlarmKeys, every one present in unified_sim/writer/alarm_catalog.json (gates.py checks this)",
+ "description_of_key": {
+  "radio_lof": "Radio loss of frame (603)",
+  "radio_interface_down": "Radio interface is down (606)",
+  "radio_interface_up": "Radio interface is up (605)",
+  "rsl_out_of_range": "RFU RX level out of range (1727)",
+  "radio_signal_degrade": "Radio signal degrade (604)",
+  "remote_comm_failure": "Remote communication failure (1501)",
+  "mc_abc_lof": "Multi Carrier ABC LOF (2200)",
+  "lost_contact": "LOST CONTACT (40000; Network A style writes it with ALARM_ID null)",
+  "rfu_comm_failure": "RFU communication failure (1703)",
+  "unit_power_up": "Unit Performed Power up (1769; 32004 in net_d/net_b/net_c styles)",
+  "sync_holdover": "System Synchronization Reference in Holdover Mode (5012)",
+  "protection_switch": "Radio protection switchover - reason (1006)",
+  "eth_loss_of_carrier": "Loss of Carrier (401)",
+  "temperature_extreme": "Extreme Temperature (1756)",
+  "power_under_voltage": "Under voltage (32000; 1762 in the net_a style)",
+  "config_backup_started": "Configuration file backup generation started (1150)",
+  "config_backup_created": "Configuration file backup created (1151)",
+  "tdm_ais": "Alarm Indication Signal (AIS) on TDM-LIC TDM port (2012; net_a, net_d)",
+  "a2016_loss_of_signal_los_on_tdm_lic_tdm_port": "Loss Of Signal (LOS) on TDM-LIC TDM port (2016; net_a, net_d)",
+  "tdm_lof": "Loss-of-frames alarm on TDM service (2009; net_a, net_d)",
+  "sync_quality_change": "The sync-source quality level was changed (5011; net_a)",
+  "sync_source_change": "System sync reference T0 quality has changed (5013)",
+  "rfu_reset": "RFU reset (1721)",
+  "eth_interface_down": "Ethernet interface is down (408)",
+  "eth_interface_up": "Ethernet interface is up (407)",
+  "radio_excessive_ber": "Radio excessive BER (601)"
+ },
+ "rule": "A pop-up passes when a row with its key is present in the case and absent in the same-seed no-fault twin (multiset on alarm_key, ne_id, link_id, raised), at the place given by 'at' (default: the truth.json footprint). First raises are taken in NE time (events.csv raised). Each listed order pair [k1, k2] needs first(k1) <= first(k2) when both are present. Each first raise lies in [t0, t1] of the fault (truth.json), or in [t0, t1 + end_grace_s] for window 'end'. Pop-ups marked pending are reported but do not fail the gate until their decision is implemented (gates.py --strict fails them). 'optional' pop-ups are reported only. A silent scenario fails when it adds any row.",
+ "fields": {
+  "at": "footprint (default: ne_id in affected/root NEs or link_id in affected/root links of truth.json) | both_ends (rows at both NEs of the target link) | far_end (NE b of target a-b) | near_end (NE a) | target_ne (node target) | backup (link_id in the affected/root links other than the target link: R-6's backup hop) | any",
+  "when": "every condition must hold, else the pop-up is not expected (SKIP): multi_carrier (target link n_carriers >= 2), mgmt_below (the target hop is a management-tree edge of nodes.csv, so the child's subtree loses management when it leaves routing), prot_1p1 (target link protection 1+1), link_target, node_target, param:k=v / not_param:k=v (truth.json params, defaults included), step:<id> (realism v2: the bundle's manifest realism.steps lists the step, so a companion is expected only from builds that have it), has_param:k (k given in truth.json params; the realism 6.4/6.5 optional params dur_s and precursor are only written when given), not:<condition>",
+  "absent": "realism v2: list of {key | any_of, at (default footprint), window (default any), when}: keys that must NOT be fault-caused there (a bare key string = at both_ends); 'forbidden' is read as an alias; a row there fails the gate as UNEXPECTED",
+  "exclusive": "realism v2: true = every fault-caused key must be one of the expected pop-up keys of the scenario (C3: only the TDM keys)",
+  "orig_popups": "realism v2: list of {code, at, window, when, optional}: original-simulator codes (unified_sim/writer/orig_alarm_rules.json) present in the case's alarms_orig.csv (orig_alarms.py) and absent in the twin's; SKIP when either bundle has no alarms_orig.csv (orig layer not run)",
+  "window": "fault (default) | end | any",
+  "any_of": "list of keys, at least one must be present (used instead of key)",
+  "oor": "target | backup | rain: condition oor_reachable per receiving link end (the 1727 pop-up only where the link's threshold allows; PM-only otherwise). End RSL under the fault = links.csv designed_rsl_dbm - chronic attenuation (truth.json BG) - depth (target: params depth_db/extra_db on the target hop; backup: params backup_extra_db on the backup hop = root links other than the target; rain: truth.json peak_att_db per affected hop). reachable when RSL < threshold - oor_margin_db, PM-only when RSL > threshold + oor_margin_db, else uncertain (reported only). Threshold = links.csv rsl_oor_dbm_a / rsl_oor_dbm_z (realism step 0.1); bundles without them: -85 dBm (traffic.model p1-*) or designed - 10 dB (--legacy=1). Reachable end: a row at that NE on that hop must be present inside the window; PM-only end: no fault-caused row there (ABSENT)."
+ },
+ "end_grace_s": 900,
+ "onset_slice_s": 900,
+ "oor_margin_db": 3.0,
+ "pending": {},
+ "decisions": {
+  "D1": "step 0.1: RFU RX level out of range only where the threshold of the link end allows it, measurements only elsewhere"
+ },
+ "scenarios": {
+  "P-1": {
+   "label": "R-1", "name": "RF fade on a hop",
+   "popups": [
+    {"key": "radio_lof", "at": "both_ends"},
+    {"key": "radio_interface_down", "at": "both_ends"},
+    {"key": "radio_interface_up", "at": "both_ends", "window": "end"},
+    {"key": "remote_comm_failure", "at": "both_ends"},
+    {"key": "mc_abc_lof", "at": "both_ends", "when": ["multi_carrier"]},
+    {"key": "rsl_out_of_range", "at": "both_ends", "oor": "target"},
+    {"key": "lost_contact", "when": ["mgmt_below"]},
+    {"key": "radio_excessive_ber", "at": "both_ends", "optional": true, "when": ["step:5.5"], "note": "5.5: Radio excessive BER from fades that also raise LOF (reported only)"}
+   ],
+   "order": [["radio_lof", "radio_interface_down"], ["radio_lof", "remote_comm_failure"], ["radio_lof", "mc_abc_lof"],
+             ["radio_lof", "lost_contact"], ["radio_interface_down", "radio_interface_up"]]
+  },
+  "P-2": {
+   "label": "R-2", "name": "site outage, NE dark",
+   "popups": [
+    {"key": "radio_lof"},
+    {"key": "radio_interface_down"},
+    {"key": "radio_interface_up", "window": "end"},
+    {"key": "rsl_out_of_range"},
+    {"key": "remote_comm_failure"},
+    {"key": "lost_contact", "at": "target_ne", "when": ["not:has_param:dur_s"]},
+    {"key": "lost_contact", "at": "target_ne", "optional": true, "when": ["has_param:dur_s"],
+     "note": "6.4 short outage dur_s: no LOST CONTACT when outage + boot end before the NMS detects it"},
+    {"key": "unit_power_up", "at": "target_ne", "window": "end", "when": ["param:silent=false"],
+     "note": "6.4: at the end of the boot phase + powerup_lag_s (t1 + 21 s with the Network A block)"}
+   ],
+   "order": [["radio_lof", "lost_contact"], ["radio_interface_down", "radio_interface_up"]]
+  },
+  "P-3": {"label": "R-3", "name": "aggregation congestion", "silent": true, "popups": []},
+  "P-4": {"label": "R-4", "name": "back-pressure, one direction", "silent": true, "popups": []},
+  "P-5": {"label": "R-5", "name": "asymmetric errors, one direction", "silent": true, "popups": []},
+  "P-6": {
+   "label": "R-6", "name": "protection or backup degraded, then switch",
+   "popups": [
+    {"key": "rsl_out_of_range", "at": "backup", "oor": "backup", "note": "on the backup hop, from t0, only where its threshold allows (D1)"},
+    {"key": "radio_lof", "at": "both_ends"},
+    {"key": "radio_interface_down", "at": "both_ends"},
+    {"key": "radio_interface_up", "at": "both_ends", "window": "end"},
+    {"key": "remote_comm_failure", "at": "both_ends", "when": ["not:prot_1p1"]},
+    {"key": "mc_abc_lof", "at": "both_ends", "when": ["multi_carrier", "not:prot_1p1"]},
+    {"key": "lost_contact", "when": ["mgmt_below", "not:prot_1p1"]},
+    {"key": "protection_switch", "at": "both_ends", "when": ["prot_1p1"],
+     "note": "6.8: each end 0..offset_max_s after the switch (Network A 7 s), inside the window"}
+   ],
+   "order": [["rsl_out_of_range", "radio_lof"], ["radio_lof", "remote_comm_failure"], ["radio_lof", "lost_contact"],
+             ["radio_interface_down", "radio_interface_up"]]
+  },
+  "P-7": {
+   "label": "R-7", "name": "mast power, NE and its direct children dark",
+   "popups": [
+    {"key": "radio_lof"},
+    {"key": "radio_interface_down"},
+    {"key": "radio_interface_up", "window": "end"},
+    {"key": "rsl_out_of_range"},
+    {"key": "remote_comm_failure"},
+    {"key": "lost_contact", "at": "target_ne", "when": ["not:has_param:dur_s"]},
+    {"key": "lost_contact", "at": "target_ne", "optional": true, "when": ["has_param:dur_s"],
+     "note": "6.4 short outage dur_s: no LOST CONTACT when outage + boot end before the NMS detects it"},
+    {"key": "unit_power_up", "at": "target_ne", "window": "end", "note": "6.4: at the end of the boot phase + powerup_lag_s"},
+    {"key": "power_under_voltage", "at": "target_ne", "when": ["param:precursor=true", "step:6.5"], "note": "6.5 opt-in under-voltage precursor before the mast goes dark"}
+   ],
+   "order": [["radio_lof", "lost_contact"], ["radio_interface_down", "radio_interface_up"], ["power_under_voltage", "radio_lof"],
+             ["power_under_voltage", "unit_power_up"]]
+  },
+  "P-9": {"label": "R-9", "name": "middle-box drop at a node", "silent": true, "popups": []},
+  "P-10": {"label": "R-10", "name": "data plane dropped, control plane up", "silent": true, "popups": []},
+  "P-11": {"label": "R-11", "name": "routing black-hole on a hop", "silent": true, "popups": []},
+  "P-12": {
+   "label": "R-12", "name": "unequal parallel paths, one degraded but up",
+   "popups": [
+    {"key": "rsl_out_of_range", "at": "both_ends", "oor": "target"},
+    {"key": "radio_signal_degrade", "optional": true, "note": "only when the MSE crosses its threshold (not in every case)"}
+   ],
+   "order": []
+  },
+  "P-13": {
+   "label": "R-13", "name": "clock or GPS loss at one NE",
+   "popups": [{"key": "sync_holdover", "at": "target_ne"},
+              {"key": "sync_quality_change", "at": "target_ne", "optional": true, "when": ["step:5.6"], "note": "Phase 1 5.6 holdover companion (Network A calibration only)"},
+              {"key": "sync_source_change", "at": "target_ne", "optional": true, "when": ["step:5.6"], "note": "Phase 1 5.6 holdover companion (Network A calibration only)"}],
+   "order": []
+  },
+  "P-14": {
+   "label": "R-14", "name": "environmental field",
+   "popups": [
+    {"key": "rsl_out_of_range", "oor": "rain", "when": ["param:kind=rain"]},
+    {"key": "rsl_out_of_range", "oor": "rain", "when": ["param:kind=storm"]},
+    {"any_of": ["radio_lof", "unit_power_up"], "at": "any", "window": "end", "optional": true, "when": ["param:kind=storm"],
+     "note": "the storm outage set needs a cell deeper than the hop's margin or a mains dip (p 0.3 without generator), so reported only"},
+    {"key": "temperature_extreme", "at": "any", "when": ["param:kind=temp"]},
+    {"any_of": ["power_under_voltage", "unit_power_up"], "at": "any", "window": "end", "when": ["param:kind=mains"]},
+    {"key": "power_under_voltage", "at": "any", "when": ["param:kind=mains", "step:6.5"], "note": "6.5 battery hold-up: every NE in the radius raises Under voltage at t0 (generator, or battery hold before it goes dark)"}
+   ],
+   "order": [["power_under_voltage", "unit_power_up"]]
+  },
+  "P-15": {
+   "label": "R-15", "name": "interference",
+   "popups": [{"key": "radio_signal_degrade", "optional": true, "note": "alarms in about one case of three; silent otherwise"}],
+   "order": []
+  },
+  "P-16": {
+   "label": "R-16", "name": "persistent extra attenuation",
+   "popups": [{"key": "rsl_out_of_range", "at": "both_ends", "oor": "target"}],
+   "order": []
+  },
+  "P-17": {
+   "label": "R-17", "name": "radio unit failure (unit at a facing b)",
+   "popups": [
+    {"key": "rfu_comm_failure", "at": "near_end", "when": ["param:mode=dead"]},
+    {"key": "radio_lof", "at": "far_end", "when": ["param:mode=dead"]},
+    {"key": "radio_interface_down", "at": "far_end", "when": ["param:mode=dead"]},
+    {"key": "radio_interface_up", "at": "far_end", "window": "end", "when": ["param:mode=dead"]},
+    {"key": "remote_comm_failure", "at": "far_end", "when": ["param:mode=dead"]},
+    {"key": "mc_abc_lof", "at": "far_end", "when": ["param:mode=dead", "multi_carrier"]},
+    {"key": "rsl_out_of_range", "at": "far_end", "when": ["param:mode=dead"]},
+    {"key": "lost_contact", "when": ["param:mode=dead", "mgmt_below"]},
+    {"key": "rfu_comm_failure", "at": "near_end", "when": ["param:mode=reboot"]},
+    {"key": "radio_lof", "at": "far_end", "when": ["param:mode=pa_off"]},
+    {"key": "radio_lof", "at": "far_end", "when": ["param:mode=one_carrier"]},
+    {"key": "radio_lof", "at": "near_end", "when": ["param:mode=dead", "step:6.6"], "note": "6.6: LOF also at the unit's NE"},
+    {"key": "rfu_reset", "at": "near_end", "when": ["param:mode=reboot", "step:6.6"], "note": "6.6: RFU reset (1721) at each reboot restart, 1703 kept"},
+    {"key": "radio_interface_down", "at": "near_end", "when": ["param:mode=dead", "step:6.6"], "note": "6.6: with the LOF at the unit's NE"},
+    {"key": "radio_lof", "at": "near_end", "when": ["param:mode=reboot", "step:6.6"], "note": "6.6: LOF at the unit's NE in every off phase"},
+    {"key": "radio_lof", "at": "near_end", "when": ["param:mode=one_carrier", "step:6.6"], "note": "6.6"},
+    {"key": "rfu_comm_failure", "at": "near_end", "when": ["param:mode=rx", "step:6.6"]},
+    {"key": "radio_lof", "at": "near_end", "when": ["param:mode=rx", "step:6.6"], "note": "6.6 mode=rx: the unit's receive side is dead (own LOF, 1703); its transmitter keeps the far end up"},
+    {"key": "rfu_reset", "at": "near_end", "when": ["param:mode=rx", "step:6.6"], "note": "6.6 mode=rx: one RFU reset attempt reboot_off_s (90 s) after the onset"},
+    {"key": "rfu_comm_failure", "at": "near_end", "when": ["param:mode=comm", "step:6.6"], "note": "6.6 mode=comm: management-only unit fault, the radio keeps working"}
+   ],
+   "absent": [
+    {"any_of": ["radio_lof", "radio_interface_down", "remote_comm_failure"], "at": "far_end", "when": ["param:mode=comm", "step:6.6"]},
+    {"any_of": ["radio_lof", "radio_interface_down"], "at": "far_end", "when": ["param:mode=rx", "step:6.6"]}
+   ],
+   "order": [["radio_lof", "remote_comm_failure"], ["radio_lof", "lost_contact"], ["radio_interface_down", "radio_interface_up"]]
+  },
+  "P-18": {
+   "label": "R-18", "name": "management-plane loss",
+   "popups": [
+    {"key": "lost_contact", "at": "target_ne", "when": ["param:scope=ne"]},
+    {"key": "lost_contact", "when": ["param:scope=subnet"]}
+   ],
+   "order": []
+  },
+  "P-19": {
+   "label": "R-19", "name": "wired port failure",
+   "popups": [
+    {"key": "eth_loss_of_carrier", "at": "target_ne", "when": ["node_target"]},
+    {"key": "eth_loss_of_carrier", "when": ["link_target"]},
+    {"key": "lost_contact", "when": ["link_target", "mgmt_below"]},
+    {"key": "eth_interface_down", "optional": true, "when": ["step:6.7"], "note": "6.7: Ethernet interface down with Loss of Carrier (real co-occurrence 0.80-0.96)"},
+    {"key": "eth_interface_up", "optional": true, "window": "end", "when": ["step:6.7"], "note": "6.7: Ethernet interface up at the end"}
+   ],
+   "order": [["eth_loss_of_carrier", "lost_contact"], ["eth_loss_of_carrier", "eth_interface_down"],
+             ["eth_interface_down", "eth_interface_up"]]
+  },
+  "N-1": {
+   "label": "N-1", "name": "DCN tree cut",
+   "popups": [
+    {"key": "radio_lof", "at": "both_ends"},
+    {"key": "radio_interface_down", "at": "both_ends"},
+    {"key": "radio_interface_up", "at": "both_ends", "window": "end"},
+    {"key": "remote_comm_failure", "at": "both_ends"},
+    {"key": "mc_abc_lof", "at": "both_ends", "when": ["multi_carrier"]},
+    {"key": "rsl_out_of_range", "at": "both_ends"},
+    {"key": "lost_contact", "when": ["mgmt_below"]}
+   ],
+   "order": [["radio_lof", "radio_interface_down"], ["radio_lof", "remote_comm_failure"], ["radio_lof", "lost_contact"],
+             ["radio_interface_down", "radio_interface_up"]]
+  },
+  "N-2": {"label": "N-2", "name": "overlay or flow cut along a tree edge", "silent": true, "popups": []},
+  "N-4": {
+   "label": "N-4", "name": "power father group dark",
+   "popups": [
+    {"key": "radio_lof"},
+    {"key": "radio_interface_down"},
+    {"key": "radio_interface_up", "window": "end"},
+    {"key": "lost_contact", "when": ["not:has_param:dur_s"]},
+    {"key": "lost_contact", "optional": true, "when": ["has_param:dur_s"], "note": "6.4 short outage dur_s"},
+    {"key": "unit_power_up", "window": "end", "note": "6.4: at the end of the boot phase + powerup_lag_s"},
+    {"key": "power_under_voltage", "when": ["param:precursor=true", "step:6.5"], "note": "6.5 opt-in under-voltage precursor before the group goes dark"}
+   ],
+   "order": [["radio_lof", "lost_contact"], ["radio_interface_down", "radio_interface_up"], ["power_under_voltage", "radio_lof"]]
+  },
+  "N-5": {
+   "label": "N-5", "name": "timing-tree cascade",
+   "popups": [
+    {"key": "radio_lof", "at": "both_ends"},
+    {"key": "radio_interface_down", "at": "both_ends"},
+    {"key": "radio_interface_up", "at": "both_ends", "window": "end"},
+    {"key": "remote_comm_failure", "at": "both_ends"},
+    {"key": "mc_abc_lof", "at": "both_ends", "when": ["multi_carrier"]},
+    {"key": "rsl_out_of_range", "at": "both_ends"},
+    {"key": "lost_contact", "when": ["mgmt_below"]},
+    {"key": "sync_holdover"},
+    {"key": "sync_quality_change", "optional": true, "when": ["step:5.6"], "note": "Phase 1 5.6 holdover companion (Network A calibration only)"},
+    {"key": "sync_source_change", "optional": true, "when": ["step:5.6"], "note": "Phase 1 5.6 holdover companion (Network A calibration only)"}
+   ],
+   "order": [["radio_lof", "radio_interface_down"], ["radio_lof", "remote_comm_failure"], ["radio_lof", "lost_contact"],
+             ["radio_lof", "sync_holdover"], ["radio_interface_down", "radio_interface_up"]]
+  },
+  "P-26": {
+   "label": "R-26", "name": "L3 adjacency loss with the radio up (C1)",
+   "popups": [
+    {"key": "lost_contact", "when": ["link_target", "mgmt_below"], "note": "only below a management-tree hop; a hop with nothing managed below it is silent in Insight"}
+   ],
+   "absent": [
+    {"any_of": ["radio_lof", "radio_interface_down", "remote_comm_failure", "mc_abc_lof", "rsl_out_of_range", "radio_signal_degrade", "eth_loss_of_carrier"], "at": "both_ends", "window": "any"}
+   ],
+   "orig_popups": [
+    {"code": "ospf_neighbor_down", "at": "both_ends", "when": ["link_target"], "note": "t0 + dead_s at both ends, cleared by ospf_neighbor_up after t1 + route_hold_s"}
+   ],
+   "order": [],
+   "note": "the radio stays up: no radio or port alarm at the hop's ends; sim-orig ospf_neighbor_down at both ends at t0 + dead_s and ospf_neighbor_up at t1 + route_hold_s are original-code rows (orig_alarms.py), not in events.csv"
+  },
+  "P-27": {
+   "label": "R-27", "name": "VPN service (BGP/VRF) loss at an aggregation PE (C2)", "silent": true, "popups": [],
+   "note": "silent in Insight (no L3 key); adds no sim-orig row (orig_alarms.py reads core flows only, which keep flowing); it can remove original congestion codes where the black-holed VPN load relieved a hop"
+  },
+  "P-28": {
+   "label": "R-28", "name": "TDM circuit endpoint fault (C3; failing attachment circuit at the target's first NE)",
+   "popups": [
+    {"key": "tdm_ais", "at": "near_end", "when": ["not_param:kind=los"]},
+    {"key": "a2016_loss_of_signal_los_on_tdm_lic_tdm_port", "at": "near_end", "when": ["param:kind=los"]},
+    {"key": "tdm_lof", "at": "far_end", "note": "service end of the target circuit, lag_s after the port alarm (fan-out tails add their own far ends)"}
+   ],
+   "exclusive": true,
+   "order": [["tdm_ais", "tdm_lof"], ["a2016_loss_of_signal_los_on_tdm_lic_tdm_port", "tdm_lof"]]
+  },
+  "P-29": {
+   "label": "R-29", "name": "modulation instability: ACM switching storm without fade or outage (C4)", "silent": true, "popups": [],
+   "absent": ["radio_signal_degrade", "radio_lof"],
+   "note": "Insight PM-only (MIN_PR < MAX_PR at nominal RSL); excursions <= 9 s never complete the 10-s Radio signal degrade debounce"
+  },
+  "N-6": {
+   "label": "N-6", "name": "scheduled-operation storm (no root cause)",
+   "popups": [
+    {"key": "config_backup_started", "at": "any"},
+    {"key": "config_backup_created", "at": "any"}
+   ],
+   "order": [["config_backup_started", "config_backup_created"]]
+  }
+ }
+}

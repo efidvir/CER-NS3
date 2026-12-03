@@ -1,0 +1,3341 @@
+{
+ "population": "net_d",
+ "schema": "calibration file of the simulator",
+ "method_version": "1.0",
+ "link": {
+  "rsl_nominal_dbm": {
+   "p10": -41.4,
+   "p25": -36.0,
+   "p50": -33.0,
+   "p75": -31.0,
+   "p90": -30.0,
+   "mean": -35.835
+  },
+  "tsl_dbm": {
+   "p10": 2.6,
+   "p25": 5.0,
+   "p50": 9.0,
+   "p75": 14.0,
+   "p90": 18.0,
+   "mean": 9.602
+  },
+  "mse_nominal_db": {
+   "p10": -42.77,
+   "p25": -42.403,
+   "p50": -41.765,
+   "p75": -39.757,
+   "p90": -36.322,
+   "mean": -40.305
+  },
+  "xpi_nominal_db": {
+   "p10": 19.35,
+   "p25": 23.5,
+   "p50": 25.5,
+   "p75": 28.0,
+   "p90": 30.5,
+   "mean": 25.227
+  },
+  "xpic_share": 0.4386,
+  "carriers_hist": {
+   "1": 0.7344,
+   "2": 0.2656
+  },
+  "freq_mhz_hist": {
+   "6000": 0.1504,
+   "7000": 0.0656,
+   "8000": 0.2704,
+   "13000": 0.0016,
+   "15000": 0.0432,
+   "16000": 0.0016,
+   "18000": 0.0944,
+   "19000": 0.1216,
+   "20000": 0.0032,
+   "22000": 0.072,
+   "23000": 0.0464,
+   "25000": 0.0016,
+   "26000": 0.0032,
+   "37000": 0.0608,
+   "38000": 0.0512,
+   "39000": 0.0128
+  },
+  "bandwidth_mhz_hist": {
+   "28": 1.0
+  },
+  "xpic_share_inventory": 0.3086,
+  "protection_hist": {
+   "1+0": 0.1992,
+   "2+0": 0.8008
+  },
+  "device_type_hist": {
+   "IP20C": 0.9961,
+   "IP50E": 0.0039
+  },
+  "device_profiles": {
+   "by_device": {
+    "IP-20C": {
+     "band_center_mhz": {
+      "18000": 18800.0,
+      "23000": 22500.0,
+      "38000": 37100.0,
+      "6000": 6000.0,
+      "7000": 6900.0,
+      "8000": 7900.0
+     },
+     "bw_by": {
+      "multi|leaf": {
+       "28.0": 1.0
+      },
+      "single|leaf": {
+       "28.0": 1.0
+      }
+     },
+     "config": {
+      "1|0|1+0": 0.6902,
+      "1|1|1+0": 0.04314,
+      "2|1|2+0": 0.26667
+     },
+     "config_min_links": 2,
+     "freq_by_class": {
+      "leaf|long": {
+       "18000": 0.17647,
+       "6000": 0.05882,
+       "7000": 0.05882,
+       "8000": 0.70588
+      },
+      "leaf|short": {
+       "18000": 0.26316,
+       "23000": 0.10526,
+       "38000": 0.26316,
+       "7000": 0.05263,
+       "8000": 0.31579
+      },
+      "trunk|long": {
+       "18000": 0.25,
+       "6000": 0.25,
+       "7000": 0.08333,
+       "8000": 0.41667
+      },
+      "trunk|short": {
+       "18000": 0.2,
+       "23000": 0.2,
+       "38000": 0.2,
+       "8000": 0.4
+      }
+     },
+     "max_profile_by_pos": {
+      "leaf": {
+       "10": 0.94118,
+       "7": 0.04954,
+       "9": 0.00929
+      }
+     },
+     "tx_dbm_q": {
+      "p10": -44.0,
+      "p25": -44.0,
+      "p50": -44.0,
+      "p75": -43.0,
+      "p90": -43.0
+     }
+    },
+    "IP-50E": {
+     "band_center_mhz": {
+      "15000": 15100.0,
+      "18000": 18200.0,
+      "23000": 22200.0,
+      "38000": 37600.0,
+      "6000": 6500.0,
+      "7000": 6800.0,
+      "8000": 7800.0
+     },
+     "bw_by": {},
+     "config": {},
+     "config_min_links": 2,
+     "freq_by_class": {
+      "leaf|long": {
+       "15000": 0.35897,
+       "18000": 0.20513,
+       "23000": 0.07692,
+       "38000": 0.15385,
+       "6000": 0.02564,
+       "7000": 0.02564,
+       "8000": 0.15385
+      },
+      "leaf|short": {
+       "15000": 0.075,
+       "18000": 0.325,
+       "23000": 0.275,
+       "38000": 0.325
+      },
+      "trunk|long": {
+       "15000": 0.0625,
+       "18000": 0.0625,
+       "6000": 0.0625,
+       "7000": 0.125,
+       "8000": 0.6875
+      },
+      "trunk|short": {
+       "15000": 0.16667,
+       "18000": 0.61111,
+       "23000": 0.16667,
+       "38000": 0.05556
+      }
+     },
+     "max_profile_by_pos": {
+      "leaf": {
+       "6": 1.0
+      }
+     },
+     "tx_dbm_q": null
+    }
+   },
+   "device": {
+    "IP-20C": 0.99609,
+    "IP-50E": 0.00391
+   },
+   "far_device": {
+    "IP-20C": {
+     "IP-20C": 1.0
+    },
+    "IP-50E": {
+     "IP-50E": 1.0
+    }
+   },
+   "length_split_km": 14.17,
+   "radio_ports": {
+    "IP-10": 3,
+    "IP-20A": 2,
+    "IP-20C": 2,
+    "IP-20G": 2,
+    "IP-20GX": 1,
+    "IP-20N": 8,
+    "IP-20S": 1,
+    "IP-50E": 1
+   },
+   "unit": "logical link; device = A end"
+  }
+ },
+ "acm": {
+  "profiles": [
+   {
+    "profile": 0,
+    "bitrate_mbps": 40.978,
+    "bitrate_p10": 38.841,
+    "bitrate_p90": 42.365
+   },
+   {
+    "profile": 1,
+    "bitrate_mbps": 196.469,
+    "bitrate_p10": 196.469,
+    "bitrate_p90": 196.469
+   },
+   {
+    "profile": 2,
+    "bitrate_mbps": 82.635,
+    "bitrate_p10": 82.635,
+    "bitrate_p90": 82.635
+   },
+   {
+    "profile": 3,
+    "bitrate_mbps": 108.377,
+    "bitrate_p10": 108.377,
+    "bitrate_p90": 108.377
+   },
+   {
+    "profile": 4,
+    "bitrate_mbps": 133.331,
+    "bitrate_p10": 133.331,
+    "bitrate_p90": 268.771
+   },
+   {
+    "profile": 5,
+    "bitrate_mbps": 160.142,
+    "bitrate_p10": 160.142,
+    "bitrate_p90": 324.634
+   },
+   {
+    "profile": 6,
+    "bitrate_mbps": 182.237,
+    "bitrate_p10": 182.237,
+    "bitrate_p90": 955.148
+   },
+   {
+    "profile": 7,
+    "bitrate_mbps": 402.861,
+    "bitrate_p10": 200.968,
+    "bitrate_p90": 402.861
+   },
+   {
+    "profile": 8,
+    "bitrate_mbps": 213.603,
+    "bitrate_p10": 213.603,
+    "bitrate_p90": 213.603
+   },
+   {
+    "profile": 9,
+    "bitrate_mbps": 226.721,
+    "bitrate_p10": 226.721,
+    "bitrate_p90": 226.721
+   },
+   {
+    "profile": 10,
+    "bitrate_mbps": 243.123,
+    "bitrate_p10": 243.123,
+    "bitrate_p90": 243.123
+   }
+  ],
+  "share_bins_profile_change": 0.07184,
+  "share_bins_profile_change_per_link": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.00261,
+   "p75": 0.03906,
+   "p90": 0.23076,
+   "mean": 0.07137
+  },
+  "max_profile_hist": {
+   "0": 0.0503,
+   "1": 0.004,
+   "5": 0.004,
+   "6": 0.004,
+   "7": 0.0684,
+   "8": 0.006,
+   "9": 0.0161,
+   "10": 0.8471
+  },
+  "profiles_by_bandwidth_mhz": {
+   "28": [
+    {
+     "profile": 0,
+     "bitrate_mbps": 40.978
+    }
+   ]
+  },
+  "bandwidth_join_share_of_rows": 0.002,
+  "xpic_capacity_penalty_by_profile": [
+   [
+    0,
+    0.024
+   ],
+   [
+    4,
+    0.026
+   ],
+   [
+    8,
+    0.01
+   ],
+   [
+    10,
+    0.0001
+   ],
+   [
+    12,
+    0.0
+   ]
+  ]
+ },
+ "mse_vs_depth": [
+  [
+   1.0,
+   -41.5
+  ],
+  [
+   3.0,
+   -40.3
+  ],
+  [
+   5.0,
+   -38.5
+  ],
+  [
+   7.0,
+   -37.8
+  ],
+  [
+   9.0,
+   -36.7
+  ],
+  [
+   11.0,
+   -36.3
+  ],
+  [
+   13.0,
+   -34.1
+  ],
+  [
+   15.0,
+   -32.5
+  ],
+  [
+   17.0,
+   -32.0
+  ],
+  [
+   19.0,
+   -31.4
+  ],
+  [
+   21.0,
+   -27.8
+  ],
+  [
+   23.0,
+   -27.1
+  ],
+  [
+   25.0,
+   -22.2
+  ],
+  [
+   27.0,
+   -13.7
+  ],
+  [
+   29.0,
+   -10.2
+  ],
+  [
+   31.0,
+   -18.1
+  ],
+  [
+   37.0,
+   -35.1
+  ],
+  [
+   39.0,
+   -39.9
+  ],
+  [
+   43.0,
+   -41.1
+  ],
+  [
+   53.0,
+   -35.1
+  ]
+ ],
+ "wander": {
+  "sigma_db": 0.423,
+  "sigma_db_per_link": {
+   "p10": 0.323,
+   "p25": 0.366,
+   "p50": 0.423,
+   "p75": 0.531,
+   "p90": 0.797,
+   "mean": 0.541
+  },
+  "tau_s": 8205.0,
+  "tau_s_per_link": {
+   "p10": 2694.0,
+   "p25": 4861.0,
+   "p50": 8205.0,
+   "p75": 12731.0,
+   "p90": 50087.0,
+   "mean": 31667.0,
+   "max_lag_s": 604800
+  },
+  "fast_sigma_db": 0.169,
+  "intra_bin_range_db": {
+   "p10": 0.0,
+   "p50": 1.0,
+   "p90": 2.0,
+   "p99": 6.0,
+   "mean": 1.09
+  },
+  "bin_to_bin_step_sd_db": 0.306,
+  "diurnal_db_by_hour": [
+   0.211,
+   0.239,
+   0.19,
+   0.124,
+   0.048,
+   0.02,
+   -0.007,
+   -0.038,
+   -0.084,
+   -0.132,
+   -0.19,
+   -0.242,
+   -0.284,
+   -0.249,
+   -0.205,
+   -0.136,
+   -0.089,
+   0.031,
+   0.055,
+   0.098,
+   0.131,
+   0.154,
+   0.17,
+   0.186
+  ],
+  "hour_clock": "hour of PM_TIMESTAMP_NE minus 15 min"
+ },
+ "fades": {
+  "threshold_db": 10.0,
+  "rate_per_link_day": 0.1956,
+  "rate_per_link_day_ge20db": 0.05503,
+  "rate_per_link_day_per_link": {
+   "p10": 0.0,
+   "p25": 0.03119,
+   "p50": 0.06242,
+   "p75": 0.12512,
+   "p90": 0.28439,
+   "mean": 0.19691
+  },
+  "depth_db": {
+   "p10": 10.0,
+   "p25": 11.0,
+   "p50": 14.0,
+   "p75": 22.0,
+   "p90": 42.0,
+   "p99": 61.0,
+   "mean": 20.05
+  },
+  "duration_min": {
+   "p10": 15.0,
+   "p25": 15.0,
+   "p50": 15.0,
+   "p75": 30.0,
+   "p90": 75.0,
+   "p99": 641.1,
+   "mean": 80.7
+  },
+  "true_duration_min": {
+   "p0": 0.25,
+   "p1": 0.25,
+   "p2.5": 0.25,
+   "p5": 0.29,
+   "p7.5": 0.33,
+   "p10": 0.38,
+   "p15": 0.51,
+   "p20": 0.68,
+   "p25": 0.9,
+   "p30": 1.2,
+   "p35": 1.62,
+   "p40": 2.2,
+   "p45": 3.01,
+   "p50": 4.16,
+   "p55": 5.8,
+   "p60": 8.17,
+   "p65": 11.53,
+   "p70": 16.29,
+   "p75": 22.66,
+   "p80": 31.37,
+   "p85": 45.08,
+   "p90": 84.0,
+   "p92.5": 134.08,
+   "p95": 239.57,
+   "p97.5": 405.03,
+   "p99": 1409.61,
+   "p99.5": 2115.96,
+   "p100": 3000.0
+  },
+  "rate_coupling": {
+   "len_exp": 0.48,
+   "freq_exp": 0.29,
+   "rho": -1
+  },
+  "cluster": {
+   "share": 0.75,
+   "join": 0.6,
+   "lag_mean_s": 600,
+   "hops": 2,
+   "radius_km": {
+    "p0": 2,
+    "p10": 5,
+    "p21": 10,
+    "p37": 20,
+    "p71": 50,
+    "p100": 100
+   },
+   "size": {
+    "p0": 2,
+    "p50": 2,
+    "p75": 3,
+    "p90": 4,
+    "p95": 5,
+    "p100": 19
+   }
+  },
+  "start_hour_profile": [
+   0.4961,
+   0.5614,
+   1.1671,
+   1.4125,
+   1.53,
+   1.0627,
+   1.0104,
+   0.8851,
+   0.8407,
+   0.8695,
+   0.9974,
+   1.3055,
+   1.2376,
+   1.2454,
+   1.1358,
+   1.5666,
+   1.5849,
+   1.3734,
+   0.7963,
+   0.577,
+   0.5979,
+   0.611,
+   0.6188,
+   0.517
+  ]
+ },
+ "g826": {
+  "es_gt0_share": 0.002724,
+  "ses_gt0_share": 0.000774,
+  "uas_gt0_share": 0.026827,
+  "bbe_gt0_share": 0.002482,
+  "es_given_depth": [
+   [
+    1.0,
+    0.0012
+   ],
+   [
+    3.0,
+    0.00408
+   ],
+   [
+    5.0,
+    0.00701
+   ],
+   [
+    7.0,
+    0.00809
+   ],
+   [
+    9.0,
+    0.01265
+   ],
+   [
+    11.0,
+    0.00605
+   ],
+   [
+    13.0,
+    0.04076
+   ],
+   [
+    15.0,
+    0.0489
+   ],
+   [
+    17.0,
+    0.02807
+   ],
+   [
+    19.0,
+    0.01717
+   ],
+   [
+    21.0,
+    0.0171
+   ],
+   [
+    23.0,
+    0.10707
+   ],
+   [
+    25.0,
+    0.45755
+   ],
+   [
+    27.0,
+    0.53571
+   ],
+   [
+    29.0,
+    0.72874
+   ],
+   [
+    31.0,
+    0.82682
+   ],
+   [
+    33.0,
+    0.72549
+   ],
+   [
+    35.0,
+    0.44231
+   ],
+   [
+    37.0,
+    0.06838
+   ],
+   [
+    39.0,
+    0.13514
+   ],
+   [
+    41.0,
+    0.18182
+   ],
+   [
+    43.0,
+    0.10345
+   ],
+   [
+    45.0,
+    0.20339
+   ],
+   [
+    47.0,
+    0.24
+   ],
+   [
+    53.0,
+    0.02609
+   ],
+   [
+    55.0,
+    0.00224
+   ],
+   [
+    59.0,
+    0.29091
+   ],
+   [
+    61.0,
+    0.02905
+   ]
+  ],
+  "uas_given_depth": [
+   [
+    1.0,
+    0.01284
+   ],
+   [
+    3.0,
+    0.05639
+   ],
+   [
+    5.0,
+    0.1399
+   ],
+   [
+    7.0,
+    0.05776
+   ],
+   [
+    9.0,
+    0.01495
+   ],
+   [
+    11.0,
+    0.52351
+   ],
+   [
+    13.0,
+    0.2326
+   ],
+   [
+    15.0,
+    0.04808
+   ],
+   [
+    17.0,
+    0.00228
+   ],
+   [
+    19.0,
+    0.00409
+   ],
+   [
+    21.0,
+    0.00114
+   ],
+   [
+    23.0,
+    0.00202
+   ],
+   [
+    25.0,
+    0.01415
+   ],
+   [
+    27.0,
+    0.03061
+   ],
+   [
+    29.0,
+    0.02024
+   ],
+   [
+    31.0,
+    0.13687
+   ],
+   [
+    33.0,
+    0.02941
+   ],
+   [
+    35.0,
+    0.05769
+   ],
+   [
+    37.0,
+    0.06838
+   ],
+   [
+    39.0,
+    0.41216
+   ],
+   [
+    41.0,
+    0.30909
+   ],
+   [
+    43.0,
+    0.36207
+   ],
+   [
+    45.0,
+    0.16949
+   ],
+   [
+    47.0,
+    0.12
+   ],
+   [
+    53.0,
+    0.33478
+   ],
+   [
+    55.0,
+    0.99925
+   ],
+   [
+    59.0,
+    0.43636
+   ],
+   [
+    61.0,
+    0.9917
+   ]
+  ],
+  "uas_gt0_share_when_rsl_sentinel": 0.7817,
+  "rsl_sentinel_bin_share": 0.000187,
+  "mse_unlocked_share_given_depth": [
+   [
+    1.0,
+    0.0129
+   ],
+   [
+    3.0,
+    0.0566
+   ],
+   [
+    5.0,
+    0.14
+   ],
+   [
+    7.0,
+    0.0579
+   ],
+   [
+    9.0,
+    0.0156
+   ],
+   [
+    11.0,
+    0.5243
+   ],
+   [
+    13.0,
+    0.2346
+   ],
+   [
+    15.0,
+    0.0489
+   ],
+   [
+    17.0,
+    0.003
+   ],
+   [
+    19.0,
+    0.0074
+   ],
+   [
+    21.0,
+    0.0046
+   ],
+   [
+    23.0,
+    0.0101
+   ],
+   [
+    25.0,
+    0.1368
+   ],
+   [
+    27.0,
+    0.2806
+   ],
+   [
+    29.0,
+    0.4777
+   ],
+   [
+    31.0,
+    0.7318
+   ],
+   [
+    33.0,
+    0.5196
+   ],
+   [
+    35.0,
+    0.2692
+   ],
+   [
+    37.0,
+    0.0513
+   ],
+   [
+    39.0,
+    0.3716
+   ],
+   [
+    41.0,
+    0.3636
+   ],
+   [
+    43.0,
+    0.3621
+   ],
+   [
+    45.0,
+    0.1864
+   ],
+   [
+    47.0,
+    0.12
+   ],
+   [
+    53.0,
+    0.3435
+   ],
+   [
+    55.0,
+    1.0
+   ],
+   [
+    59.0,
+    0.9818
+   ],
+   [
+    61.0,
+    0.9945
+   ]
+  ],
+  "es_s_when_gt0": {
+   "p10": 1.0,
+   "p25": 1.0,
+   "p50": 1.0,
+   "p75": 3.0,
+   "p90": 20.0,
+   "mean": 12.6
+  },
+  "uas_s_when_gt0": {
+   "p10": 900.0,
+   "p25": 900.0,
+   "p50": 900.0,
+   "p75": 900.0,
+   "p90": 900.0,
+   "mean": 883.9
+  }
+ },
+ "pm_gaps": {
+  "missing_share": 0.00072,
+  "run_bins": {
+   "p10": 1.0,
+   "p25": 1.0,
+   "p50": 1.0,
+   "p75": 3.0,
+   "p90": 6.0,
+   "p99": 58.0,
+   "mean": 3.8,
+   "max": 65
+  },
+  "network_gap_share": 0.0913,
+  "network_gap_timestamp_share": 0.00139,
+  "network_gap_run_bins": {
+   "p50": 1.0,
+   "p90": 1.4,
+   "p99": 1.9,
+   "mean": 1.1,
+   "max": 2
+  },
+  "incomplete_integrity_flag_share": 0.03717
+ },
+ "eth": {
+  "util_avg_pct": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 1.0,
+   "p75": 7.0,
+   "p90": 26.0,
+   "p99": 53.0,
+   "mean": 7.03
+  },
+  "util_avg_pct_per_link_median": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 1.0,
+   "p75": 15.0,
+   "p90": 26.0,
+   "mean": 7.51
+  },
+  "diurnal_by_hour": [
+   0.2001,
+   0.1457,
+   0.1629,
+   0.3219,
+   0.6278,
+   0.953,
+   1.0999,
+   1.1665,
+   1.2081,
+   1.2504,
+   1.301,
+   1.3598,
+   1.2785,
+   1.234,
+   1.1727,
+   1.1518,
+   1.1828,
+   1.2633,
+   1.4197,
+   1.6238,
+   1.6276,
+   1.2077,
+   0.6952,
+   0.3537
+  ],
+  "weekend_factor": 0.9881,
+  "peak_to_avg_util_ratio": {
+   "p10": 1.93,
+   "p50": 3.5,
+   "p90": 9.75,
+   "mean": 5.017
+  },
+  "capacity_avg_mbps": {
+   "p10": 2.0,
+   "p25": 6.0,
+   "p50": 14.0,
+   "p75": 57.0,
+   "p90": 105.0,
+   "mean": 37.2
+  },
+  "diurnal_definition": "mean AU in hour h divided by overall mean AU",
+  "hour_clock": "hour/weekday of PM_TIMESTAMP_NE minus 15 min"
+ },
+ "alarms": {
+  "rate_per_ne_day_by_key": {
+   "605": 2.882921,
+   "606": 2.871078,
+   "1703": 0.754606,
+   "408": 0.402153,
+   "603": 0.390343,
+   "407": 0.34972,
+   "2200": 0.13648,
+   "401": 0.126021,
+   "604": 0.117248,
+   "1727": 0.091234,
+   "32000": 0.061037,
+   "1501": 0.059619,
+   "15": 0.034685,
+   "2018": 0.032931,
+   "601": 0.027768,
+   "1746": 0.027465,
+   "11": 0.027026,
+   "1741": 0.026419,
+   "1157": 0.022775,
+   "1159": 0.022775,
+   "1156": 0.022775,
+   "40000": 0.022336,
+   "1150": 0.013834,
+   "1151": 0.013834,
+   "5013": 0.012383,
+   "1743": 0.011033,
+   "1169": 0.008941,
+   "1164": 0.008671,
+   "1163": 0.008671,
+   "1153": 0.008671,
+   "1721": 0.008098,
+   "1701": 0.006512,
+   "1759": 0.006276,
+   "32004": 0.006141,
+   "1112": 0.005668,
+   "1765": 0.005635,
+   "1754": 0.005567,
+   "3000": 0.005466,
+   "101": 0.005365,
+   "2009": 0.004454,
+   "100": 0.004353,
+   "2108": 0.004184,
+   "2016": 0.003711,
+   "1760": 0.003576,
+   "1758": 0.003543,
+   "1733": 0.003037,
+   "2113": 0.003037,
+   "2205": 0.002935,
+   "2114": 0.002463,
+   "1102": 0.002429,
+   "1007": 0.002126,
+   "2104": 0.001687,
+   "1006": 0.00162,
+   "1008": 0.001485,
+   "2100": 0.001485,
+   "32003": 0.001417,
+   "907": 0.001383,
+   "1770": 0.001316,
+   "2107": 0.000877,
+   "2040": 0.000844,
+   "2012": 0.00081,
+   "2250": 0.000776,
+   "2043": 0.000742,
+   "40002": 0.000709,
+   "1751": 0.000675,
+   "1777": 0.000607,
+   "1735": 0.000607,
+   "29": 0.000607,
+   "1749": 0.000472,
+   "1750": 0.000472,
+   "1745": 0.000439,
+   "31000": 0.000405,
+   "1771": 0.000304,
+   "2110": 0.000304,
+   "2105": 0.000304,
+   "40014": 0.00027,
+   "2102": 0.000202,
+   "911": 0.000202,
+   "32001": 0.000202,
+   "1737": 0.000101,
+   "2037": 6.7e-05,
+   "1769": 6.7e-05,
+   "5003": 6.7e-05,
+   "906": 3.4e-05,
+   "1748": 3.4e-05,
+   "2220": 3.4e-05,
+   "40001": 3.4e-05
+  },
+  "duration_s_by_key": {
+   "606": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "401": {
+    "share_event": 0.0,
+    "share_cleared": 0.9822,
+    "share_open": 0.0178,
+    "cleared": {
+     "p10": 14.0,
+     "p50": 20.0,
+     "p90": 48275.0,
+     "p99": 247393.0,
+     "mean": 14510.2
+    }
+   },
+   "605": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "1701": {
+    "share_event": 0.0,
+    "share_cleared": 0.9534,
+    "share_open": 0.0466,
+    "cleared": {
+     "p10": 34315.0,
+     "p50": 84153.0,
+     "p90": 173284.0,
+     "p99": 431371.5,
+     "mean": 103820.9
+    }
+   },
+   "1164": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "1163": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "2018": {
+    "share_event": 0.0,
+    "share_cleared": 0.9677,
+    "share_open": 0.0323,
+    "cleared": {
+     "p10": 6734.0,
+     "p50": 51728.0,
+     "p90": 172732.1,
+     "p99": 399926.0,
+     "mean": 71185.5
+    }
+   },
+   "1703": {
+    "share_event": 0.0,
+    "share_cleared": 0.9996,
+    "share_open": 0.0004,
+    "cleared": {
+     "p10": 13.0,
+     "p50": 28.0,
+     "p90": 88.0,
+     "p99": 1203.0,
+     "mean": 924.5
+    }
+   },
+   "100": {
+    "share_event": 0.0,
+    "share_cleared": 0.9845,
+    "share_open": 0.0155,
+    "cleared": {
+     "p10": 0.0,
+     "p50": 14.0,
+     "p90": 90174.4,
+     "p99": 251675.1,
+     "mean": 33777.9
+    }
+   },
+   "1153": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "32004": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "15": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "5013": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "1727": {
+    "share_event": 0.0,
+    "share_cleared": 0.9934,
+    "share_open": 0.0066,
+    "cleared": {
+     "p10": 12.0,
+     "p50": 20.0,
+     "p90": 217.0,
+     "p99": 9354.7,
+     "mean": 1585.7
+    }
+   },
+   "1743": {
+    "share_event": 0.0,
+    "share_cleared": 0.9573,
+    "share_open": 0.0427,
+    "cleared": {
+     "p10": 8293.2,
+     "p50": 80448.0,
+     "p90": 173874.0,
+     "p99": 431965.0,
+     "mean": 90768.6
+    }
+   },
+   "1733": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 1.0,
+     "p50": 30.0,
+     "p90": 34.0,
+     "p99": 36.3,
+     "mean": 22.6
+    }
+   },
+   "2200": {
+    "share_event": 0.0,
+    "share_cleared": 0.9951,
+    "share_open": 0.0049,
+    "cleared": {
+     "p10": 13.0,
+     "p50": 18.0,
+     "p90": 94.0,
+     "p99": 2495.5,
+     "mean": 126.4
+    }
+   },
+   "2108": {
+    "share_event": 0.0,
+    "share_cleared": 0.992,
+    "share_open": 0.008,
+    "cleared": {
+     "p10": 0.0,
+     "p50": 86.0,
+     "p90": 76153.5,
+     "p99": 237588.3,
+     "mean": 18637.0
+    }
+   },
+   "603": {
+    "share_event": 0.0,
+    "share_cleared": 0.9981,
+    "share_open": 0.0019,
+    "cleared": {
+     "p10": 11.0,
+     "p50": 14.0,
+     "p90": 59.0,
+     "p99": 1321.2,
+     "mean": 276.2
+    }
+   },
+   "1169": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "1157": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "1159": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "1156": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "1760": {
+    "share_event": 0.0,
+    "share_cleared": 0.9528,
+    "share_open": 0.0472,
+    "cleared": {
+     "p10": 34961.0,
+     "p50": 85254.0,
+     "p90": 173518.0,
+     "p99": 431965.0,
+     "mean": 106109.4
+    }
+   },
+   "11": {
+    "share_event": 0.0,
+    "share_cleared": 0.9988,
+    "share_open": 0.0012,
+    "cleared": {
+     "p10": 24.0,
+     "p50": 80.0,
+     "p90": 337.7,
+     "p99": 1982.5,
+     "mean": 202.8
+    }
+   },
+   "1749": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "1777": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "1735": {
+    "share_event": 0.0,
+    "share_cleared": 0.6923,
+    "share_open": 0.3077,
+    "cleared": {
+     "p10": 12.7,
+     "p50": 68.5,
+     "p90": 86.7,
+     "p99": 902.2,
+     "mean": 110.3
+    }
+   },
+   "1501": {
+    "share_event": 0.0,
+    "share_cleared": 0.9872,
+    "share_open": 0.0128,
+    "cleared": {
+     "p10": 3.0,
+     "p50": 24.0,
+     "p90": 339.3,
+     "p99": 6388.7,
+     "mean": 398.9
+    }
+   },
+   "2205": {
+    "share_event": 0.0,
+    "share_cleared": 0.9663,
+    "share_open": 0.0337,
+    "cleared": {
+     "p10": 10809.5,
+     "p50": 54661.0,
+     "p90": 186453.5,
+     "p99": 431460.9,
+     "mean": 80595.2
+    }
+   },
+   "2114": {
+    "share_event": 0.0,
+    "share_cleared": 0.9865,
+    "share_open": 0.0135,
+    "cleared": {
+     "p10": 2401.8,
+     "p50": 28812.0,
+     "p90": 109420.6,
+     "p99": 293957.4,
+     "mean": 49523.7
+    }
+   },
+   "2113": {
+    "share_event": 0.0,
+    "share_cleared": 0.9674,
+    "share_open": 0.0326,
+    "cleared": {
+     "p10": 2405.0,
+     "p50": 48099.0,
+     "p90": 178922.0,
+     "p99": 431418.7,
+     "mean": 77270.9
+    }
+   },
+   "1765": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "408": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "1741": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "3000": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "907": {
+    "share_event": 0.0,
+    "share_cleared": 0.8889,
+    "share_open": 0.1111,
+    "cleared": {
+     "p10": 34896.4,
+     "p50": 85289.5,
+     "p90": 234257.7,
+     "p99": 432018.6,
+     "mean": 113992.5
+    }
+   },
+   "1112": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "1150": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "1151": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "604": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 18.0,
+     "p50": 35.0,
+     "p90": 105.0,
+     "p99": 260.5,
+     "mean": 53.8
+    }
+   },
+   "1750": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "1746": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "407": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "1754": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "1759": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "1758": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "32003": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "40002": {
+    "share_event": 0.0,
+    "share_cleared": 0.9545,
+    "share_open": 0.0455,
+    "cleared": {
+     "p10": 1194.0,
+     "p50": 1196.0,
+     "p90": 27707.0,
+     "p99": 54177.2,
+     "mean": 6960.4
+    }
+   },
+   "101": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 0.0,
+     "p50": 98.0,
+     "p90": 157.0,
+     "p99": 219.3,
+     "mean": 75.4
+    }
+   },
+   "1770": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 12.8,
+     "p50": 14.0,
+     "p90": 16.0,
+     "p99": 16.6,
+     "mean": 14.3
+    }
+   },
+   "32000": {
+    "share_event": 0.0,
+    "share_cleared": 0.9962,
+    "share_open": 0.0038,
+    "cleared": {
+     "p10": 44.0,
+     "p50": 374.0,
+     "p90": 5322.5,
+     "p99": 86466.9,
+     "mean": 4713.1
+    }
+   },
+   "1721": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "1007": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 19.0,
+     "p99": 21.4,
+     "mean": 6.7
+    }
+   },
+   "31000": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 126.4,
+     "p50": 133.0,
+     "p90": 138.5,
+     "p99": 139.0,
+     "mean": 132.5
+    }
+   },
+   "40014": {
+    "share_event": 0.0,
+    "share_cleared": 0.75,
+    "share_open": 0.25
+   },
+   "2009": {
+    "share_event": 0.0,
+    "share_cleared": 0.9545,
+    "share_open": 0.0455,
+    "cleared": {
+     "p10": 36908.0,
+     "p50": 85932.0,
+     "p90": 231373.0,
+     "p99": 431656.8,
+     "mean": 113163.0
+    }
+   },
+   "2043": {
+    "share_event": 0.0,
+    "share_cleared": 0.9545,
+    "share_open": 0.0455,
+    "cleared": {
+     "p10": 34017.0,
+     "p50": 84175.0,
+     "p90": 230730.0,
+     "p99": 397257.4,
+     "mean": 110892.0
+    }
+   },
+   "2016": {
+    "share_event": 0.0,
+    "share_cleared": 0.9545,
+    "share_open": 0.0455,
+    "cleared": {
+     "p10": 36929.0,
+     "p50": 85942.0,
+     "p90": 231383.0,
+     "p99": 431666.0,
+     "mean": 113172.7
+    }
+   },
+   "2040": {
+    "share_event": 0.0,
+    "share_cleared": 0.96,
+    "share_open": 0.04,
+    "cleared": {
+     "p10": 8439.7,
+     "p50": 83570.0,
+     "p90": 213760.6,
+     "p99": 391855.8,
+     "mean": 99007.5
+    }
+   },
+   "2012": {
+    "share_event": 0.0,
+    "share_cleared": 0.9583,
+    "share_open": 0.0417,
+    "cleared": {
+     "p10": 28748.4,
+     "p50": 84167.0,
+     "p90": 219624.6,
+     "p99": 393588.2,
+     "mean": 103312.6
+    }
+   },
+   "40000": {
+    "share_event": 0.0,
+    "share_cleared": 0.8312,
+    "share_open": 0.1688,
+    "cleared": {
+     "p10": 11.3,
+     "p50": 447.5,
+     "p90": 5312.9,
+     "p99": 18837.5,
+     "mean": 1843.1
+    }
+   },
+   "1751": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "1745": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "29": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "1102": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "1771": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 42.4,
+     "p50": 44.0,
+     "p90": 46.0,
+     "p99": 46.0,
+     "mean": 43.9
+    }
+   },
+   "1006": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "1008": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "2100": {
+    "share_event": 0.0,
+    "share_cleared": 0.9773,
+    "share_open": 0.0227,
+    "cleared": {
+     "p10": 88.2,
+     "p50": 10831.0,
+     "p90": 55737.8,
+     "p99": 293072.7,
+     "mean": 28413.5
+    }
+   },
+   "2107": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 143.0,
+     "p50": 7817.0,
+     "p90": 22848.0,
+     "p99": 63361.8,
+     "mean": 12289.4
+    }
+   },
+   "2102": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 400.0,
+     "p50": 6566.5,
+     "p90": 8001.0,
+     "p99": 8001.0,
+     "mean": 4989.2
+    }
+   },
+   "2110": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 32.0,
+     "p50": 1201.0,
+     "p90": 21861.0,
+     "p99": 31368.6,
+     "mean": 8036.1
+    }
+   },
+   "2105": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 132.2,
+     "p50": 493.0,
+     "p90": 12491.2,
+     "p99": 18547.1,
+     "mean": 4447.0
+    }
+   },
+   "2104": {
+    "share_event": 0.0,
+    "share_cleared": 0.98,
+    "share_open": 0.02,
+    "cleared": {
+     "p10": 13.0,
+     "p50": 7133.0,
+     "p90": 53616.2,
+     "p99": 294581.0,
+     "mean": 26338.2
+    }
+   },
+   "911": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "2037": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0
+   },
+   "906": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "32001": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 18.0,
+     "p50": 18.5,
+     "p90": 20.0,
+     "p99": 20.0,
+     "mean": 18.8
+    }
+   },
+   "601": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 12.0,
+     "p50": 16.0,
+     "p90": 39.0,
+     "p99": 134.5,
+     "mean": 24.5
+    }
+   },
+   "1748": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0
+   },
+   "1737": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "2220": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0
+   },
+   "40001": {
+    "share_event": 0.0,
+    "share_cleared": 0.5,
+    "share_open": 0.5
+   },
+   "1769": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "2250": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 13.0,
+     "p50": 23.0,
+     "p90": 1067.0,
+     "p99": 1294.8,
+     "mean": 232.9
+    }
+   },
+   "5003": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   }
+  },
+  "key_description": {
+   "606": "Radio interface is down",
+   "401": "Loss of Carrier",
+   "605": "Radio interface is up",
+   "1701": "Cable open",
+   "1164": "CLI Configuration script executed successfully",
+   "1163": "CLI configuration script activation started",
+   "2018": "E1/DS1 Unexpected signal on TDM-LIC TDM port",
+   "1703": "RFU communication failure",
+   "100": "LAG is not fully functional - LAG Degraded",
+   "1153": "Configuration successfully restored from file backup",
+   "32004": "Unit Performed Power up",
+   "15": "NTP locked on server X.X.X.X",
+   "5013": "System sync reference T0 quality has changed",
+   "1727": "RFU RX level out of range",
+   "1743": "Expected Card is missing in slot",
+   "1733": "RFU synthesizer unlocked",
+   "2200": "Multi Carrier ABC LOF",
+   "2108": "STM-1/OC-3 Channel 1 removed from ABC group",
+   "603": "Radio loss of frame",
+   "1169": "Configuration restore operation started",
+   "1157": "Configuration file transfer successful",
+   "1159": "Configuration file transfer in progress",
+   "1156": "User issued command for transfer of configuration file",
+   "1760": "Power Supply is missing in slot",
+   "11": "NTP locked on local clock",
+   "1749": "Slot was Disabled",
+   "1777": "RFU TX Mute with timeout",
+   "1735": "RFU TX Mute",
+   "1501": "Remote communication failure",
+   "2205": "LVDS RX Error slot N",
+   "2114": "STM-1/OC-3 Channel 3 removed from ABC group",
+   "2113": "STM-1/OC-3 Channel 2 removed from ABC group",
+   "1765": "Main Board was reset",
+   "408": "Ethernet interface is down",
+   "1741": "Card was inserted to slot",
+   "3000": "Chassis was reset",
+   "907": "Activation key violation",
+   "1112": "Software download status:",
+   "1150": "Configuration file number N backup generation started",
+   "1151": "Configuration file backup created",
+   "604": "Radio signal degrade",
+   "1750": "Slot was Enabled",
+   "1746": "Card operational state is Up",
+   "407": "Ethernet interface is up",
+   "1754": "FAN Card was inserted to slot",
+   "1759": "Power Supply was inserted to slot",
+   "1758": "Power Supply was extracted from slot",
+   "32003": "Unit was reset",
+   "40002": "NE UTC time is not in sync with server time",
+   "101": "LAG operational state is down",
+   "1770": "RFU cable loss of frame",
+   "32000": "Under voltage",
+   "1721": "RFU reset",
+   "1007": "Radio protection no mate: mate radio interface is missing or disabled",
+   "31000": "Insufficient conditions for MIMO",
+   "40014": "RADIO ACTIVE",
+   "2009": "Loss-of-frames alarm on TDM service",
+   "2043": "A member of TDM-LIC card protection group is missing",
+   "2016": "Loss Of Signal (LOS) on TDM-LIC TDM port",
+   "2040": "Unequipped label received on TDM-LIC VC12/VC11",
+   "2012": "Alarm Indication Signal (AIS) on TDM-LIC TDM port",
+   "40000": "LOST CONTACT",
+   "1751": "Card on slot was Reset",
+   "1745": "Card operational state is Down",
+   "29": "Unit Reset",
+   "1102": "Software installation status:",
+   "1771": "RFU cable error",
+   "1006": "Radio protection switchover - reason",
+   "1008": "Remote switchover request was sent - reason",
+   "2100": "Loss of Signal on Line Interface (LOS) on STM-1/OC-3 port.",
+   "2107": "STM-1/OC-3 Loopback.",
+   "2102": "Alarm Indication Signal on Line Interface (MS-AIS/AIS-L) received.",
+   "2110": "SFP absent in STM-1/OC-3 port.",
+   "2105": "MS-AIS/AIS-L on Radio Interface detected.",
+   "2104": "Loss of STM-1/OC-3 Frame on Radio Interface",
+   "911": "Activation key violation sanction is enforced",
+   "2037": "Remote Defect Indication (RDI) received on TDM-LIC VC12/VC11",
+   "906": "Activation key loaded successfully",
+   "32001": "Over voltage",
+   "601": "Radio excessive BER",
+   "1748": "Unexpected Card Type in slot",
+   "1737": "Card was extracted from slot",
+   "2220": "Multi Carrier ABC Channel Id Mismatch Ch2",
+   "40001": "HTTP LOGON FAILURE",
+   "1769": "Unit Performed Power up",
+   "2250": "Enhanced Multi Carrier ABC LOF",
+   "5003": "LLDP topology change"
+  },
+  "key_convention": "ALARM_ID string; LOST CONTACT = 40000; 'noid:<description>' when ALARM_ID is absent",
+  "config_backup_sequence": {
+   "complete_share": 1.0,
+   "in_order_share": 1.0,
+   "lag_s_q": {
+    "config_backup_created": {
+     "p10": 10,
+     "p25": 11,
+     "p5": 6,
+     "p50": 11,
+     "p75": 12,
+     "p90": 13,
+     "p95": 13
+    },
+    "config_transfer_command": {
+     "p10": 36,
+     "p25": 36,
+     "p5": 35,
+     "p50": 37,
+     "p75": 37,
+     "p90": 37,
+     "p95": 37
+    },
+    "config_transfer_in_progress": {
+     "p10": 36,
+     "p25": 36,
+     "p5": 35,
+     "p50": 37,
+     "p75": 37,
+     "p90": 37,
+     "p95": 37
+    },
+    "config_transfer_successful": {
+     "p10": 37,
+     "p25": 37,
+     "p5": 36,
+     "p50": 38,
+     "p75": 38,
+     "p90": 38,
+     "p95": 38
+    }
+   },
+   "step_share": {
+    "config_backup_created": 1.0,
+    "config_transfer_command": 1.0,
+    "config_transfer_in_progress": 1.0,
+    "config_transfer_successful": 1.0
+   },
+   "steps": [
+    "config_backup_started",
+    "config_backup_created",
+    "config_transfer_command",
+    "config_transfer_in_progress",
+    "config_transfer_successful"
+   ],
+   "window_s": 900
+  },
+  "device_share_by_key": {
+   "a1102_software_installation_status": {
+    "IP-20C": 1.0
+   },
+   "a1112_software_download_status": {
+    "IP-20C": 1.0
+   },
+   "a1153_configuration_successfully_restored_from_file_ba": {
+    "IP-20A": 0.15789,
+    "IP-20C": 0.18797,
+    "IP-20N": 0.46241,
+    "IP-50E": 0.19173
+   },
+   "a1163_cli_configuration_script_activation_started": {
+    "IP-20A": 0.15985,
+    "IP-20C": 0.18587,
+    "IP-20N": 0.46097,
+    "IP-50E": 0.19331
+   },
+   "a1164_cli_configuration_script_executed_successfully": {
+    "IP-20A": 0.15985,
+    "IP-20C": 0.18587,
+    "IP-20N": 0.46097,
+    "IP-50E": 0.19331
+   },
+   "a1169_configuration_restore_operation_started": {
+    "IP-20A": 0.14964,
+    "IP-20C": 0.22263,
+    "IP-20N": 0.44161,
+    "IP-50E": 0.18613
+   },
+   "a1737_card_was_extracted_from_slot": {
+    "IP-20N": 1.0
+   },
+   "a1741_card_was_inserted_to_slot": {
+    "IP-20A": 0.32184,
+    "IP-20N": 0.67816
+   },
+   "a1743_expected_card_is_missing_in_slot": {
+    "IP-20A": 0.32927,
+    "IP-20N": 0.67073
+   },
+   "a1754_fan_card_was_inserted_to_slot": {
+    "IP-20A": 0.25455,
+    "IP-20N": 0.74545
+   },
+   "a1758_power_supply_was_extracted_from_slot": {
+    "IP-20A": 0.4,
+    "IP-20N": 0.6
+   },
+   "a1759_power_supply_was_inserted_to_slot": {
+    "IP-20A": 0.22581,
+    "IP-20N": 0.77419
+   },
+   "a1760_power_supply_is_missing_in_slot": {
+    "IP-20A": 0.39623,
+    "IP-20N": 0.60377
+   },
+   "a1770_rfu_cable_loss_of_frame": {
+    "IP-20N": 1.0
+   },
+   "a1771_rfu_cable_error": {
+    "IP-20N": 1.0
+   },
+   "a1777_rfu_tx_mute_with_timeout": {
+    "IP-20C": 1.0
+   },
+   "a2016_loss_of_signal_los_on_tdm_lic_tdm_port": {
+    "IP-20N": 1.0
+   },
+   "a2018_e1_ds1_unexpected_signal_on_tdm_lic_tdm_port": {
+    "IP-20A": 0.33871,
+    "IP-20N": 0.66129
+   },
+   "a2040_unequipped_label_received_on_tdm_lic_vc12_vc11": {
+    "IP-20N": 1.0
+   },
+   "a2043_a_member_of_tdm_lic_card_protection_group_is_mis": {
+    "IP-20N": 1.0
+   },
+   "a2100_loss_of_signal_on_line_interface_los_on_stm_1_oc": {
+    "IP-20N": 1.0
+   },
+   "a2104_loss_of_stm_1_oc_3_frame_on_radio_interface": {
+    "IP-20N": 1.0
+   },
+   "a2107_stm_1_oc_3_loopback": {
+    "IP-20N": 1.0
+   },
+   "a2108_stm_1_oc_3_channel_1_removed_from_abc_group": {
+    "IP-20A": 0.184,
+    "IP-20N": 0.816
+   },
+   "a2113_stm_1_oc_3_channel_2_removed_from_abc_group": {
+    "IP-20A": 0.25,
+    "IP-20N": 0.75
+   },
+   "a2114_stm_1_oc_3_channel_3_removed_from_abc_group": {
+    "IP-20N": 1.0
+   },
+   "a2205_lvds_rx_error_slot_4": {
+    "IP-20A": 0.25843,
+    "IP-20N": 0.74157
+   },
+   "a2220_multi_carrier_abc_channel_id_mismatch_ch2": {
+    "IP-20C": 1.0
+   },
+   "a40001_http_logon_failure": {
+    "IP-10": 0.71429,
+    "IP-20A": 0.14286,
+    "IP-20C": 0.14286
+   },
+   "a40002_ne_utc_time_is_not_in_sync_with_server_time": {
+    "IP-20C": 1.0
+   },
+   "a714_fan_failure": {
+    "IP-10": 1.0
+   },
+   "a907_activation_key_violation": {
+    "IP-20A": 0.46667,
+    "IP-20C": 0.08889,
+    "IP-20N": 0.44444
+   },
+   "card_down": {
+    "IP-20A": 0.07692,
+    "IP-20N": 0.92308
+   },
+   "card_reset": {
+    "IP-20A": 0.05,
+    "IP-20N": 0.95
+   },
+   "card_up": {
+    "IP-20A": 0.31081,
+    "IP-20N": 0.68919
+   },
+   "chassis_reset": {
+    "IP-20A": 0.25309,
+    "IP-20N": 0.74691
+   },
+   "config_backup_created": {
+    "IP-20C": 0.90244,
+    "IP-20N": 0.09268,
+    "IP-50E": 0.00488
+   },
+   "config_backup_started_file": {
+    "IP-20C": 0.90452,
+    "IP-20N": 0.09548
+   },
+   "config_transfer_command": {
+    "IP-20A": 0.05994,
+    "IP-20C": 0.63012,
+    "IP-20N": 0.23246,
+    "IP-50E": 0.07749
+   },
+   "config_transfer_in_progress": {
+    "IP-20A": 0.05994,
+    "IP-20C": 0.63012,
+    "IP-20N": 0.23246,
+    "IP-50E": 0.07749
+   },
+   "config_transfer_successful": {
+    "IP-20A": 0.05994,
+    "IP-20C": 0.63012,
+    "IP-20N": 0.23246,
+    "IP-50E": 0.07749
+   },
+   "emc_abc_lof": {
+    "IP-50E": 1.0
+   },
+   "eth_interface_down": {
+    "IP-20A": 0.04531,
+    "IP-20C": 0.83656,
+    "IP-20N": 0.11796,
+    "IP-50E": 0.00017
+   },
+   "eth_interface_up": {
+    "IP-20A": 0.00607,
+    "IP-20C": 0.96887,
+    "IP-20N": 0.02207,
+    "IP-50E": 0.00299
+   },
+   "eth_loss_of_carrier": {
+    "IP-20A": 0.05985,
+    "IP-20C": 0.7553,
+    "IP-20N": 0.17399,
+    "IP-50E": 0.01086
+   },
+   "if_cable_open": {
+    "IP-10": 0.06311,
+    "IP-20A": 0.71845,
+    "IP-20N": 0.21845
+   },
+   "lag_degraded": {
+    "IP-20A": 0.32558,
+    "IP-20N": 0.67442
+   },
+   "lag_down": {
+    "IP-20A": 0.49057,
+    "IP-20N": 0.50943
+   },
+   "lost_contact": {
+    "IP-10": 0.03194,
+    "IP-20A": 0.01106,
+    "IP-20C": 0.90541,
+    "IP-20N": 0.03563,
+    "IP-50E": 0.01597
+   },
+   "main_board_reset": {
+    "IP-20A": 0.2515,
+    "IP-20N": 0.7485
+   },
+   "mc_abc_lof": {
+    "IP-20A": 0.01107,
+    "IP-20C": 0.9631,
+    "IP-20N": 0.02583
+   },
+   "ntp_local_clock": {
+    "IP-20A": 0.03283,
+    "IP-20C": 0.51465,
+    "IP-20N": 0.19109,
+    "IP-50E": 0.26143
+   },
+   "power_over_voltage": {
+    "IP-20C": 1.0
+   },
+   "power_under_voltage": {
+    "IP-20C": 0.96592,
+    "IP-20N": 0.03408
+   },
+   "protection_no_mate": {
+    "IP-20N": 1.0
+   },
+   "protection_remote_switch_request": {
+    "IP-20N": 1.0
+   },
+   "protection_switch": {
+    "IP-20N": 1.0
+   },
+   "radio_excessive_ber": {
+    "IP-20C": 0.97813,
+    "IP-50E": 0.02187
+   },
+   "radio_interface_down": {
+    "IP-20A": 0.0018,
+    "IP-20C": 0.99229,
+    "IP-20N": 0.00471,
+    "IP-50E": 0.0012
+   },
+   "radio_interface_up": {
+    "IP-20A": 0.00185,
+    "IP-20C": 0.99165,
+    "IP-20N": 0.00471,
+    "IP-50E": 0.00179
+   },
+   "radio_lof": {
+    "IP-10": 0.0006,
+    "IP-20A": 0.01566,
+    "IP-20C": 0.93795,
+    "IP-20N": 0.03933,
+    "IP-50E": 0.00645
+   },
+   "radio_signal_degrade": {
+    "IP-20A": 0.00661,
+    "IP-20C": 0.97786,
+    "IP-20N": 0.00029,
+    "IP-50E": 0.01524
+   },
+   "remote_comm_failure": {
+    "IP-10": 0.00389,
+    "IP-20A": 0.03446,
+    "IP-20C": 0.8527,
+    "IP-20N": 0.09728,
+    "IP-50E": 0.01167
+   },
+   "rfu_comm_failure": {
+    "IP-10": 0.00058,
+    "IP-20A": 0.00755,
+    "IP-20N": 0.99187
+   },
+   "rfu_reset": {
+    "IP-20A": 0.0875,
+    "IP-20N": 0.9125
+   },
+   "rfu_synthesizer_unlocked": {
+    "IP-20C": 0.08889,
+    "IP-20N": 0.91111
+   },
+   "rfu_tx_mute": {
+    "IP-20C": 1.0
+   },
+   "rsl_out_of_range": {
+    "IP-20A": 0.01466,
+    "IP-20C": 0.89186,
+    "IP-20N": 0.07918,
+    "IP-50E": 0.0143
+   },
+   "rsl_out_of_range_ip10": {
+    "IP-10": 1.0
+   },
+   "sync_source_change": {
+    "IP-20A": 0.11111,
+    "IP-20C": 0.42857,
+    "IP-20N": 0.3254,
+    "IP-50E": 0.13492
+   },
+   "tdm_ais": {
+    "IP-20N": 1.0
+   },
+   "tdm_lof": {
+    "IP-20N": 1.0
+   },
+   "unit_power_up": {
+    "IP-20C": 1.0
+   },
+   "unit_power_up_32004": {
+    "IP-20C": 0.88108,
+    "IP-50E": 0.11892
+   },
+   "unit_reset": {
+    "IP-20C": 1.0
+   },
+   "unit_was_reset": {
+    "IP-50E": 1.0
+   }
+  },
+  "bg_spont": {
+   "rfu_comm_failure": {
+    "dur_s": {
+     "p10": 13,
+     "p25": 16,
+     "p50": 26,
+     "p75": 44,
+     "p90": 78,
+     "p95": 120
+    },
+    "rate_per_ne_day": 0.00178,
+    "rate_all_per_ne_day": 0.57753,
+    "chronic_share": 0.00978,
+    "chronic_rate_per_day": {
+     "p10": 1.128,
+     "p25": 1.2,
+     "p50": 1.22,
+     "p75": 1.98,
+     "p90": 174.036,
+     "p99": 277.2696
+    }
+   },
+   "eth_loss_of_carrier": {
+    "dur_s": {
+     "p10": 14,
+     "p25": 15,
+     "p50": 19,
+     "p75": 68,
+     "p90": 900,
+     "p97": 3600
+    },
+    "rate_per_ne_day": 0.02367,
+    "rate_all_per_ne_day": 0.1346,
+    "chronic_share": 0.01761,
+    "chronic_rate_per_day": {
+     "p10": 1.2,
+     "p25": 1.44,
+     "p50": 2.04,
+     "p75": 3.14,
+     "p90": 10.708,
+     "p99": 37.6648
+    }
+   },
+   "sync_holdover": {
+    "dur_s": {
+     "p10": 10,
+     "p50": 60,
+     "p90": 600,
+     "p99": 3600
+    },
+    "rate_per_ne_day": 0.0,
+    "rate_all_per_ne_day": 0.0,
+    "chronic_share": 0.0
+   },
+   "temperature_extreme": {
+    "dur_s": {
+     "p10": 300,
+     "p25": 1800,
+     "p50": 9624,
+     "p75": 16228,
+     "p90": 28383
+    },
+    "rate_per_ne_day": 0.0,
+    "rate_all_per_ne_day": 0.0,
+    "chronic_share": 0.0
+   },
+   "power_under_voltage": {
+    "dur_s": {
+     "p10": 43,
+     "p25": 95,
+     "p50": 360,
+     "p75": 1619,
+     "p90": 4899,
+     "p95": 11600
+    },
+    "rate_per_ne_day": 0.05452,
+    "rate_all_per_ne_day": 0.07002,
+    "chronic_share": 0.00783,
+    "chronic_rate_per_day": {
+     "p10": 1.37,
+     "p25": 1.775,
+     "p50": 2.17,
+     "p75": 2.43,
+     "p90": 2.592,
+     "p99": 2.6892
+    }
+   },
+   "protection_switch": {
+    "dur_s": {
+     "p50": 0
+    },
+    "rate_per_ne_day": 0.00133,
+    "rate_all_per_ne_day": 0.00133,
+    "chronic_share": 0.0
+   }
+  },
+  "chronic_rf": {
+   "rsl_out_of_range": {
+    "share": 0.0137,
+    "rate_per_day": {
+     "p10": 1.248,
+     "p25": 1.48,
+     "p50": 4.06,
+     "p75": 5.48,
+     "p90": 13.18,
+     "p99": 22.36
+    },
+    "top10pct_share_target": 1.0,
+    "gini_target": 0.9842
+   },
+   "radio_lof": {
+    "share": 0.06458,
+    "rate_per_day": {
+     "p10": 1.304,
+     "p25": 1.6,
+     "p50": 2.98,
+     "p75": 5.88,
+     "p90": 10.372,
+     "p99": 50.5744
+    },
+    "top10pct_share_target": 0.9424,
+    "gini_target": 0.9499
+   },
+   "radio_signal_degrade": {
+    "share": 0.01174,
+    "rate_per_day": {
+     "p10": 1.89,
+     "p25": 2.315,
+     "p50": 3.25,
+     "p75": 6.63,
+     "p90": 26.48,
+     "p99": 43.364
+    },
+    "top10pct_share_target": 0.9988,
+    "gini_target": 0.9902
+   }
+  },
+  "physical": {
+   "lof_episode_with_ber": 0.0551,
+   "ber_row_with_lof": 0.6877,
+   "ber_rate_per_ne_day": 0.00228,
+   "ber_rate_all_per_ne_day": 0.03221,
+   "ip20n_lof_episode_with_ew": 0.0,
+   "ip20n_degrade_episode_with_ew": 0.0,
+   "loc_with_eth_if_down": 0.8785,
+   "loc_with_eth_if_up": 0.8447,
+   "keep": {
+    "radio_excessive_ber": 0.0,
+    "radio_early_warning": 0.103,
+    "eth_interface_down": 0.3248,
+    "eth_interface_up": 0.3538
+   },
+   "lof_to_ber_lag_s": {
+    "p10": -47.0,
+    "p25": -21.0,
+    "p50": 6.0,
+    "p75": 28.0,
+    "p90": 46.0,
+    "p99": 59.0
+   },
+   "ber_dur_s": {
+    "p10": 12,
+    "p25": 13,
+    "p50": 16,
+    "p75": 22,
+    "p90": 39,
+    "p95": 57,
+    "p99": 134
+   }
+  },
+  "hour_profile_by_key": {
+   "radio_lof": [
+    0.769,
+    0.251,
+    0.485,
+    0.217,
+    0.272,
+    1.102,
+    1.04,
+    0.66,
+    0.731,
+    0.901,
+    1.328,
+    1.012,
+    0.849,
+    0.891,
+    0.987,
+    1.431,
+    0.987,
+    1.146,
+    1.283,
+    1.624,
+    2.856,
+    2.318,
+    0.223,
+    0.635
+   ],
+   "eth_loss_of_carrier": [
+    0.99,
+    0.393,
+    0.725,
+    0.3,
+    0.5,
+    0.68,
+    0.926,
+    0.572,
+    0.463,
+    0.585,
+    1.737,
+    0.966,
+    0.873,
+    1.183,
+    0.677,
+    1.047,
+    0.353,
+    0.77,
+    1.088,
+    1.249,
+    4.367,
+    2.081,
+    0.602,
+    0.875
+   ],
+   "rfu_comm_failure": [
+    0.746,
+    0.746,
+    0.739,
+    0.584,
+    0.693,
+    0.581,
+    0.594,
+    0.575,
+    0.56,
+    0.574,
+    0.603,
+    0.634,
+    0.734,
+    2.063,
+    0.621,
+    0.633,
+    0.6,
+    0.849,
+    0.784,
+    0.76,
+    3.246,
+    4.354,
+    0.807,
+    0.92
+   ],
+   "rsl_out_of_range": [
+    0.543,
+    0.426,
+    0.512,
+    0.483,
+    0.723,
+    1.165,
+    0.395,
+    0.313,
+    0.326,
+    0.765,
+    1.14,
+    0.842,
+    1.302,
+    0.63,
+    0.857,
+    1.271,
+    1.165,
+    1.886,
+    0.921,
+    0.985,
+    3.743,
+    2.347,
+    0.588,
+    0.671
+   ],
+   "lost_contact": [
+    1.584,
+    1.351,
+    1.139,
+    1.346,
+    0.075,
+    0.189,
+    1.142,
+    0.746,
+    0.589,
+    0.501,
+    1.24,
+    0.847,
+    0.987,
+    0.631,
+    1.064,
+    2.9,
+    1.052,
+    1.361,
+    1.301,
+    0.612,
+    0.232,
+    0.652,
+    1.074,
+    1.384
+   ],
+   "eth_interface_up": [
+    0.58,
+    0.358,
+    0.593,
+    0.119,
+    0.465,
+    0.454,
+    1.109,
+    0.282,
+    0.371,
+    0.712,
+    2.443,
+    0.996,
+    0.44,
+    1.282,
+    0.607,
+    1.057,
+    0.642,
+    0.849,
+    1.213,
+    1.292,
+    4.962,
+    1.324,
+    0.732,
+    1.118
+   ],
+   "sync_source_change": [
+    0.716,
+    0.0,
+    1.081,
+    0.108,
+    0.57,
+    0.64,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.189,
+    0.432,
+    0.0,
+    1.25,
+    0.125,
+    1.189,
+    0.0,
+    0.25,
+    0.0,
+    1.081,
+    11.17,
+    3.731,
+    0.0,
+    0.466
+   ],
+   "rfu_reset": [
+    0.0,
+    0.414,
+    2.349,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.935,
+    0.0,
+    0.414,
+    2.069,
+    0.0,
+    1.935,
+    0.0,
+    0.0,
+    0.0,
+    1.935,
+    8.396,
+    4.138,
+    0.0,
+    0.414
+   ],
+   "eth_interface_down": [
+    0.468,
+    0.35,
+    0.607,
+    0.124,
+    0.391,
+    0.367,
+    1.146,
+    0.278,
+    0.375,
+    0.712,
+    2.488,
+    0.922,
+    0.439,
+    1.321,
+    0.77,
+    0.892,
+    0.628,
+    0.818,
+    1.233,
+    1.317,
+    5.162,
+    1.39,
+    0.73,
+    1.071
+   ],
+   "radio_interface_down": [
+    1.086,
+    0.226,
+    1.065,
+    0.212,
+    0.288,
+    0.675,
+    1.303,
+    0.936,
+    1.166,
+    0.694,
+    1.379,
+    1.047,
+    0.965,
+    0.513,
+    0.968,
+    1.092,
+    0.838,
+    1.412,
+    1.342,
+    1.041,
+    3.031,
+    1.903,
+    0.215,
+    0.604
+   ],
+   "remote_comm_failure": [
+    1.58,
+    0.902,
+    0.85,
+    0.287,
+    0.25,
+    0.431,
+    0.87,
+    0.916,
+    0.61,
+    0.48,
+    1.321,
+    1.046,
+    1.055,
+    0.761,
+    0.873,
+    1.531,
+    1.5,
+    1.294,
+    0.695,
+    0.545,
+    2.408,
+    2.601,
+    0.424,
+    0.77
+   ],
+   "radio_signal_degrade": [
+    0.328,
+    0.217,
+    0.35,
+    0.189,
+    0.171,
+    0.242,
+    1.763,
+    1.421,
+    1.917,
+    1.411,
+    1.481,
+    1.273,
+    1.386,
+    0.278,
+    0.968,
+    1.294,
+    2.114,
+    2.343,
+    2.149,
+    0.912,
+    0.352,
+    0.459,
+    0.385,
+    0.595
+   ],
+   "power_under_voltage": [
+    0.394,
+    0.338,
+    0.071,
+    0.094,
+    0.108,
+    0.284,
+    0.69,
+    1.082,
+    1.227,
+    1.176,
+    1.792,
+    1.875,
+    1.629,
+    1.402,
+    1.703,
+    1.435,
+    1.337,
+    1.221,
+    1.745,
+    1.125,
+    0.887,
+    0.748,
+    0.792,
+    0.845
+   ],
+   "radio_excessive_ber": [
+    0.444,
+    0.585,
+    0.625,
+    0.643,
+    0.0,
+    0.0,
+    1.759,
+    3.382,
+    3.358,
+    0.578,
+    1.797,
+    1.878,
+    0.703,
+    0.251,
+    0.963,
+    1.517,
+    1.105,
+    1.226,
+    0.63,
+    0.535,
+    0.0,
+    0.139,
+    1.207,
+    0.676
+   ]
+  }
+ },
+ "propagation": {
+  "poll_delay_s_per_hop": {
+   "1": {
+    "p10": 26.0,
+    "p50": 78.0,
+    "p90": 123.0,
+    "mean": 77.0
+   },
+   "2": {
+    "p10": 98.0,
+    "p50": 158.0,
+    "p90": 249.0,
+    "mean": 166.0
+   }
+  },
+  "poll_delay_s_per_hop_all_lc_bursts": {
+   "1": {
+    "p10": 17.0,
+    "p50": 60.0,
+    "p90": 155.0,
+    "mean": 78.0
+   },
+   "2": {
+    "p10": 98.0,
+    "p50": 158.0,
+    "p90": 249.0,
+    "mean": 166.0
+   }
+  },
+  "mgmt_outage_min": {
+   "p10": 0.19,
+   "p25": 4.47,
+   "p50": 7.46,
+   "p75": 19.91,
+   "p90": 88.55,
+   "p99": 313.96,
+   "mean": 30.72
+  },
+  "lc_burst": {
+   "onset_spread_s": {
+    "p10": 57.0,
+    "p50": 178.0,
+    "p90": 280.0,
+    "mean": 181.0
+   },
+   "size_ne": {
+    "p50": 5.0,
+    "p90": 9.5,
+    "mean": 8.1,
+    "max": 87
+   },
+   "duration_to_last_clear_min": {
+    "p10": 7.0,
+    "p50": 16.5,
+    "p90": 164.0,
+    "mean": 43.5
+   },
+   "lcc_frac": {
+    "p50": 0.6,
+    "mean": 0.547
+   }
+  },
+  "rf_lof_to_lc_by_hop": {
+   "0": {
+    "hit_share": 0.0105,
+    "baseline_hit_share_plus1day": 0.0011,
+    "delay_s": {
+     "p10": 24.0,
+     "p50": 121.0,
+     "p90": 456.0,
+     "mean": 190.0
+    }
+   },
+   "1": {
+    "hit_share": 0.0464,
+    "baseline_hit_share_plus1day": 0.0013,
+    "delay_s": {
+     "p10": 33.0,
+     "p50": 148.0,
+     "p90": 295.0,
+     "mean": 170.0
+    }
+   },
+   "2": {
+    "hit_share": 0.0058,
+    "baseline_hit_share_plus1day": 0.0015
+   }
+  },
+  "definitions": "LC = LOST CONTACT (40000); onsets de-flapped per NE (1800 s); LC bursts = LC onsets chained with gaps <= 120 s covering >= 3 sites; per-hop delay = first LC onset at a site minus the burst's first LC onset, hop = radio-site-graph distance from that first site; poll_delay_s_per_hop uses bursts whose sites form a connected radio subgraph (LCC fraction >= 0.6).",
+  "lc_clear": {
+   "cycle_s": 295,
+   "early_share": 0.25,
+   "jitter_s": {
+    "p5": -3,
+    "p25": -1,
+    "p50": 0,
+    "p75": 6,
+    "p95": 12
+   }
+  },
+  "lc_detect": {
+   "max_s": 900
+  }
+ },
+ "scheduled_ops": [
+  {
+   "alarm_key": "1157",
+   "period_s": 86400,
+   "phase_s": 41275,
+   "jitter_s": 2504.0,
+   "share_ne": 0.0039,
+   "cycles_active_share": 0.1724,
+   "slot": "hour 11 of every day",
+   "description": "Configuration file transfer successful"
+  },
+  {
+   "alarm_key": "1159",
+   "period_s": 86400,
+   "phase_s": 41274,
+   "jitter_s": 2503.0,
+   "share_ne": 0.0039,
+   "cycles_active_share": 0.1724,
+   "slot": "hour 11 of every day",
+   "description": "Configuration file transfer in progress"
+  },
+  {
+   "alarm_key": "1156",
+   "period_s": 86400,
+   "phase_s": 41274,
+   "jitter_s": 2503.0,
+   "share_ne": 0.0039,
+   "cycles_active_share": 0.1724,
+   "slot": "hour 11 of every day",
+   "description": "User issued command for transfer of configuration file"
+  },
+  {
+   "alarm_key": "1150",
+   "period_s": 86400,
+   "phase_s": 41238,
+   "jitter_s": 2487.0,
+   "share_ne": 0.0039,
+   "cycles_active_share": 0.1724,
+   "slot": "hour 11 of every day",
+   "description": "Configuration file number N backup generation started"
+  },
+  {
+   "alarm_key": "1151",
+   "period_s": 86400,
+   "phase_s": 41249,
+   "jitter_s": 2488.0,
+   "share_ne": 0.0039,
+   "cycles_active_share": 0.1724,
+   "slot": "hour 11 of every day",
+   "description": "Configuration file backup created"
+  }
+ ],
+ "not_supported": {
+  "link.length_km": "no path length or usable A/Z geolocation for >= 10 links",
+  "link.planned_rx_dbm": "no NON_NMS_INFO planned RX value other than the -99 sentinel in cm_link",
+  "link.planned_tx_dbm": "no NON_NMS_INFO planned TX value other than the -99 sentinel in cm_link"
+ },
+ "realism_2_1": {
+  "shared_var_share": 0.75
+ },
+ "realism_2_4": {
+  "bg_log_offset_sd": 0.135
+ },
+ "realism_6_3": {
+  "carrier_log_sd": 0.1,
+  "rcf_fast_share": 0.35,
+  "rcf_slow_s": 3600
+ },
+ "realism_2_9": {
+  "link_share": 0.02,
+  "min_db": 10,
+  "max_db": 20,
+  "duty": 0.08,
+  "on_mean_s": 10800
+ },
+ "realism_2_2": {
+  "scint_sigma_db": 0.13,
+  "scint_tau_s": 1.0,
+  "scint_link_logsd": 0.9,
+  "scint_fade_per_db": 0.0,
+  "scint_fade_tau_s": 180.0
+ },
+ "realism_2_6": {
+  "mse_sigma_db": 0.17,
+  "mse_link_logsd": 0.6,
+  "xpi_sigma_db": 0.5,
+  "xpi_link_logsd": 0.7,
+  "xpi_tau_s": 60.0
+ },
+ "realism_2_8": {
+  "bbe_per_es_s": {
+   "p10": 1.0,
+   "p25": 1.0,
+   "p50": 4.0,
+   "p75": 12.0,
+   "p90": 30.8,
+   "p95": 37.5,
+   "p99": 59.0
+  },
+  "ses_given_es_by_depth": [
+   [
+    1.5,
+    0.0695
+   ],
+   [
+    4.5,
+    0.0827
+   ],
+   [
+    8.0,
+    0.0938
+   ],
+   [
+    12.5,
+    0.2039
+   ],
+   [
+    17.5,
+    0.6372
+   ],
+   [
+    25.0,
+    0.7393
+   ],
+   [
+    35.0,
+    0.75
+   ]
+  ]
+ },
+ "realism_3_3": {
+  "mse_th_exc_db": -34.0
+ },
+ "realism_3_4": {
+  "mse_th_exc_stuck_share": 0.035,
+  "rsl_t1_stuck_share": 0.0
+ },
+ "model": {
+  "acm_mode": {
+   "share_by_device": {
+    "IP-20C": {
+     "Fixed": 0.0,
+     "Adaptive": 1.0
+    },
+    "IP-50E": {
+     "Fixed": 0.0,
+     "Adaptive": 1.0
+    },
+    "default": {
+     "Fixed": 0.0,
+     "Adaptive": 1.0
+    }
+   },
+   "fixed_ses_excess_db": 2.0,
+   "fixed_bbe_per_es": 10
+  },
+  "atpc": {
+   "share_by_device": {
+    "IP-20C": 0.0015,
+    "IP-50E": 0.0,
+    "default": 0.0015
+   },
+   "range_db": 15,
+   "deadband_db": 3,
+   "guard_db": 3
+  },
+  "c3": {
+   "hold_share": 0.31,
+   "lag_s": {
+    "p0": 0,
+    "p52": 0,
+    "p53": 1,
+    "p84": 1,
+    "p90": 6,
+    "p92": 10,
+    "p100": 60
+   },
+   "hits": {
+    "p0": 1,
+    "p60": 1,
+    "p90": 3,
+    "p98": 8,
+    "p100": 20
+   },
+   "gap_s": {
+    "p0": 1,
+    "p10": 1,
+    "p50": 24,
+    "p90": 789,
+    "p100": 1799
+   },
+   "hold_s": {
+    "p0": 1,
+    "p30": 60,
+    "p68": 1065,
+    "p90": 2600,
+    "p100": 5523
+   },
+   "fanout": {
+    "p0": 0,
+    "p82.8": 0,
+    "p82.9": 1,
+    "p91.4": 1,
+    "p91.5": 2,
+    "p97.1": 2,
+    "p97.2": 3,
+    "p98.5": 3,
+    "p98.6": 4,
+    "p100": 4
+   }
+  },
+  "c4": {
+   "rate_per_15min": {
+    "p0": 45,
+    "p10": 52,
+    "p50": 64,
+    "p90": 95,
+    "p100": 125
+   },
+   "dwell_s": 5,
+   "dwell_max_s": 9,
+   "gap_min_s": 2,
+   "overshoot_db": {
+    "p0": 0.4,
+    "p50": 1.0,
+    "p90": 4.2,
+    "p100": 6.0
+   },
+   "es_p": 0.0008,
+   "es_len_s": 12,
+   "margin_db": 1.0,
+   "hyst_db": 0.0
+  },
+  "rsl_oor_threshold": {
+   "share_tight": 0.005,
+   "tight_offset_db_q": {
+    "p10": 6.0,
+    "p25": 8.0,
+    "p50": 10.5,
+    "p75": 13.5,
+    "p90": 15.0
+   },
+   "abs_dbm_q": {
+    "p5": -97.0,
+    "p10": -94.0,
+    "p25": -90.0,
+    "p50": -87.0,
+    "p75": -84.0,
+    "p90": -81.0,
+    "p95": -78.0
+   },
+   "min_headroom_db": 12.0
+  }
+ },
+ "realism_6_4": {
+  "boot_s": 165.0,
+  "powerup_lag_s": -167,
+  "bg_off_s_q": {
+   "p10": 20.0,
+   "p25": 44.5,
+   "p50": 165.0,
+   "p75": 177.8,
+   "p90": 560.0,
+   "p95": 631.6
+  },
+  "bg_radio_share": 0.3875
+ },
+ "realism_6_5": {
+  "hold_s_q": {
+   "p10": 43.0,
+   "p25": 95.2,
+   "p50": 361.0,
+   "p75": 1626.8,
+   "p90": 5070.0,
+   "p95": 12205.7
+  },
+  "hold_max_share": 0.5,
+  "bg_cycle_uv_share": 0.1875
+ },
+ "realism_6_6": {
+  "mode_mix": {
+   "reboot": 0.0966,
+   "rx": 0.3523,
+   "dead": 0.3977,
+   "comm": 0.1534
+  }
+ },
+ "realism_6_7": {
+  "if_share": 0.9168
+ },
+ "realism_6_8": {
+  "offset_max_s": 36
+ },
+ "realism_6_9": {
+  "r3_floor": 1.1,
+  "r4_share": 0.5
+ },
+ "routing": {
+  "adjacency": {
+   "dead_s_q": {
+    "p0": 1,
+    "p10": 5,
+    "p50": 42,
+    "p90": 131,
+    "p100": 180
+   },
+   "hold_s_q": {
+    "p0": 10,
+    "p10": 20,
+    "p50": 119,
+    "p90": 707,
+    "p100": 900
+   },
+   "hello_s": 10
+  },
+  "flaps": {
+   "trains_per_end_day_q": {
+    "p0": 0.0,
+    "p92.5": 0.0,
+    "p95": 0.2857,
+    "p97.5": 0.5714,
+    "p99": 2.6343,
+    "p99.5": 4.4914,
+    "p100": 28.79
+   },
+   "rows_per_train_q": {
+    "p0": 1,
+    "p50": 1,
+    "p60": 1,
+    "p65": 2,
+    "p75": 2,
+    "p80": 3,
+    "p85": 3,
+    "p90": 4,
+    "p95": 5,
+    "p97.5": 6,
+    "p99": 8,
+    "p99.5": 10.5,
+    "p100": 25
+   },
+   "row_s_q": {
+    "p0": 0.0,
+    "p10": 7.0,
+    "p25": 11.0,
+    "p50": 17.5,
+    "p75": 25.0,
+    "p90": 32.0,
+    "p95": 38.0,
+    "p99": 50.0,
+    "p100": 60
+   },
+   "gap_s_q": {
+    "p0": 0.0,
+    "p10": 2,
+    "p25": 19,
+    "p50": 30,
+    "p75": 42,
+    "p90": 52,
+    "p100": 60
+   },
+   "far_end_share": 0.29,
+   "dip_below_thr_db": 3
+  }
+ },
+ "source": {
+  "kind": "anonymised statistics"
+ }
+}

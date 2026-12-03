@@ -1,0 +1,247 @@
+{
+ "count": {
+  "net_a": {
+   "IP-20C": {
+    "lost_contact_noid": 478,
+    "rsl_out_of_range": 2720,
+    "unit_power_up": 175
+   },
+   "IP-20G": {
+    "chassis_reset": 27,
+    "lost_contact_noid": 3380,
+    "main_board_reset": 38,
+    "power_over_voltage": 9,
+    "power_over_voltage_1761": 1260,
+    "power_under_voltage": 33,
+    "power_under_voltage_1762": 1370,
+    "rsl_out_of_range": 34900,
+    "temperature_extreme": 175,
+    "tsl_out_of_range": 1410
+   },
+   "IP-20GX": {
+    "lost_contact_noid": 23,
+    "rsl_out_of_range": 36,
+    "temperature_extreme": 91
+   },
+   "IP-20N": {
+    "chassis_reset": 1,
+    "lost_contact_noid": 4090,
+    "main_board_reset": 92,
+    "power_under_voltage": 4,
+    "power_under_voltage_1762": 1,
+    "rsl_out_of_range": 554000,
+    "temperature_extreme": 18
+   },
+   "IP-20S": {
+    "lost_contact_noid": 1460,
+    "power_under_voltage": 9,
+    "rsl_out_of_range": 12000,
+    "unit_power_up": 503
+   }
+  },
+  "net_b": {
+   "IP-20C": {
+    "lost_contact": 248,
+    "power_over_voltage": 1,
+    "power_under_voltage": 1,
+    "rsl_out_of_range": 630,
+    "unit_power_up_32004": 163
+   },
+   "IP-20G": {
+    "chassis_reset": 56,
+    "lost_contact": 430,
+    "main_board_reset": 57,
+    "power_over_voltage": 368,
+    "power_under_voltage": 286,
+    "rsl_out_of_range": 473,
+    "temperature_extreme": 689,
+    "tsl_out_of_range": 9
+   },
+   "IP-20N": {
+    "lost_contact": 43,
+    "rsl_out_of_range": 582
+   }
+  },
+  "net_c": {
+   "IP-10": {
+    "a1734_tx_level_out_of_range": 251,
+    "lost_contact": 385,
+    "rsl_out_of_range_ip10": 652,
+    "temperature_idu_ip10": 82
+   },
+   "IP-20C": {
+    "unit_power_up_32004": 1
+   }
+  },
+  "net_d": {
+   "IP-10": {
+    "lost_contact": 41,
+    "rsl_out_of_range_ip10": 3
+   },
+   "IP-20A": {
+    "chassis_reset": 61,
+    "lost_contact": 15,
+    "main_board_reset": 63,
+    "rsl_out_of_range": 60
+   },
+   "IP-20C": {
+    "lost_contact": 1090,
+    "power_over_voltage": 10,
+    "power_under_voltage": 2800,
+    "rsl_out_of_range": 3580,
+    "unit_power_up": 3,
+    "unit_power_up_32004": 275
+   },
+   "IP-20N": {
+    "chassis_reset": 204,
+    "lost_contact": 46,
+    "main_board_reset": 211,
+    "power_under_voltage": 99,
+    "rsl_out_of_range": 387
+   },
+   "IP-50E": {
+    "lost_contact": 20,
+    "rsl_out_of_range": 57,
+    "unit_power_up_32004": 34
+   }
+  }
+ },
+ "families": {
+  "lost_contact": [
+   "lost_contact",
+   "lost_contact_noid"
+  ],
+  "over_voltage": [
+   "power_over_voltage",
+   "power_over_voltage_1761"
+  ],
+  "power_up": [
+   "unit_power_up",
+   "unit_power_up_32004",
+   "main_board_reset",
+   "chassis_reset"
+  ],
+  "rsl_oor": [
+   "rsl_out_of_range",
+   "rsl_out_of_range_ip10"
+  ],
+  "temperature": [
+   "temperature_extreme",
+   "temperature_idu_ip10"
+  ],
+  "tsl_oor": [
+   "tsl_out_of_range",
+   "a1734_tx_level_out_of_range"
+  ],
+  "under_voltage": [
+   "power_under_voltage",
+   "power_under_voltage_1762"
+  ]
+ },
+ "main_board_reset": {
+  "net_a": {
+   "chr": {
+    "after_lost_contact_1h": 0.0526,
+    "control_minus_1d": 0.0,
+    "n": 21
+   },
+   "mbr": {
+    "after_lost_contact_1h": 0.0976,
+    "control_minus_1d": 0.0122,
+    "n": 96
+   },
+   "pu": {
+    "after_lost_contact_1h": 0.1759,
+    "control_minus_1d": 0.0075,
+    "n": 505
+   }
+  },
+  "net_b": {
+   "chr": {
+    "after_lost_contact_1h": 0.1842,
+    "control_minus_1d": 0.0,
+    "n": 43
+   },
+   "mbr": {
+    "after_lost_contact_1h": 0.2051,
+    "control_minus_1d": 0.0,
+    "n": 45
+   },
+   "pu": {
+    "after_lost_contact_1h": 0.0686,
+    "control_minus_1d": 0.0,
+    "n": 120
+   }
+  },
+  "net_c": {
+   "chr": {
+    "after_lost_contact_1h": null,
+    "control_minus_1d": null,
+    "n": 0
+   },
+   "mbr": {
+    "after_lost_contact_1h": null,
+    "control_minus_1d": null,
+    "n": 0
+   },
+   "pu": {
+    "after_lost_contact_1h": 0.0,
+    "control_minus_1d": 0.0,
+    "n": 1
+   }
+  },
+  "net_d": {
+   "chr": {
+    "after_lost_contact_1h": 0.0123,
+    "control_minus_1d": 0.0062,
+    "n": 198
+   },
+   "mbr": {
+    "after_lost_contact_1h": 0.018,
+    "control_minus_1d": 0.006,
+    "n": 209
+   },
+   "pu": {
+    "after_lost_contact_1h": 0.3743,
+    "control_minus_1d": 0.0695,
+    "n": 238
+   }
+  }
+ },
+ "power_up_name_decision": {
+  "chassis_reset": {
+   "control": 0.0046,
+   "follows_power_loss": false,
+   "n": 272,
+   "power_up_share": 0.2137,
+   "share": 0.0457
+  },
+  "main_board_reset": {
+   "control": 0.0069,
+   "follows_power_loss": false,
+   "n": 383,
+   "power_up_share": 0.2137,
+   "share": 0.066
+  }
+ },
+ "power_up_name_decision_by_operator": {
+  "net_a": {
+   "chassis_reset": false,
+   "main_board_reset": true
+  },
+  "net_b": {
+   "chassis_reset": true,
+   "main_board_reset": true
+  },
+  "net_c": {
+   "chassis_reset": false,
+   "main_board_reset": false
+  },
+  "net_d": {
+   "chassis_reset": false,
+   "main_board_reset": false
+  }
+ },
+ "rule": "main_board_reset / chassis_reset are power-up names only if follows_power_loss: n >= 30, share of raises with a LOST CONTACT of the NE in the hour before >= half the power-up share and >= 3x the same share one day earlier (control)",
+ "version": 1
+}

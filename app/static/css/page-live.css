@@ -1,0 +1,101 @@
+/* Page "Live" (js/pages/live.js).  Colours come from tokens.css only.
+   Order: frame, banner, instrument strip, map and day, jobs and cases, lower panel, events, ns-3, narrow windows. */
+.pg-live { height: 100%; min-height: 0; grid-template-rows: auto auto minmax(0, 1fr); align-content: stretch; gap: 0 } .pg-live > * + * { margin-top: 10px }
+.pg-live > .grid { grid-row: 3; display: grid; gap: 10px; min-height: 0; grid-template-rows: max-content minmax(404px, 1.9fr) minmax(220px, 1fr) } .pg-live > .grid:has(> .hero[hidden]) { grid-template-rows: minmax(404px, 1.9fr) minmax(220px, 1fr) }
+.pg-live .mid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(330px, 1fr); gap: 10px; min-height: 0 }
+/* lanes, cases as tall as their list, and the latest events in the place that is left */
+.pg-live .right { display: grid; gap: 10px; min-height: 0; min-width: 0; grid-template-rows: auto minmax(0, max-content) minmax(96px, 1fr) } .pg-live .right:has(> .news[hidden]) { grid-template-rows: auto minmax(0, 1fr) }
+.pg-live .stack.tight { gap: 4px }
+
+/* ---------------------------------------------------------------- banner */
+.pg-live .banner:empty { display: none } .pg-live .banner { display: flex; align-items: center; gap: var(--g-2); min-height: 30px; min-width: 0 } .pg-live .banner > .sp { flex: 0 }
+.pg-live .banner .what { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 } .pg-live .banner h2 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 0 1 auto; max-width: 46ch }
+.pg-live .banner .say { min-width: 0; flex: 1 1 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.3 }
+.pg-live .note.fail .cmd { max-height: 110px; overflow: auto; margin: 6px 0 8px } .pg-live .note > div { min-width: 0; flex: 1 }
+.pg-live .startrow { display: grid; grid-template-columns: minmax(220px, 1.4fr) minmax(150px, 1fr) minmax(170px, 1fr) auto auto; gap: var(--g-4); align-items: start } .pg-live .startrow > .btn { margin-top: 22px } .pg-live .startrow > p { margin-top: 22px }
+
+/* ---------------------------------------------------------------- instrument strip */
+.pg-live .hero { display: grid; grid-template-columns: auto minmax(180px, 220px) minmax(0, 1fr); background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-m); overflow: hidden }
+.pg-live .hero .time { padding: 6px 18px 6px 14px; display: grid; align-content: center; gap: 1px; border-right: 1px solid var(--line); min-width: 206px; background: linear-gradient(100deg, var(--accent-soft), transparent 70%) }
+.pg-live .hero .clock { font-size: 40px } .pg-live .hero .word { font-size: var(--t-xs); color: var(--ink-2); white-space: nowrap }
+.pg-live .hero .state { gap: 7px; flex-wrap: nowrap }
+.pg-live .lamp { width: 9px; height: 9px; border-radius: 50%; background: var(--ink-3); flex: none; display: inline-block }
+.pg-live .lamp.live { background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft), 0 0 12px var(--accent); animation: beat 1.2s infinite } .pg-live .lamp.play { background: var(--ok); box-shadow: 0 0 10px var(--ok) } .pg-live .lamp.hold { background: none; border: 2px solid var(--accent) }
+.pg-live .lamp.wait { background: var(--warn); animation: beat 1.6s infinite } .pg-live .lamp.fail { background: var(--crit); border-radius: 2px }
+.pg-live .hero .pace { padding: 6px 14px; display: grid; gap: 5px; align-content: center; border-right: 1px solid var(--line); font-size: var(--t-s); min-width: 0 } .pg-live .pace .l { color: var(--ink-3); font-size: var(--t-xs) }
+.pg-live .pace .big { font: var(--t-xl)/1.1 var(--f-head); display: block } .pg-live .pace .row { font-size: var(--t-xs); color: var(--ink-2); flex-wrap: nowrap; white-space: nowrap }
+.pg-live .track { position: relative; height: 7px; border-radius: 4px; background: var(--panel-3); margin-top: 4px } .pg-live .track i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--accent-line), var(--accent)) }
+.pg-live .track b { position: absolute; top: -3px; width: 2px; height: 13px; margin-left: -1px; background: var(--ink) }
+/* --n tiles in a row; the last row fills its width */
+.pg-live .tiles { --n: 8; display: flex; flex-wrap: wrap; gap: 1px; min-width: 0 } .pg-live .tiles.high { --n: 6 }
+.pg-live .tiles .kpi { flex: 1 1 calc(100% / var(--n) - 2px); min-width: 0; padding: 6px 9px 3px; display: grid; grid-template-rows: auto auto auto 1fr; align-content: start } .pg-live .tiles .kpi .l, .pg-live .tiles .kpi .s { white-space: nowrap; overflow: hidden; text-overflow: ellipsis } .pg-live .tiles .kpi .v { font-size: 21px } .pg-live .tiles .kpi .v small { font-size: var(--t-xs) }
+/* the time of the last tick, when the value belongs to it and not to the shown second */
+.pg-live .tiles .kpi .l { display: flex; gap: 6px; justify-content: space-between } .pg-live .tiles .when { color: var(--ink-2); flex: none }
+.pg-live .tiles .kpi.hot .v { color: var(--crit) } .pg-live .tiles .sp-box { min-height: 20px; align-self: end; min-width: 0 } .pg-live .tiles .ch-empty { border: 0; padding: 0; min-height: 20px !important }
+
+/* ---------------------------------------------------------------- map and day */
+.pg-live .map { min-height: 0 } .pg-live .map > header { flex-wrap: nowrap } .pg-live .map > header h2 { white-space: nowrap; flex: none } .pg-live .faultline { flex: 1 1 0; min-width: 0; font-size: var(--t-s); color: var(--ink-3); padding-left: 4px } .pg-live .faultline.on { color: var(--truth-ink) } .pg-live .map > header > .sp { flex: 0 } .pg-live .map > header .seg { flex: none } .pg-live .map .body > div:first-child { min-height: 220px !important }
+.pg-live .player { display: grid; grid-template-columns: 172px minmax(0, 1fr); gap: 12px; padding: 7px 8px 2px 10px; border-top: 1px solid var(--line); align-items: start }
+.pg-live .player .keys { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px } .pg-live .player .keys > * { grid-column: span 2; width: 100%; padding: 1px 4px } .pg-live .player .keys > :first-child, .pg-live .player .livebtn { grid-column: span 3 } .pg-live .player .keys > :first-child:has(+ [hidden]) { grid-column: 1 / -1 }
+.pg-live .player select { grid-column: 1 / -1 !important; min-height: 24px; padding: 0 5px !important; font-size: var(--t-s) } .pg-live .axis { min-height: 78px; min-width: 0 }
+.pg-live .player .slowbtn { grid-column: 1 / -1; min-height: 24px } .pg-live .slowbtn[aria-pressed=true], .pg-live .map > header .btn.on { border-color: var(--accent-line); background: var(--accent-soft) } .pg-live .map > header > .btn { flex: none }
+.pg-live .livebtn .lamp { width: 8px; height: 8px } .pg-live .livebtn[aria-pressed=true] { border-color: var(--accent); background: var(--accent-soft) } .pg-live .livebtn[aria-pressed=true] .lamp { background: var(--accent); box-shadow: 0 0 8px var(--accent); animation: beat 1.2s infinite }
+/* the card of a site or link: what holds now, above the facts of the network */
+.pg-live .livecard { display: grid; gap: 3px; border-bottom: 1px solid var(--line); padding-bottom: 8px } .pg-live .livecard .row { gap: 8px }
+.pg-live .al { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 7px; align-items: baseline; font-size: var(--t-s) }
+.pg-live .mark { width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--info)); display: inline-block; flex: none; align-self: center }
+.pg-live .crit { --c: var(--crit) } .pg-live .major { --c: var(--major) } .pg-live .minor { --c: var(--minor) } .pg-live .warn { --c: var(--warn) } .pg-live .ok { --c: var(--ok) } .pg-live .truth { --c: var(--truth) } .pg-live .info { --c: var(--info) } .pg-live .sevw { --c: var(--sev-warning) } .pg-live .sevi { --c: var(--sev-none) }
+
+/* ---------------------------------------------------------------- jobs and cases */
+.pg-live .lanes-body { padding: 6px 12px 2px } .pg-live .lanes .ch-leg { padding: 1px 3px 1px 5px; gap: 5px } .pg-live .cases { min-height: 0 } .pg-live .cases .body { overflow: hidden; display: flex; flex-direction: column } .pg-live .cases .tw { max-height: none !important; min-height: 0 } .pg-live .cases table.t td, .pg-live .cases table.t th { padding-left: 9px; padding-right: 9px } .pg-live .cases table.t td { padding-top: 4px; padding-bottom: 4px }
+.pg-live .casename { max-width: 190px; white-space: normal; overflow-wrap: anywhere } .pg-live .casename b { margin-right: 6px } .pg-live .casename > .dim { display: block } .pg-live .cases table.t th { white-space: normal } .pg-live .runs { display: grid; grid-template-columns: auto minmax(34px, 1fr); gap: 8px; align-items: center }
+
+/* ---------------------------------------------------------------- latest events */
+.pg-live .news { min-height: 0 } .pg-live .news .body { overflow: hidden; min-height: 0 } .pg-live .latest { height: 100%; overflow: hidden; contain: strict } .pg-live .latest > p { padding: 8px 12px }
+.pg-live .new { display: grid; grid-template-columns: auto 8px minmax(0, 1fr); gap: 8px; align-items: center; width: 100%; height: 24px; padding: 0 10px; border: 0; background: none; text-align: left; font-size: var(--t-s); cursor: pointer } .pg-live .new:hover { background: var(--panel-2) } .pg-live .new .tm { color: var(--ink-3) } .pg-live .new b { font-weight: 600 } .pg-live .new .ell { color: var(--ink-2) } .pg-live .new b { color: var(--ink) } .pg-live .new.truth .mark { border-radius: 1px; transform: rotate(45deg) }
+
+/* ---------------------------------------------------------------- lower panel */
+.pg-live .lowbar { display: flex; align-items: center; border-bottom: 1px solid var(--line); padding-right: 6px } .pg-live .lowbar .tabs { flex: 1; border-bottom: 0; min-width: 0 }
+.pg-live.tall { height: auto } .pg-live > .grid.tall { grid-template-rows: max-content 480px 620px } .pg-live > .grid.tall:has(> .hero[hidden]) { grid-template-rows: 480px 620px }
+.pg-live .low { min-height: 0; overflow: hidden } .pg-live .pane { padding: 8px 12px; min-height: 0; flex: 1; overflow: auto } .pg-live .pane > [hidden] { display: none }
+.pg-live .pane > .stack:first-child { height: 100%; grid-template-rows: auto minmax(0, 1fr) } .pg-live .pane > .stack:first-child .console { height: 100% !important }
+.pg-live .plots { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 14px 24px }
+
+/* The details have up to 1500 rows.  As layers of their own they cost nothing while the rest of the page moves; measured with
+   a fast ns-3 log: 9 -> 55 frames a second. */
+.pg-live .pane, .pg-live .console { contain: strict; will-change: transform } .pg-live .feed, .pg-live .ticks { contain: content }
+
+/* ---------------------------------------------------------------- events */
+.pg-live .twocol { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--g-4); height: 100% } .pg-live .twocol > .stack { grid-template-rows: auto minmax(0, 1fr); min-height: 0 }
+.pg-live .feed { overflow: auto; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--bg); min-height: 120px } .pg-live .twocol input { width: 170px }
+/* lines out of view are laid out when they come into view */
+.pg-live .ev { content-visibility: auto; contain-intrinsic-size: auto 25px; display: grid; grid-template-columns: 7ch 10px 9ch minmax(150px, 1.1fr) minmax(150px, 1.3fr) minmax(90px, .9fr); gap: 10px; width: 100%; padding: 3px 10px; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; font-size: var(--t-s); cursor: pointer; align-items: baseline }
+.pg-live .ev .mark { align-self: start; margin-top: 5px } .pg-live .ev:hover { background: var(--panel-2) } .pg-live .ev .tm, .pg-live .ev .w { color: var(--ink-3) } .pg-live .ev b { font-weight: 600; overflow-wrap: anywhere } .pg-live .ev .where { overflow-wrap: anywhere } .pg-live .ev.truth { background: var(--truth-soft) } .pg-live .ev.truth .mark { border-radius: 1px; transform: rotate(45deg) }
+.pg-live .expect { display: grid; gap: 8px; align-content: start; overflow: auto; min-height: 0 } .pg-live .exp { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: 8px; font-size: var(--t-s); color: var(--ink-2); align-items: baseline }
+.pg-live .exp i { width: 10px; height: 10px; border: 1.5px solid var(--ink-3); border-radius: 50%; align-self: center } /* filled: alarms of the fault; half: alarms of this type, background included */
+.pg-live .exp.seen, .pg-live .exp.caused { color: var(--ink) } .pg-live .exp.caused i { background: var(--truth); border-color: var(--truth) } .pg-live .exp.seen i { background: linear-gradient(90deg, var(--ink-3) 50%, transparent 50%) }
+
+/* ---------------------------------------------------------------- ns-3 */
+.pg-live .engine { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(340px, 1.3fr) minmax(300px, 1.2fr); gap: var(--g-4) 28px } .pg-live .engine .col { display: grid; gap: 8px; align-content: start; min-width: 0 } .pg-live .engine .wide { grid-column: 1 / -1 }
+.pg-live .engine td.off { color: var(--crit); text-align: center } .pg-live .lognow { color: var(--accent); overflow-wrap: anywhere; max-width: none }
+.pg-live .engine h3 { margin-top: 2px } .pg-live .engine select { width: auto; max-width: 260px } .pg-live .steps-list { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: var(--t-s); color: var(--ink-2) } .pg-live .steps-list b { color: var(--ink) } .pg-live .steps-list li::marker { color: var(--accent); font-family: var(--f-head) }
+.pg-live .cmd { font: var(--t-xs)/1.5 var(--f-mono); margin: 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--bg); white-space: pre-wrap; overflow-wrap: anywhere }
+.pg-live .ticks { font: var(--t-s)/1.5 var(--f-mono); max-height: 470px; overflow: auto; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--bg); padding: 6px 10px } .pg-live .ticks p { margin: 0; padding: 3px 0; border-bottom: 1px solid var(--line); max-width: none; overflow-wrap: anywhere } .pg-live .ticks p:first-child { color: var(--accent) }
+/* the kept ns-3 log in a drawer (nslog.js) */
+.pg-live.nslog { display: block; height: auto }
+
+/* ---------------------------------------------------------------- narrow and low windows */
+@media (max-width: 1500px) { .pg-live .hero { grid-template-columns: auto 158px minmax(0, 1fr) } .pg-live .hero .time { min-width: 158px; padding: 6px 12px } .pg-live .hero .clock { font-size: 31px } .pg-live .hero .pace { padding: 6px 10px } .pg-live .tiles .kpi { padding: 6px 7px 3px }
+  .pg-live .casename { max-width: 130px } .pg-live .cases table.t th:last-child button { white-space: normal; text-align: right } }
+/* a low window has no place for the latest events beside the list of the cases; the tab Events has them */
+@media (max-height: 880px), (max-width: 1000px) { .pg-live .news { display: none } .pg-live .right { grid-template-rows: auto minmax(0, 1fr) } }
+@media (max-width: 1340px) {
+  .pg-live .ev { grid-template-columns: 7ch 10px 9ch minmax(130px, 1fr) minmax(130px, 1.2fr) } .pg-live .ev > .dim { display: none } .pg-live .engine { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+@media (max-width: 1140px) { .pg-live .hero { grid-template-columns: auto minmax(170px, 1fr) } .pg-live .hero .pace { border-right: 0 } .pg-live .tiles { grid-column: 1 / -1; border-top: 1px solid var(--line) } }
+@media (max-width: 900px) { .pg-live .tiles, .pg-live .tiles.high { --n: 4 } }
+@media (max-width: 520px) { .pg-live .tiles, .pg-live .tiles.high { --n: 2 } .pg-live .hero { grid-template-columns: minmax(0, 1fr) } .pg-live .player { grid-template-columns: minmax(0, 1fr) } }
+@media (max-width: 1000px) {
+  .pg-live { height: auto } .pg-live > .grid, .pg-live .mid { display: grid; grid-template: none / minmax(0, 1fr) } .pg-live .map .body > div:first-child { height: 380px !important } .pg-live .cases .body { max-height: 320px } .pg-live .low { height: 460px }
+  .pg-live .map > header { flex-wrap: wrap } .pg-live .faultline { flex-basis: 50% } .pg-live .banner { flex-wrap: wrap } .pg-live .banner .what { flex-wrap: wrap; flex-basis: 100% } .pg-live .banner .say { flex-basis: 100% } .pg-live .startrow { grid-template-columns: 1fr 1fr } .pg-live .startrow > p { grid-column: 1 / -1; margin: 0 } .pg-live .startrow > .btn { margin-top: 0 }
+  .pg-live .twocol, .pg-live .engine { grid-template-columns: minmax(0, 1fr); height: auto } .pg-live .feed { max-height: 320px } .pg-live .plots { grid-template-columns: minmax(0, 1fr) }
+}

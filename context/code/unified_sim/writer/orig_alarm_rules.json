@@ -1,0 +1,1889 @@
+{
+ "about": "Alarm codes of the first simulator reproduced from the unified simulator's orig_state/ export by unified_sim/writer/orig_alarms.py. One entry per original code; each context copies one original raise path (condition, reporter role, peer role, clear code). Edit this file to change a rule.",
+ "provenance": {
+  "tokens": {
+   "reporter": "ne = the NE of the condition; neighbour = a link neighbour m; site = the site whose service flow is affected; rx/tx = receiving/transmitting NE of the link-direction; tx_rx = both of them; ends = both link ends (each one powered); end_a = links.csv a",
+   "peer": "none = 0; far = the other end of the link; rx/tx = the other NE of the link-direction; dark = the unpowered neighbour; end_b = links.csv b",
+   "tick_s": "evaluation cadence: 1 = every second, 10 = window ends t = 10k s, 30 = CheckOspfCost ticks, 60 = 60-s error windows"
+  }
+ },
+ "params": {
+  "silence_s": 25,
+  "cong_full_min_s": 5,
+  "cong_end_empty_windows": 3,
+  "cong_shaped_cap_over_air": 0.5,
+  "cong_rf_air_over_planned": 0.9,
+  "err_window_s": 60,
+  "err_runs_min": 4,
+  "err_windows": 3,
+  "err_end_windows": 2,
+  "err_end_runs_max": 1,
+  "ospf_neighbor_down_scope": "all_links",
+  "notes": {
+   "silence_s": "SILENCE: site powered, demand > 0, nothing delivered for >= this many seconds (original VPN_TIMEOUT_SEC 25, first simulator:152), checked at 10-s ticks",
+   "cong": "CONG: a link-direction full (exported per second: allocated load >= 99 % of the capacity and routed demand above it) for >= cong_full_min_s of a 10-s window; ends after cong_end_empty_windows windows with no full second. Class SHAPED: cap_min < 0.5 x air_min; RF: air_min < 0.9 x planned; LOAD: otherwise",
+   "err": "ERR_FORCED: >= err_runs_min separate ES runs in each of err_windows consecutive 60-s windows; ends after err_end_windows consecutive windows with <= err_end_runs_max runs",
+   "ospf_neighbor_down_scope": "all_links (default: every link that leaves routing) or node_failures (only when an end NE is unpowered, as the original P-2/P-7/P-14 scripts)",
+   "crossing": "CROSSING uses the flow_10s element lists, i.e. elements crossed for >= 5 s of the window (computed by the simulator)"
+  }
+ },
+ "codes": [
+  {
+   "code": "power_sag_detected",
+   "family": "power",
+   "status": "direct",
+   "original_raise": [
+    "first simulator:185-199 StartPowerSag: logs at the NE when an under-voltage starts (peer = node); never runs: gHwFaultsEnabled=false (first simulator:183, guard 186, no setter)",
+    "first simulator:3750 P-14: every environmental node at f.start (peer 0, voltage=9.2)"
+   ],
+   "original_clear": [
+    "first simulator:3787 power_sag_clear at f.start+dur (P-14)"
+   ],
+   "rule_text": "raise at UV onset, clear power_sag_clear at UV end; reporter n, peer 0",
+   "contexts": [
+    {
+     "rule": "P-14",
+     "context": "P-14",
+     "reproduces": "StartPowerSag undervolt onset / P-14 power sag",
+     "condition": "UV",
+     "tick_s": 1,
+     "reporter": "ne",
+     "peer": "none",
+     "clear": "power_sag_clear",
+     "design": {
+      "condition": "UV",
+      "reporter": "n",
+      "peer": 0
+     }
+    }
+   ]
+  },
+  {
+   "code": "power_fail",
+   "family": "power",
+   "status": "direct",
+   "original_raise": [
+    "first simulator:190-198 StartPowerSag: 2 s after a sag (never runs, guard first simulator:186)",
+    "first simulator:2658 P-7: at the mast at f.start (peer 0, voltage=0v)"
+   ],
+   "original_clear": [
+    "first simulator:2664 power_fail_clear at f.start+dur"
+   ],
+   "rule_text": "raise at the power-off second (dying gasp), clear power_fail_clear at the power-up second (same second as the real unit_power_up); reporter n, peer 0",
+   "contexts": [
+    {
+     "rule": "P-7",
+     "context": "P-7",
+     "reproduces": "mast power trip",
+     "condition": "PWR_LOSS",
+     "tick_s": 1,
+     "reporter": "ne",
+     "peer": "none",
+     "clear": "power_fail_clear",
+     "design": {
+      "condition": "PWR_LOSS",
+      "reporter": "n",
+      "peer": 0
+     }
+    }
+   ]
+  },
+  {
+   "code": "dc_undervolt_alarm",
+   "family": "power",
+   "status": "direct",
+   "original_raise": [
+    "first simulator:252 PollHw: while h.undervolt (set only by StartPowerSag, never runs)",
+    "first simulator:2659 P-7: at the mast with power_fail (voltage=9v;threshold=12v)"
+   ],
+   "original_clear": [
+    "first simulator:2665 dc_undervolt_alarm_clear at f.start+dur"
+   ],
+   "rule_text": "raise on UV or PWR_LOSS onset, clear dc_undervolt_alarm_clear at its end; reporter n",
+   "contexts": [
+    {
+     "rule": "P-7",
+     "context": "P-7",
+     "reproduces": "paired with power_fail",
+     "condition": "PWR_LOSS",
+     "tick_s": 1,
+     "reporter": "ne",
+     "peer": "none",
+     "clear": "dc_undervolt_alarm_clear",
+     "design": {
+      "condition": "PWR_LOSS",
+      "reporter": "n",
+      "peer": 0
+     }
+    },
+    {
+     "rule": "PollHw",
+     "context": "PollHw",
+     "reproduces": "undervolt state",
+     "condition": "UV",
+     "tick_s": 1,
+     "reporter": "ne",
+     "peer": "none",
+     "clear": "dc_undervolt_alarm_clear",
+     "design": {
+      "condition": "UV",
+      "reporter": "n",
+      "peer": 0
+     }
+    }
+   ]
+  },
+  {
+   "code": "temperature_high",
+   "family": "power",
+   "status": "direct",
+   "original_raise": [
+    "first simulator:246 PollHw: temp > 75 C, re-arm < 65 C; unreachable: temp clamped to 32-58 C (first simulator:236-239), and the P-14 override g_hw.temp=85 (first simulator:3760) is recomputed at the next 1-s poll",
+    "first simulator:3753 P-14: every environmental node at f.start (temp_celsius=85)"
+   ],
+   "original_clear": [
+    "first simulator:3788 temperature_normal at f.start+dur"
+   ],
+   "rule_text": "raise at onset, clear temperature_normal at end; reporter n, peer 0",
+   "contexts": [
+    {
+     "rule": "P-14",
+     "context": "P-14",
+     "reproduces": "environmental over-temperature",
+     "condition": "TEMP",
+     "tick_s": 1,
+     "reporter": "ne",
+     "peer": "none",
+     "clear": "temperature_normal",
+     "design": {
+      "condition": "TEMP",
+      "reporter": "n",
+      "peer": 0
+     }
+    }
+   ]
+  },
+  {
+   "code": "gps_lost",
+   "family": "sync",
+   "status": "direct",
+   "original_raise": [
+    "first simulator:249 PollHw: while !gpsFix at the NE (peer = node); random loss disabled (first simulator:218-221)",
+    "first simulator:3599-3600 P-13: gpsFix=false and gps_lost at the GPS node at f.start (peer 0); PollHw repeats it within 1 s"
+   ],
+   "original_clear": [
+    "first simulator:3631 gps_restored at f.start+dur"
+   ],
+   "rule_text": "raise when GPS_ROOT starts, clear gps_restored when it ends; reporter n, peer 0",
+   "contexts": [
+    {
+     "rule": "P-13",
+     "context": "P-13",
+     "reproduces": "GPS reference loss at one node",
+     "condition": "GPS_ROOT",
+     "tick_s": 1,
+     "reporter": "ne",
+     "peer": "none",
+     "clear": "gps_restored",
+     "design": {
+      "condition": "GPS_ROOT",
+      "reporter": "n",
+      "peer": 0
+     }
+    }
+   ]
+  },
+  {
+   "code": "cpu_high",
+   "family": "node",
+   "status": "emulate",
+   "original_raise": [
+    "first simulator:243 PollHw: cpu > 85 %; unreachable: cpu = clamp(8+10 sin + 50 x queue ratio +-1.5, 5, 92) <= 69.5 (first simulator:233-235); the P-9/P-10 bumps (first simulator:2973, 3125) are overwritten by the next poll",
+    "first simulator:2860 P-8 VPN endpoints (+5 s)",
+    "first simulator:2970 P-9 middle-box",
+    "first simulator:3129 P-10 ACL node"
+   ],
+   "original_clear": [
+    "first simulator:2874, 3002, 3162 cpu_high_clear"
+   ],
+   "rule_text": "raise while loss > 0 on a powered NE, clear cpu_high_clear; reporter n, peer 0",
+   "contexts": [
+    {
+     "rule": "P-9",
+     "context": "P-9",
+     "reproduces": "middle-box inspection",
+     "condition": "PARTIAL_DROP",
+     "tick_s": 1,
+     "reporter": "ne",
+     "peer": "none",
+     "clear": "cpu_high_clear",
+     "design": {
+      "condition": "PARTIAL_DROP",
+      "reporter": "n",
+      "peer": 0
+     }
+    },
+    {
+     "rule": "P-10",
+     "context": "P-10",
+     "reproduces": "ACL burns CPU",
+     "condition": "FULL_DROP",
+     "tick_s": 1,
+     "reporter": "ne",
+     "peer": "none",
+     "clear": "cpu_high_clear",
+     "design": {
+      "condition": "FULL_DROP",
+      "reporter": "n",
+      "peer": 0
+     }
+    }
+   ]
+  },
+  {
+   "code": "session_table_full",
+   "family": "middlebox",
+   "status": "emulate",
+   "original_raise": [
+    "first simulator:2968 P-9: middle-box at f.start (cache_exhausted=1)"
+   ],
+   "original_clear": [
+    "first simulator:3000 at f.start+dur"
+   ],
+   "rule_text": "raise while PARTIAL_DROP; clear session_table_full_clear; reporter n",
+   "contexts": [
+    {
+     "rule": "P-9",
+     "context": "P-9",
+     "reproduces": "session cache exhaustion",
+     "condition": "PARTIAL_DROP",
+     "tick_s": 1,
+     "reporter": "ne",
+     "peer": "none",
+     "clear": "session_table_full_clear",
+     "design": {
+      "condition": "PARTIAL_DROP",
+      "reporter": "n",
+      "peer": 0
+     }
+    }
+   ]
+  },
+  {
+   "code": "tcp_resets_sent",
+   "family": "middlebox",
+   "status": "emulate",
+   "original_raise": [
+    "first simulator:2969 P-9: middle-box at f.start (rst_count=150)"
+   ],
+   "original_clear": [
+    "first simulator:3001"
+   ],
+   "rule_text": "as session_table_full",
+   "contexts": [
+    {
+     "rule": "P-9",
+     "context": "P-9",
+     "reproduces": "middle-box injects RSTs",
+     "condition": "PARTIAL_DROP",
+     "tick_s": 1,
+     "reporter": "ne",
+     "peer": "none",
+     "clear": "tcp_resets_sent_clear",
+     "design": {
+      "condition": "PARTIAL_DROP",
+      "reporter": "n",
+      "peer": 0
+     }
+    }
+   ]
+  },
+  {
+   "code": "download_reset",
+   "family": "middlebox",
+   "status": "emulate",
+   "original_raise": [
+    "first simulator:3050 P-9 end users at f.start+2 s: leaf neighbours of the middle-box (first simulator:3026-3037); the \"VPN through the node\" part (first simulator:3018) is always empty because HandlePattern runs before any VPN exists (first simulator:4143 vs 4192-4353)"
+   ],
+   "original_clear": [
+    "first simulator:3061"
+   ],
+   "rule_text": "raise for every site (other than the node itself) whose service crosses a PARTIAL_DROP NE; clear download_reset_clear; reporter site, peer 0",
+   "contexts": [
+    {
+     "rule": "P-9",
+     "context": "P-9",
+     "reproduces": "TLS/HTTPS session aborts at end users",
+     "condition": "CROSSING",
+     "of": "PARTIAL_DROP",
+     "tick_s": 10,
+     "reporter": "site",
+     "peer": "none",
+     "clear": "download_reset_clear",
+     "design": {
+      "condition": "CROSSING(PARTIAL_DROP)",
+      "reporter": "site",
+      "peer": 0
+     }
+    }
+   ]
+  },
+  {
+   "code": "tcp_rst_received",
+   "family": "middlebox",
+   "status": "emulate",
+   "original_raise": [
+    "first simulator:3052 P-9 end users (+2 s, as download_reset)"
+   ],
+   "original_clear": [
+    "first simulator:3063"
+   ],
+   "rule_text": "as download_reset",
+   "contexts": [
+    {
+     "rule": "P-9",
+     "context": "P-9",
+     "reproduces": "RST seen by end users",
+     "condition": "CROSSING",
+     "of": "PARTIAL_DROP",
+     "tick_s": 10,
+     "reporter": "site",
+     "peer": "none",
+     "clear": "tcp_rst_received_clear",
+     "design": {
+      "condition": "CROSSING(PARTIAL_DROP)",
+      "reporter": "site",
+      "peer": 0
+     }
+    }
+   ]
+  },
+  {
+   "code": "vpn_unstable",
+   "family": "service",
+   "status": "emulate",
+   "original_raise": [
+    "first simulator:757-770 CheckFlows (generic): 10-s loss ratio > 10 % in >= 2 windows on a VPN flow, at its source; latched until < 5 %, no clear row",
+    "first simulator:2859 P-8 VPN endpoints (+5 s)",
+    "first simulator:3051 P-9 end users (+2 s)"
+   ],
+   "original_clear": [
+    "first simulator:2873, 3062 vpn_unstable_clear"
+   ],
+   "rule_text": "raise for sites crossing a PARTIAL_DROP NE; clear vpn_unstable_clear; reporter site",
+   "contexts": [
+    {
+     "rule": "P-9",
+     "context": "P-9",
+     "reproduces": "end users of the middle-box",
+     "condition": "CROSSING",
+     "of": "PARTIAL_DROP",
+     "tick_s": 10,
+     "reporter": "site",
+     "peer": "none",
+     "clear": "vpn_unstable_clear",
+     "design": {
+      "condition": "CROSSING(PARTIAL_DROP)",
+      "reporter": "site",
+      "peer": 0
+     }
+    }
+   ]
+  },
+  {
+   "code": "acl_drops",
+   "family": "acl",
+   "status": "emulate",
+   "original_raise": [
+    "first simulator:3128 P-10: ACL node at f.start (drops=150)"
+   ],
+   "original_clear": [
+    "first simulator:3161"
+   ],
+   "rule_text": "raise while FULL_DROP; clear acl_drops_clear; reporter n",
+   "contexts": [
+    {
+     "rule": "P-10",
+     "context": "P-10",
+     "reproduces": "ACL drops data",
+     "condition": "FULL_DROP",
+     "tick_s": 1,
+     "reporter": "ne",
+     "peer": "none",
+     "clear": "acl_drops_clear",
+     "design": {
+      "condition": "FULL_DROP",
+      "reporter": "n",
+      "peer": 0
+     }
+    }
+   ]
+  },
+  {
+   "code": "ospf_neighbor_state",
+   "family": "acl",
+   "status": "emulate",
+   "original_raise": [
+    "first simulator:3133 P-10: every link neighbour of the ACL node at f.start (state=full)"
+   ],
+   "original_clear": [
+    "first simulator:3166"
+   ],
+   "rule_text": "raise at each powered link neighbour m of a FULL_DROP NE while the shared link is route_up; clear ospf_neighbor_state_clear; reporter m, peer 0",
+   "contexts": [
+    {
+     "rule": "P-10",
+     "context": "P-10",
+     "reproduces": "adjacency full, no data",
+     "condition": "FULL_DROP_NB",
+     "tick_s": 1,
+     "reporter": "neighbour",
+     "peer": "none",
+     "clear": "ospf_neighbor_state_clear",
+     "design": {
+      "condition": "neighbour of FULL_DROP",
+      "reporter": "m",
+      "peer": 0
+     }
+    }
+   ]
+  },
+  {
+   "code": "no_data_traffic",
+   "family": "acl",
+   "status": "emulate",
+   "original_raise": [
+    "first simulator:3134 P-10: every link neighbour of the ACL node at f.start (traffic_count=0)"
+   ],
+   "original_clear": [
+    "first simulator:3167"
+   ],
+   "rule_text": "as ospf_neighbor_state",
+   "contexts": [
+    {
+     "rule": "P-10",
+     "context": "P-10",
+     "reproduces": "adjacency full, no data",
+     "condition": "FULL_DROP_NB",
+     "tick_s": 1,
+     "reporter": "neighbour",
+     "peer": "none",
+     "clear": "no_data_traffic_clear",
+     "design": {
+      "condition": "neighbour of FULL_DROP",
+      "reporter": "m",
+      "peer": 0
+     }
+    }
+   ]
+  },
+  {
+   "code": "application_timeout",
+   "family": "acl",
+   "status": "none",
+   "original_raise": [
+    "first simulator:3140 P-10 end users; the list is computed at first simulator:3113 inside HandlePattern, before any VPN exists (first simulator:4143 vs 4192-4353), so it is always empty"
+   ],
+   "original_clear": [
+    "first simulator:3173"
+   ],
+   "rule_text": "not emitted",
+   "contexts": []
+  },
+  {
+   "code": "ospf_cost_misconfig",
+   "family": "loop",
+   "status": "emulate",
+   "original_raise": [
+    "first simulator:858-871 CheckOspfCost (generic, every 30 s from 30 s, first simulator:4127): costA != costB on a link -> at L.a, peer L.b, latched, no clear row; P-11 makes the node's links asymmetric through SetCost (first simulator:1358-1378), so it fires on each of them at the next 30-s tick",
+    "first simulator:3335 P-11: at the misconfigured node at f.start (peer 0)"
+   ],
+   "original_clear": [
+    "first simulator:3417 ospf_cost_misconfig_clear at f.start+dur"
+   ],
+   "rule_text": "evaluated every 30 s: raise at link end a (links.csv a, the lower id), peer b, while BLACKHOLE; clear ospf_cost_misconfig_clear at the first 30-s tick after it ends",
+   "contexts": [
+    {
+     "rule": "P-11",
+     "context": "P-11",
+     "reproduces": "CheckOspfCost on the inconsistent link",
+     "condition": "BLACKHOLE",
+     "tick_s": 30,
+     "reporter": "end_a",
+     "peer": "end_b",
+     "clear": "ospf_cost_misconfig_clear",
+     "design": {
+      "condition": "BLACKHOLE",
+      "reporter": "link end a",
+      "peer": "link end b"
+     }
+    }
+   ]
+  },
+  {
+   "code": "ttl_expired_tx",
+   "family": "loop",
+   "status": "emulate",
+   "original_raise": [
+    "first simulator:3356 P-11: loop nodes = link neighbours of the node (+0.5 s)",
+    "first simulator:3385 P-11: every degree-1 leaf (+1 s)",
+    "first simulator:3143 P-10 end users (dead, see application_timeout)",
+    "first simulator:4404-4420 TtlTrace: never connected (dead)"
+   ],
+   "original_clear": [
+    "first simulator:3426, 3436"
+   ],
+   "rule_text": "raise at both ends of a BLACKHOLE link (peer = other end) and at every site whose service crosses it (peer 0); clear ttl_expired_tx_clear",
+   "contexts": [
+    {
+     "rule": "P-11_loop",
+     "context": "P-11 loop",
+     "reproduces": "loop nodes",
+     "condition": "BLACKHOLE",
+     "tick_s": 1,
+     "reporter": "ends",
+     "peer": "far",
+     "clear": "ttl_expired_tx_clear",
+     "design": {
+      "condition": "BLACKHOLE",
+      "reporter": "both hop ends",
+      "peer": "other end"
+     }
+    },
+    {
+     "rule": "P-11_users",
+     "context": "P-11 users",
+     "reproduces": "end users",
+     "condition": "CROSSING",
+     "of": "BLACKHOLE",
+     "tick_s": 10,
+     "reporter": "site",
+     "peer": "none",
+     "clear": "ttl_expired_tx_clear",
+     "design": {
+      "condition": "CROSSING(BLACKHOLE)",
+      "reporter": "site",
+      "peer": 0
+     }
+    }
+   ]
+  },
+  {
+   "code": "ttl_expired_rx",
+   "family": "loop",
+   "status": "emulate",
+   "original_raise": [
+    "first simulator:3357 P-11 loop nodes (+0.5 s)",
+    "first simulator:3386 P-11 leaves (+1 s)",
+    "first simulator:3144 P-10 (dead)"
+   ],
+   "original_clear": [
+    "first simulator:3427, 3437"
+   ],
+   "rule_text": "as ttl_expired_tx",
+   "contexts": [
+    {
+     "rule": "P-11_loop",
+     "context": "P-11 loop",
+     "reproduces": "loop nodes",
+     "condition": "BLACKHOLE",
+     "tick_s": 1,
+     "reporter": "ends",
+     "peer": "far",
+     "clear": "ttl_expired_rx_clear",
+     "design": {
+      "condition": "BLACKHOLE",
+      "reporter": "both hop ends",
+      "peer": "other end"
+     }
+    },
+    {
+     "rule": "P-11_users",
+     "context": "P-11 users",
+     "reproduces": "end users",
+     "condition": "CROSSING",
+     "of": "BLACKHOLE",
+     "tick_s": 10,
+     "reporter": "site",
+     "peer": "none",
+     "clear": "ttl_expired_rx_clear",
+     "design": {
+      "condition": "CROSSING(BLACKHOLE)",
+      "reporter": "site",
+      "peer": 0
+     }
+    }
+   ]
+  },
+  {
+   "code": "ping_loss",
+   "family": "loop",
+   "status": "emulate",
+   "original_raise": [
+    "first simulator:3384 P-11: every leaf (+1 s, loss_percent 85)",
+    "first simulator:3142 P-10 (dead)"
+   ],
+   "original_clear": [
+    "first simulator:3435"
+   ],
+   "rule_text": "raise for sites crossing a BLACKHOLE link; clear ping_loss_clear",
+   "contexts": [
+    {
+     "rule": "P-11",
+     "context": "P-11",
+     "reproduces": "end users of the loop",
+     "condition": "CROSSING",
+     "of": "BLACKHOLE",
+     "tick_s": 10,
+     "reporter": "site",
+     "peer": "none",
+     "clear": "ping_loss_clear",
+     "design": {
+      "condition": "CROSSING(BLACKHOLE)",
+      "reporter": "site",
+      "peer": 0
+     }
+    }
+   ]
+  },
+  {
+   "code": "no_client_traffic",
+   "family": "loop",
+   "status": "emulate",
+   "original_raise": [
+    "first simulator:3387 P-11: every leaf (+1 s)",
+    "first simulator:3145 P-10 (dead)"
+   ],
+   "original_clear": [
+    "first simulator:3438"
+   ],
+   "rule_text": "as ping_loss",
+   "contexts": [
+    {
+     "rule": "P-11",
+     "context": "P-11",
+     "reproduces": "end users of the loop",
+     "condition": "CROSSING",
+     "of": "BLACKHOLE",
+     "tick_s": 10,
+     "reporter": "site",
+     "peer": "none",
+     "clear": "no_client_traffic_clear",
+     "design": {
+      "condition": "CROSSING(BLACKHOLE)",
+      "reporter": "site",
+      "peer": 0
+     }
+    }
+   ]
+  },
+  {
+   "code": "high_rtt",
+   "family": "service",
+   "status": "emulate",
+   "original_raise": [
+    "first simulator:783-784 CheckFlows (generic): mean one-way delay > 200 ms in a 10-s window on a VPN flow, at its source, re-logged every 10 s, no clear",
+    "first simulator:2185 P-5: every degree-1 leaf (lat_ms=1200)",
+    "first simulator:3383 P-11: every leaf (+1 s, rtt 8000)",
+    "first simulator:3141 P-10 (dead)"
+   ],
+   "original_clear": [
+    "first simulator:2209, 3434 high_rtt_clear"
+   ],
+   "rule_text": "raise for sites whose service crosses an ERR_ASYM direction or a BLACKHOLE link; clear high_rtt_clear",
+   "contexts": [
+    {
+     "rule": "P-5",
+     "context": "P-5",
+     "reproduces": "TCP stalls behind asymmetric errors",
+     "condition": "CROSSING",
+     "of": "ERR_ASYM",
+     "tick_s": 10,
+     "reporter": "site",
+     "peer": "none",
+     "clear": "high_rtt_clear",
+     "design": {
+      "condition": "CROSSING(ERR_ASYM direction)",
+      "reporter": "site",
+      "peer": 0
+     }
+    },
+    {
+     "rule": "P-11",
+     "context": "P-11",
+     "reproduces": "loop delays",
+     "condition": "CROSSING",
+     "of": "BLACKHOLE",
+     "tick_s": 10,
+     "reporter": "site",
+     "peer": "none",
+     "clear": "high_rtt_clear",
+     "design": {
+      "condition": "CROSSING(BLACKHOLE)",
+      "reporter": "site",
+      "peer": 0
+     }
+    }
+   ]
+  },
+  {
+   "code": "high_latency",
+   "family": "congestion",
+   "status": "emulate",
+   "original_raise": [
+    "first simulator:785-786 CheckFlows (generic): delay > 100 ms (<= 200) on a VPN flow, re-logged every 10 s",
+    "first simulator:1964 P-3: the peer of every aggregator egress (150 ms)",
+    "first simulator:2040 P-4: VPN endpoints whose path crosses A-B (200 ms)",
+    "first simulator:2432 P-6: endpoints through the backup at +30 s (empty after the forced reroute)",
+    "first simulator:2864 P-8 endpoints",
+    "first simulator:3505-3506 P-12: both ends of the degraded hop",
+    "first simulator:3771 P-14: neighbours of the environmental nodes"
+   ],
+   "original_clear": [
+    "first simulator:1976, 2068 latency_clear",
+    "first simulator:2465, 2876, 3546, 3800 high_latency_clear"
+   ],
+   "rule_text": "raise at the receiving NE of a CONG/LOAD direction (P-3), at sites crossing a CONG/SHAPED or CONG/RF direction (P-4, P-6); clear with the context clear code",
+   "contexts": [
+    {
+     "rule": "P-3",
+     "context": "P-3",
+     "reproduces": "peer of the congested egress",
+     "condition": "CONG",
+     "class": "LOAD",
+     "tick_s": 10,
+     "reporter": "rx",
+     "peer": "tx",
+     "clear": "latency_clear",
+     "design": {
+      "condition": "CONG class LOAD",
+      "reporter": "rx NE",
+      "peer": "tx NE"
+     }
+    },
+    {
+     "rule": "P-4",
+     "context": "P-4",
+     "reproduces": "VPN endpoints through the limited hop",
+     "condition": "CROSSING",
+     "of": "CONG",
+     "class": "SHAPED",
+     "tick_s": 10,
+     "reporter": "site",
+     "peer": "none",
+     "clear": "latency_clear",
+     "design": {
+      "condition": "CROSSING(CONG class SHAPED)",
+      "reporter": "site",
+      "peer": 0
+     }
+    },
+    {
+     "rule": "P-6",
+     "context": "P-6",
+     "reproduces": "endpoints on the degraded backup",
+     "condition": "CROSSING",
+     "of": "CONG",
+     "class": "RF",
+     "tick_s": 10,
+     "reporter": "site",
+     "peer": "none",
+     "clear": "high_latency_clear",
+     "design": {
+      "condition": "CROSSING(CONG class RF)",
+      "reporter": "site",
+      "peer": 0
+     }
+    }
+   ]
+  },
+  {
+   "code": "high_jitter",
+   "family": "congestion",
+   "status": "emulate",
+   "original_raise": [
+    "first simulator:780-782 CheckFlows (generic): mean jitter > 50 ms on a VPN flow; it fired in P-11 because P-11 sets channel delay = cost ms (first simulator:3311-3312), which is why the P-11 corpus has high_jitter",
+    "first simulator:1965 P-3 peer (25 ms)",
+    "first simulator:2041 P-4 endpoints (50 ms)",
+    "first simulator:2433 P-6 endpoints (+30 s)",
+    "first simulator:3608 P-13: 10 \"downstream\" nodes (first 10 of an unordered map, +0.5 s)"
+   ],
+   "original_clear": [
+    "first simulator:2069 jitter_clear",
+    "first simulator:2466, 3636 high_jitter_clear (P-3 never clears it)"
+   ],
+   "rule_text": "raise in the P-3/P-4/P-6 congestion contexts as high_latency, and at TIMING NEs (P-13 logic); clear with the context clear code",
+   "contexts": [
+    {
+     "rule": "P-3",
+     "context": "P-3",
+     "reproduces": "peer of the congested egress",
+     "condition": "CONG",
+     "class": "LOAD",
+     "tick_s": 10,
+     "reporter": "rx",
+     "peer": "tx",
+     "clear": "high_jitter_clear",
+     "design": {
+      "condition": "CONG class LOAD",
+      "reporter": "rx NE",
+      "peer": "tx NE"
+     }
+    },
+    {
+     "rule": "P-4",
+     "context": "P-4",
+     "reproduces": "endpoints through the limited hop",
+     "condition": "CROSSING",
+     "of": "CONG",
+     "class": "SHAPED",
+     "tick_s": 10,
+     "reporter": "site",
+     "peer": "none",
+     "clear": "jitter_clear",
+     "design": {
+      "condition": "CROSSING(CONG class SHAPED)",
+      "reporter": "site",
+      "peer": 0
+     }
+    },
+    {
+     "rule": "P-6",
+     "context": "P-6",
+     "reproduces": "endpoints on the degraded backup",
+     "condition": "CROSSING",
+     "of": "CONG",
+     "class": "RF",
+     "tick_s": 10,
+     "reporter": "site",
+     "peer": "none",
+     "clear": "high_jitter_clear",
+     "design": {
+      "condition": "CROSSING(CONG class RF)",
+      "reporter": "site",
+      "peer": 0
+     }
+    },
+    {
+     "rule": "P-13",
+     "context": "P-13",
+     "reproduces": "clock drift downstream of the lost reference",
+     "condition": "TIMING",
+     "tick_s": 1,
+     "reporter": "ne",
+     "peer": "none",
+     "clear": "high_jitter_clear",
+     "design": {
+      "condition": "TIMING",
+      "reporter": "n",
+      "peer": 0
+     }
+    }
+   ]
+  },
+  {
+   "code": "ping_failure",
+   "family": "service",
+   "status": "emulate",
+   "original_raise": [
+    "first simulator:821-854 CheckFlows node level (generic, every 10 s from 10 s): VPN node that sent in the last 120 s and whose flows delivered nothing for >= 25 s (VPN_TIMEOUT_SEC first simulator:152) -> raised once with vpn_timeout, reset when RX resumes, no clear row; FlowTimeout (first simulator:4445-4461) is never scheduled",
+    "first simulator:2436 P-6: backupA at f.start+30",
+    "first simulator:3139 P-10 end users (dead)"
+   ],
+   "original_clear": [
+    "first simulator:2470, 3172 ping_failure_clear"
+   ],
+   "rule_text": "SILENCE at the site; clear ping_failure_clear at the first tick with delivery; reporter site, peer 0",
+   "contexts": [
+    {
+     "rule": "generic",
+     "context": "generic",
+     "reproduces": "CheckFlows 25-s silence",
+     "condition": "SILENCE",
+     "tick_s": 10,
+     "reporter": "site",
+     "peer": "none",
+     "clear": "ping_failure_clear",
+     "design": {
+      "condition": "SILENCE",
+      "reporter": "site",
+      "peer": 0
+     }
+    }
+   ]
+  },
+  {
+   "code": "vpn_timeout",
+   "family": "service",
+   "status": "emulate",
+   "original_raise": [
+    "first simulator:845 CheckFlows (generic, with ping_failure)",
+    "first simulator:2042 P-4 endpoints through A-B",
+    "first simulator:2431 P-6 endpoints through the backup (+30 s)",
+    "first simulator:2672 P-7 VPN nodes among the non-mast ends (+10 s)"
+   ],
+   "original_clear": [
+    "first simulator:2070, 2464, 2680 vpn_timeout_clear"
+   ],
+   "rule_text": "SILENCE (paired with ping_failure) or crossing a CONG/SHAPED or CONG/RF direction; clear vpn_timeout_clear",
+   "contexts": [
+    {
+     "rule": "generic",
+     "context": "generic",
+     "reproduces": "CheckFlows 25-s silence",
+     "condition": "SILENCE",
+     "tick_s": 10,
+     "reporter": "site",
+     "peer": "none",
+     "clear": "vpn_timeout_clear",
+     "design": {
+      "condition": "SILENCE",
+      "reporter": "site",
+      "peer": 0
+     }
+    },
+    {
+     "rule": "P-4",
+     "context": "P-4",
+     "reproduces": "tunnel times out behind the limited hop",
+     "condition": "CROSSING",
+     "of": "CONG",
+     "class": "SHAPED",
+     "tick_s": 10,
+     "reporter": "site",
+     "peer": "none",
+     "clear": "vpn_timeout_clear",
+     "design": {
+      "condition": "CROSSING(CONG class SHAPED)",
+      "reporter": "site",
+      "peer": 0
+     }
+    },
+    {
+     "rule": "P-6",
+     "context": "P-6",
+     "reproduces": "tunnel on the degraded backup",
+     "condition": "CROSSING",
+     "of": "CONG",
+     "class": "RF",
+     "tick_s": 10,
+     "reporter": "site",
+     "peer": "none",
+     "clear": "vpn_timeout_clear",
+     "design": {
+      "condition": "CROSSING(CONG class RF)",
+      "reporter": "site",
+      "peer": 0
+     }
+    }
+   ]
+  },
+  {
+   "code": "eth_queue_drop",
+   "family": "congestion",
+   "status": "emulate",
+   "original_raise": [
+    "first simulator:1959 P-3: the aggregator, on every egress at f.start",
+    "first simulator:2389, 2395 P-6: backupA and backupB at f.start-5 (before any traffic; the backup was throttled to 2 Mbps, first simulator:2231, 2379)"
+   ],
+   "original_clear": [
+    "first simulator:1975 eth_queue_clear (P-3)",
+    "first simulator:2451, 2457 eth_queue_drop_clear (P-6)"
+   ],
+   "rule_text": "raise at the transmitting NE of a CONG/LOAD direction (P-3) and at both ends of a CONG/RF link (P-6)",
+   "contexts": [
+    {
+     "rule": "P-3",
+     "context": "P-3",
+     "reproduces": "aggregator egress drops",
+     "condition": "CONG",
+     "class": "LOAD",
+     "tick_s": 10,
+     "reporter": "tx",
+     "peer": "rx",
+     "clear": "eth_queue_clear",
+     "design": {
+      "condition": "CONG class LOAD",
+      "reporter": "tx NE",
+      "peer": "rx NE"
+     }
+    },
+    {
+     "rule": "P-6",
+     "context": "P-6",
+     "reproduces": "degraded backup drops",
+     "condition": "CONG",
+     "class": "RF",
+     "tick_s": 10,
+     "reporter": "tx_rx",
+     "peer": "far",
+     "clear": "eth_queue_drop_clear",
+     "design": {
+      "condition": "CONG class RF",
+      "reporter": "tx NE and rx NE",
+      "peer": "other end"
+     }
+    }
+   ]
+  },
+  {
+   "code": "eth_disc",
+   "family": "congestion",
+   "status": "emulate",
+   "original_raise": [
+    "first simulator:1960 P-3: the aggregator at f.start (discards)"
+   ],
+   "original_clear": [
+    "never cleared in the original"
+   ],
+   "rule_text": "once per CONG/LOAD episode at the transmitting NE; no clear row (EVENT in the sim-orig source)",
+   "contexts": [
+    {
+     "rule": "P-3",
+     "context": "P-3",
+     "reproduces": "aggregator discards",
+     "condition": "CONG",
+     "class": "LOAD",
+     "tick_s": 10,
+     "reporter": "tx",
+     "peer": "rx",
+     "clear": null,
+     "design": {
+      "condition": "CONG class LOAD",
+      "reporter": "tx NE",
+      "peer": "rx NE"
+     }
+    }
+   ]
+  },
+  {
+   "code": "eth_cong_up",
+   "family": "congestion",
+   "status": "emulate",
+   "original_raise": [
+    "first simulator:2030 P-4: node B (the rate-limited transmitter, 0.5 Mbps default first simulator:2003)",
+    "first simulator:2391 P-6: backupA"
+   ],
+   "original_clear": [
+    "first simulator:2060 eth_cong_clear (P-4)",
+    "first simulator:2453 eth_cong_up_clear (P-6)"
+   ],
+   "rule_text": "raise at the transmitting NE of a CONG/SHAPED (P-4) or CONG/RF (P-6) direction",
+   "contexts": [
+    {
+     "rule": "P-4",
+     "context": "P-4",
+     "reproduces": "limited transmitter",
+     "condition": "CONG",
+     "class": "SHAPED",
+     "tick_s": 10,
+     "reporter": "tx",
+     "peer": "rx",
+     "clear": "eth_cong_clear",
+     "design": {
+      "condition": "CONG class SHAPED",
+      "reporter": "tx NE",
+      "peer": "rx NE"
+     }
+    },
+    {
+     "rule": "P-6",
+     "context": "P-6",
+     "reproduces": "degraded backup transmitter",
+     "condition": "CONG",
+     "class": "RF",
+     "tick_s": 10,
+     "reporter": "tx",
+     "peer": "rx",
+     "clear": "eth_cong_up_clear",
+     "design": {
+      "condition": "CONG class RF",
+      "reporter": "tx NE",
+      "peer": "rx NE"
+     }
+    }
+   ]
+  },
+  {
+   "code": "eth_bkp_up",
+   "family": "congestion",
+   "status": "emulate",
+   "original_raise": [
+    "first simulator:2034 P-4: node A (the other end of the limited hop)"
+   ],
+   "original_clear": [
+    "first simulator:2062 eth_bkp_clear"
+   ],
+   "rule_text": "raise at the receiving NE of a CONG/SHAPED direction; clear eth_bkp_clear",
+   "contexts": [
+    {
+     "rule": "P-4",
+     "context": "P-4",
+     "reproduces": "upstream back-pressure",
+     "condition": "CONG",
+     "class": "SHAPED",
+     "tick_s": 10,
+     "reporter": "rx",
+     "peer": "tx",
+     "clear": "eth_bkp_clear",
+     "design": {
+      "condition": "CONG class SHAPED",
+      "reporter": "rx NE",
+      "peer": "tx NE"
+     }
+    }
+   ]
+  },
+  {
+   "code": "queue_occupancy",
+   "family": "congestion",
+   "status": "emulate",
+   "original_raise": [
+    "first simulator:671-677 SnapQueues (generic, every 10 s, a-side root queue): >= 1600 of 2000 packets, re-arm < 1280, latched, no clear row",
+    "first simulator:2031 P-4: node B",
+    "first simulator:2388, 2394 P-6: backupA and backupB"
+   ],
+   "original_clear": [
+    "first simulator:2061, 2450, 2456 queue_occupancy_clear"
+   ],
+   "rule_text": "raise at the transmitting NE of CONG/SHAPED (P-4) and at both ends of CONG/RF (P-6)",
+   "contexts": [
+    {
+     "rule": "P-4",
+     "context": "P-4",
+     "reproduces": "limited transmitter queue",
+     "condition": "CONG",
+     "class": "SHAPED",
+     "tick_s": 10,
+     "reporter": "tx",
+     "peer": "rx",
+     "clear": "queue_occupancy_clear",
+     "design": {
+      "condition": "CONG class SHAPED",
+      "reporter": "tx NE",
+      "peer": "rx NE"
+     }
+    },
+    {
+     "rule": "P-6",
+     "context": "P-6",
+     "reproduces": "backup queues",
+     "condition": "CONG",
+     "class": "RF",
+     "tick_s": 10,
+     "reporter": "tx_rx",
+     "peer": "far",
+     "clear": "queue_occupancy_clear",
+     "design": {
+      "condition": "CONG class RF",
+      "reporter": "tx NE and rx NE",
+      "peer": "other end"
+     }
+    }
+   ]
+  },
+  {
+   "code": "pause_frames_rx",
+   "family": "congestion",
+   "status": "emulate",
+   "original_raise": [
+    "first simulator:650-657 SnapQueues (generic): a-side root queue > 1500 packets (QUEUE_PAUSE_THRESHOLD first simulator:289), latched, no clear row",
+    "first simulator:2035 P-4: node A",
+    "first simulator:2390 P-6: backupA"
+   ],
+   "original_clear": [
+    "first simulator:2063 pause_frames_clear (P-4)",
+    "first simulator:2452 pause_frames_rx_clear (P-6)"
+   ],
+   "rule_text": "raise at the receiving NE of CONG/SHAPED (P-4) or the transmitting NE of CONG/RF (P-6)",
+   "contexts": [
+    {
+     "rule": "P-4",
+     "context": "P-4",
+     "reproduces": "pause frames back to the upstream end",
+     "condition": "CONG",
+     "class": "SHAPED",
+     "tick_s": 10,
+     "reporter": "rx",
+     "peer": "tx",
+     "clear": "pause_frames_clear",
+     "design": {
+      "condition": "CONG class SHAPED",
+      "reporter": "rx NE",
+      "peer": "tx NE"
+     }
+    },
+    {
+     "rule": "P-6",
+     "context": "P-6",
+     "reproduces": "backup A side",
+     "condition": "CONG",
+     "class": "RF",
+     "tick_s": 10,
+     "reporter": "tx",
+     "peer": "rx",
+     "clear": "pause_frames_rx_clear",
+     "design": {
+      "condition": "CONG class RF",
+      "reporter": "tx NE",
+      "peer": "rx NE"
+     }
+    }
+   ]
+  },
+  {
+   "code": "pause_frames_tx",
+   "family": "congestion",
+   "status": "emulate",
+   "original_raise": [
+    "first simulator:2396 P-6: backupB"
+   ],
+   "original_clear": [
+    "first simulator:2458 pause_frames_tx_clear"
+   ],
+   "rule_text": "raise at the receiving NE of a CONG/RF direction; clear pause_frames_tx_clear",
+   "contexts": [
+    {
+     "rule": "P-6",
+     "context": "P-6",
+     "reproduces": "backup B side",
+     "condition": "CONG",
+     "class": "RF",
+     "tick_s": 10,
+     "reporter": "rx",
+     "peer": "tx",
+     "clear": "pause_frames_tx_clear",
+     "design": {
+      "condition": "CONG class RF",
+      "reporter": "rx NE",
+      "peer": "tx NE"
+     }
+    }
+   ]
+  },
+  {
+   "code": "queue_build_up",
+   "family": "congestion",
+   "status": "none",
+   "original_raise": [
+    "first simulator:679-690 SnapQueues (generic): queue grows by > 50 packets in 3 consecutive 10-s snapshots, counter reset, no clear"
+   ],
+   "original_clear": [
+    "none"
+   ],
+   "rule_text": "not emitted by default",
+   "contexts": []
+  },
+  {
+   "code": "packet_loss",
+   "family": "link",
+   "status": "emulate",
+   "original_raise": [
+    "first simulator:562-563 PollRssi DOWN branch (both ends, node = queue id): effectively unused because P-1/P-8 force the link down first and PollRssi skips forced links (first simulator:521)",
+    "first simulator:659-668 SnapQueues: never fires, NS3_QUEUE_DISC_STATS is never defined (first simulator:642-644)",
+    "first simulator:1861 P-2: each spoke (25 %)",
+    "first simulator:1961 P-3: the aggregator",
+    "first simulator:2747 P-8: hop end A (5 %)",
+    "first simulator:3507-3508 P-12: both ends",
+    "first simulator:3528 P-12 end users (dead)"
+   ],
+   "original_clear": [
+    "first simulator:2774, 3548-3549, 3558 packet_loss_clear (P-2 and P-3 never clear it)"
+   ],
+   "rule_text": "raise at the transmitting NE of CONG/LOAD (P-3), at each powered neighbour of a silently dark NE (P-2), at the receiving NE of a FADE_LOF carrier (P-8); clear packet_loss_clear",
+   "contexts": [
+    {
+     "rule": "P-3",
+     "context": "P-3",
+     "reproduces": "aggregator drops",
+     "condition": "CONG",
+     "class": "LOAD",
+     "tick_s": 10,
+     "reporter": "tx",
+     "peer": "rx",
+     "clear": "packet_loss_clear",
+     "design": {
+      "condition": "CONG class LOAD",
+      "reporter": "tx NE",
+      "peer": "rx NE"
+     }
+    },
+    {
+     "rule": "P-2",
+     "context": "P-2",
+     "reproduces": "spoke facing a dead hub",
+     "condition": "SILENT_DARK_NB",
+     "tick_s": 1,
+     "reporter": "neighbour",
+     "peer": "dark",
+     "clear": "packet_loss_clear",
+     "design": {
+      "condition": "SILENT_DARK_NB",
+      "reporter": "m",
+      "peer": "dark NE"
+     }
+    },
+    {
+     "rule": "P-8",
+     "context": "P-8",
+     "reproduces": "deep fade forces the link down",
+     "condition": "FADE_LOF",
+     "tick_s": 10,
+     "reporter": "rx",
+     "peer": "far",
+     "clear": "packet_loss_clear",
+     "design": {
+      "condition": "FADE_LOF",
+      "reporter": "rx NE",
+      "peer": "far end"
+     }
+    }
+   ]
+  },
+  {
+   "code": "interface_errors",
+   "family": "link",
+   "status": "emulate",
+   "original_raise": [
+    "first simulator:552-553 PollRssi DOWN branch (node = port id; effectively unused, see packet_loss)",
+    "first simulator:1858 P-2: each spoke",
+    "first simulator:2171 P-5: node B (fcs_errors=15)",
+    "first simulator:2384 P-6: backupA at f.start-5",
+    "first simulator:2746 P-8: hop end A"
+   ],
+   "original_clear": [
+    "first simulator:2198, 2448, 2773 interface_errors_clear (P-2 never clears it)"
+   ],
+   "rule_text": "raise at each powered neighbour of a silently dark NE (P-2), at the receiving NE of an ERR_FORCED carrier (P-5/P-6), at the receiving NE of a FADE_LOF carrier (P-8); clear interface_errors_clear",
+   "contexts": [
+    {
+     "rule": "P-2",
+     "context": "P-2",
+     "reproduces": "spoke facing a dead hub",
+     "condition": "SILENT_DARK_NB",
+     "tick_s": 1,
+     "reporter": "neighbour",
+     "peer": "dark",
+     "clear": "interface_errors_clear",
+     "design": {
+      "condition": "SILENT_DARK_NB",
+      "reporter": "m",
+      "peer": "dark NE"
+     }
+    },
+    {
+     "rule": "P-5",
+     "context": "P-5",
+     "reproduces": "FCS errors on one direction",
+     "condition": "ERR_FORCED",
+     "tick_s": 60,
+     "reporter": "rx",
+     "peer": "far",
+     "clear": "interface_errors_clear",
+     "design": {
+      "condition": "ERR_FORCED",
+      "reporter": "rx NE",
+      "peer": "far end"
+     }
+    },
+    {
+     "rule": "P-8",
+     "context": "P-8",
+     "reproduces": "deep fade forces the link down",
+     "condition": "FADE_LOF",
+     "tick_s": 10,
+     "reporter": "rx",
+     "peer": "far",
+     "clear": "interface_errors_clear",
+     "design": {
+      "condition": "FADE_LOF",
+      "reporter": "rx NE",
+      "peer": "far end"
+     }
+    }
+   ]
+  },
+  {
+   "code": "mtu_exceeded",
+   "family": "link",
+   "status": "emulate",
+   "original_raise": [
+    "first simulator:2172 P-5: node B at f.start (mtu 1500, packet 1518)"
+   ],
+   "original_clear": [
+    "first simulator:2199"
+   ],
+   "rule_text": "raise at the receiving NE of an ERR_ASYM direction; clear mtu_exceeded_clear",
+   "contexts": [
+    {
+     "rule": "P-5",
+     "context": "P-5",
+     "reproduces": "one direction drops frames at nominal RF",
+     "condition": "ERR_ASYM",
+     "tick_s": 60,
+     "reporter": "rx",
+     "peer": "far",
+     "clear": "mtu_exceeded_clear",
+     "design": {
+      "condition": "ERR_ASYM",
+      "reporter": "rx NE",
+      "peer": "far end"
+     }
+    }
+   ]
+  },
+  {
+   "code": "download_freeze",
+   "family": "link",
+   "status": "emulate",
+   "original_raise": [
+    "first simulator:2175 P-5: node A (the other end) at f.start"
+   ],
+   "original_clear": [
+    "first simulator:2200"
+   ],
+   "rule_text": "raise at the far end (transmitter) of an ERR_ASYM direction; clear download_freeze_clear",
+   "contexts": [
+    {
+     "rule": "P-5",
+     "context": "P-5",
+     "reproduces": "the peer of the problem NE",
+     "condition": "ERR_ASYM",
+     "tick_s": 60,
+     "reporter": "tx",
+     "peer": "rx",
+     "clear": "download_freeze_clear",
+     "design": {
+      "condition": "ERR_ASYM",
+      "reporter": "tx NE",
+      "peer": "rx NE"
+     }
+    }
+   ]
+  },
+  {
+   "code": "tcp_retransmits",
+   "family": "service",
+   "status": "emulate",
+   "original_raise": [
+    "first simulator:806-809 CheckFlows (generic): cumulative tx-rx > 50 packets on a VPN flow, re-logged every 10 s; never visible in the corpus outside the scripts",
+    "first simulator:2184 P-5: every degree-1 leaf",
+    "first simulator:2863 P-8 endpoints",
+    "first simulator:3522 P-12 end users (dead)"
+   ],
+   "original_clear": [
+    "first simulator:2208, 2875, 3556 tcp_retransmits_clear"
+   ],
+   "rule_text": "raise for sites crossing an ERR_ASYM direction; clear tcp_retransmits_clear",
+   "contexts": [
+    {
+     "rule": "P-5",
+     "context": "P-5",
+     "reproduces": "retransmits behind asymmetric errors",
+     "condition": "CROSSING",
+     "of": "ERR_ASYM",
+     "tick_s": 10,
+     "reporter": "site",
+     "peer": "none",
+     "clear": "tcp_retransmits_clear",
+     "design": {
+      "condition": "CROSSING(ERR_ASYM direction)",
+      "reporter": "site",
+      "peer": 0
+     }
+    }
+   ]
+  },
+  {
+   "code": "low_snr",
+   "family": "link",
+   "status": "emulate",
+   "original_raise": [
+    "first simulator:2748 P-8: hop end A with the >= 25 dB underlay fade that forces the link down (snr_db=8)"
+   ],
+   "original_clear": [
+    "first simulator:2775"
+   ],
+   "rule_text": "raise at the receiving NE of a FADE_LOF carrier; clear low_snr_clear 10 s after the fade LOF ends",
+   "contexts": [
+    {
+     "rule": "P-8",
+     "context": "P-8",
+     "reproduces": "deep fade forces the link down",
+     "condition": "FADE_LOF",
+     "tick_s": 10,
+     "reporter": "rx",
+     "peer": "far",
+     "clear": "low_snr_clear",
+     "design": {
+      "condition": "FADE_LOF",
+      "reporter": "rx NE",
+      "peer": "far end"
+     }
+    }
+   ]
+  },
+  {
+   "code": "ospf_neighbor_down",
+   "family": "routing",
+   "status": "emulate",
+   "original_raise": [
+    "first simulator:1863 P-2: the spoke side of each hub link",
+    "first simulator:2630-2631 P-7: both ends of each failed mast link (+1 s)",
+    "first simulator:3770 P-14: neighbours of the environmental nodes (+0.5 s)",
+    "no generic OSPF monitor"
+   ],
+   "original_clear": [
+    "first simulator:2645-2646, 3799 ospf_neighbor_up (P-2 never clears it)"
+   ],
+   "rule_text": "raise at each powered end of a link that leaves routing, peer = far end; clear ospf_neighbor_up when it re-enters routing (after the 10-s clean hold)",
+   "contexts": [
+    {
+     "rule": "generic",
+     "context": "generic",
+     "reproduces": "adjacency lost on a link",
+     "condition": "ROUTE_DOWN",
+     "tick_s": 1,
+     "reporter": "ends",
+     "peer": "far",
+     "clear": "ospf_neighbor_up",
+     "design": {
+      "condition": "ROUTE_DOWN",
+      "reporter": "each powered end",
+      "peer": "far end"
+     }
+    }
+   ]
+  },
+  {
+   "code": "low_mos_score",
+   "family": "service",
+   "status": "none",
+   "original_raise": [
+    "first simulator:811-814 CheckFlows (generic): delay > 400 ms and (loss > 2 % or jitter > 0.05 ms) on a VPN flow",
+    "first simulator:3516 P-12 end users (dead: list computed at first simulator:3495 before VPNs exist)"
+   ],
+   "original_clear": [
+    "first simulator:3554"
+   ],
+   "rule_text": "not emitted by default",
+   "contexts": []
+  },
+  {
+   "code": "out_of_order_packets",
+   "family": "service",
+   "status": "none",
+   "original_raise": [
+    "first simulator:801-804 CheckFlows (generic): 2 % < 10-s loss ratio < 50 % on a VPN flow, re-logged every 10 s",
+    "first simulator:3519 P-12 end users (dead)"
+   ],
+   "original_clear": [
+    "first simulator:3555"
+   ],
+   "rule_text": "not emitted by default",
+   "contexts": []
+  },
+  {
+   "code": "video_stutter",
+   "family": "service",
+   "status": "none",
+   "original_raise": [
+    "first simulator:3525 P-12 end users (dead: list computed at first simulator:3495 before VPNs exist)"
+   ],
+   "original_clear": [
+    "first simulator:3557"
+   ],
+   "rule_text": "not emitted",
+   "contexts": []
+  },
+  {
+   "code": "voice_gap",
+   "family": "sync",
+   "status": "emulate",
+   "original_raise": [
+    "first simulator:3611 P-13: 10 \"downstream\" nodes at f.start+0.5 s (first 10 of an unordered map, first simulator:3583-3595)"
+   ],
+   "original_clear": [
+    "first simulator:3637"
+   ],
+   "rule_text": "raise at TIMING NEs; clear voice_gap_clear",
+   "contexts": [
+    {
+     "rule": "P-13",
+     "context": "P-13",
+     "reproduces": "services downstream of the lost reference",
+     "condition": "TIMING",
+     "tick_s": 1,
+     "reporter": "ne",
+     "peer": "none",
+     "clear": "voice_gap_clear",
+     "design": {
+      "condition": "TIMING",
+      "reporter": "n",
+      "peer": 0
+     }
+    }
+   ]
+  },
+  {
+   "code": "mos_drop",
+   "family": "sync",
+   "status": "emulate",
+   "original_raise": [
+    "first simulator:3614 P-13: the same 10 downstream nodes (+0.5 s)"
+   ],
+   "original_clear": [
+    "first simulator:3638"
+   ],
+   "rule_text": "as voice_gap",
+   "contexts": [
+    {
+     "rule": "P-13",
+     "context": "P-13",
+     "reproduces": "services downstream of the lost reference",
+     "condition": "TIMING",
+     "tick_s": 1,
+     "reporter": "ne",
+     "peer": "none",
+     "clear": "mos_drop_clear",
+     "design": {
+      "condition": "TIMING",
+      "reporter": "n",
+      "peer": 0
+     }
+    }
+   ]
+  }
+ ],
+ "not_emitted": {
+  "application_timeout": "dead in the original: P-10 end-user list computed before VPNs exist (first simulator:3113 vs 4143/4192)",
+  "video_stutter": "dead in the original: P-12 end-user list computed before VPNs exist (first simulator:3495)",
+  "low_mos_score": "P-12 path dead; generic CheckFlows rule needs per-packet delay (high fidelity only, optional)",
+  "out_of_order_packets": "P-12 path dead; generic CheckFlows loss-window rule never fired with TCP traffic (optional at high fidelity)",
+  "queue_build_up": "generic SnapQueues rule needs a real queue (high fidelity only, optional); never raised"
+ },
+ "real_covered": {
+  "link_down": {
+   "clear": "link_up",
+   "unified_key": "radio_interface_down/up (606/605), raised at radio_lof (mw-unified.cc:3149-3167)"
+  },
+  "low_rssi": {
+   "clear": "low_rssi_clear",
+   "unified_key": "rsl_out_of_range (1727), RSL < designed-10 dB for 10 s (mw-unified.cc:4783-4784)"
+  },
+  "rf_marginal": {
+   "clear": "rf_marginal_clear",
+   "unified_key": "radio_signal_degrade (604), MSE above threshold for 10 s (mw-unified.cc:4789-4790)"
+  },
+  "rf_tx_not_allowed": {
+   "clear": "rf_tx_allowed",
+   "unified_key": "none: no tx-mute key in kAlarmKeys (mw-unified.cc:2743-2762); never raised in simulated runs"
+  },
+  "time_reference_lost": {
+   "clear": "time_reference_restored",
+   "unified_key": "sync_holdover (5012) from ov.neSync (mw-unified.cc:4997)"
+  },
+  "device_reboot": {
+   "clear": "device_online",
+   "unified_key": "unit_power_up (1769) on return from a non-silent power loss (mw-unified.cc:6045-6052)"
+  }
+ },
+ "code_sets": {
+  "layer_raises_45": [
+   "power_sag_detected",
+   "power_fail",
+   "cpu_high",
+   "temperature_high",
+   "gps_lost",
+   "dc_undervolt_alarm",
+   "pause_frames_rx",
+   "packet_loss",
+   "queue_occupancy",
+   "queue_build_up",
+   "vpn_unstable",
+   "high_jitter",
+   "high_rtt",
+   "high_latency",
+   "out_of_order_packets",
+   "tcp_retransmits",
+   "low_mos_score",
+   "ping_failure",
+   "vpn_timeout",
+   "ospf_cost_misconfig",
+   "eth_queue_drop",
+   "eth_disc",
+   "eth_cong_up",
+   "eth_bkp_up",
+   "interface_errors",
+   "mtu_exceeded",
+   "download_freeze",
+   "pause_frames_tx",
+   "ospf_neighbor_down",
+   "low_snr",
+   "session_table_full",
+   "tcp_resets_sent",
+   "download_reset",
+   "tcp_rst_received",
+   "acl_drops",
+   "ospf_neighbor_state",
+   "no_data_traffic",
+   "application_timeout",
+   "ping_loss",
+   "ttl_expired_tx",
+   "ttl_expired_rx",
+   "no_client_traffic",
+   "video_stutter",
+   "voice_gap",
+   "mos_drop"
+  ],
+  "layer_clears_48": [
+   "acl_drops_clear",
+   "application_timeout_clear",
+   "cpu_high_clear",
+   "dc_undervolt_alarm_clear",
+   "download_freeze_clear",
+   "download_reset_clear",
+   "eth_bkp_clear",
+   "eth_cong_clear",
+   "eth_cong_up_clear",
+   "eth_queue_clear",
+   "eth_queue_drop_clear",
+   "gps_restored",
+   "high_jitter_clear",
+   "high_latency_clear",
+   "high_rtt_clear",
+   "interface_errors_clear",
+   "jitter_clear",
+   "latency_clear",
+   "low_mos_score_clear",
+   "low_snr_clear",
+   "mos_drop_clear",
+   "mtu_exceeded_clear",
+   "no_client_traffic_clear",
+   "no_data_traffic_clear",
+   "ospf_cost_misconfig_clear",
+   "ospf_neighbor_state_clear",
+   "ospf_neighbor_up",
+   "out_of_order_packets_clear",
+   "packet_loss_clear",
+   "pause_frames_clear",
+   "pause_frames_rx_clear",
+   "pause_frames_tx_clear",
+   "ping_failure_clear",
+   "ping_loss_clear",
+   "power_fail_clear",
+   "power_sag_clear",
+   "queue_occupancy_clear",
+   "session_table_full_clear",
+   "tcp_resets_sent_clear",
+   "tcp_retransmits_clear",
+   "tcp_rst_received_clear",
+   "temperature_normal",
+   "ttl_expired_rx_clear",
+   "ttl_expired_tx_clear",
+   "video_stutter_clear",
+   "voice_gap_clear",
+   "vpn_timeout_clear",
+   "vpn_unstable_clear"
+  ],
+  "never_emitted_by_default_9": [
+   "application_timeout",
+   "application_timeout_clear",
+   "low_mos_score",
+   "low_mos_score_clear",
+   "out_of_order_packets",
+   "out_of_order_packets_clear",
+   "queue_build_up",
+   "video_stutter",
+   "video_stutter_clear"
+  ],
+  "emitted_raises_40": [
+   "power_sag_detected",
+   "power_fail",
+   "dc_undervolt_alarm",
+   "temperature_high",
+   "gps_lost",
+   "cpu_high",
+   "session_table_full",
+   "tcp_resets_sent",
+   "download_reset",
+   "tcp_rst_received",
+   "vpn_unstable",
+   "acl_drops",
+   "ospf_neighbor_state",
+   "no_data_traffic",
+   "ospf_cost_misconfig",
+   "ttl_expired_tx",
+   "ttl_expired_rx",
+   "ping_loss",
+   "no_client_traffic",
+   "high_rtt",
+   "high_latency",
+   "high_jitter",
+   "ping_failure",
+   "vpn_timeout",
+   "eth_queue_drop",
+   "eth_disc",
+   "eth_cong_up",
+   "eth_bkp_up",
+   "queue_occupancy",
+   "pause_frames_rx",
+   "pause_frames_tx",
+   "packet_loss",
+   "interface_errors",
+   "mtu_exceeded",
+   "download_freeze",
+   "tcp_retransmits",
+   "low_snr",
+   "ospf_neighbor_down",
+   "voice_gap",
+   "mos_drop"
+  ],
+  "emitted_clears_44": [
+   "acl_drops_clear",
+   "cpu_high_clear",
+   "dc_undervolt_alarm_clear",
+   "download_freeze_clear",
+   "download_reset_clear",
+   "eth_bkp_clear",
+   "eth_cong_clear",
+   "eth_cong_up_clear",
+   "eth_queue_clear",
+   "eth_queue_drop_clear",
+   "gps_restored",
+   "high_jitter_clear",
+   "high_latency_clear",
+   "high_rtt_clear",
+   "interface_errors_clear",
+   "jitter_clear",
+   "latency_clear",
+   "low_snr_clear",
+   "mos_drop_clear",
+   "mtu_exceeded_clear",
+   "no_client_traffic_clear",
+   "no_data_traffic_clear",
+   "ospf_cost_misconfig_clear",
+   "ospf_neighbor_state_clear",
+   "ospf_neighbor_up",
+   "packet_loss_clear",
+   "pause_frames_clear",
+   "pause_frames_rx_clear",
+   "pause_frames_tx_clear",
+   "ping_failure_clear",
+   "ping_loss_clear",
+   "power_fail_clear",
+   "power_sag_clear",
+   "queue_occupancy_clear",
+   "session_table_full_clear",
+   "tcp_resets_sent_clear",
+   "tcp_retransmits_clear",
+   "tcp_rst_received_clear",
+   "temperature_normal",
+   "ttl_expired_rx_clear",
+   "ttl_expired_tx_clear",
+   "voice_gap_clear",
+   "vpn_timeout_clear",
+   "vpn_unstable_clear"
+  ]
+ }
+}

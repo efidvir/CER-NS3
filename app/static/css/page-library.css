@@ -1,0 +1,27 @@
+/* Page Networks (js/pages/library.js).  Colours come from tokens.css.  Order: gallery, one network, narrow windows. */
+.pg-library .lb-bar { position: sticky; top: 0; z-index: 3; display: flex; gap: var(--g-2); align-items: center; flex-wrap: wrap; margin: -16px -16px 0; padding: 12px 16px; background: var(--panel); border-bottom: 1px solid var(--line) }
+.pg-library .lb-bar .sp { flex: 1 } .pg-library .lb-bar select, .pg-library .lb-bar input { width: auto } .pg-library .lb-bar input { width: 190px }
+.pg-library .lb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(224px, 1fr)); gap: var(--g-3) } .pg-library .lb-grid > .empty { grid-column: 1 / -1 }
+.pg-library .lb-card { display: grid; grid-template-rows: 150px auto; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-m); color: var(--ink); overflow: hidden; transition: border-color .12s, box-shadow .12s; content-visibility: auto; contain-intrinsic-size: 224px 226px }
+.pg-library .lb-card:hover { border-color: var(--accent-line); box-shadow: var(--glow); text-decoration: none } .pg-library .lb-card:focus-visible { outline-offset: 1px }
+.pg-library .lb-pic { position: relative; background-color: var(--map-water); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 25px 25px } .pg-library .lb-pic canvas { display: block; width: 100%; height: 150px; animation: fade .25s } .pg-library .lb-no { padding: 12px }
+.pg-library .lb-cap { display: grid; gap: 1px; padding: 8px 11px 10px; border-top: 1px solid var(--line); min-width: 0 } .pg-library .lb-cap b { font-family: var(--f-head); font-weight: 600 }
+
+/* ---------------------------------------------------------------- one network */
+.pg-library .lb-head { align-items: center; gap: 10px } .pg-library .lb-head h2 { font-size: var(--t-xl) } .pg-library .lb-head svg { vertical-align: -2px }
+.pg-library .split { height: max(480px, calc(100vh - 300px)) } .pg-library .split > .panel { height: 100% }
+.pg-library .lb-map > .body { display: grid; grid-template-rows: minmax(0, 1fr) auto; container-type: inline-size } .pg-library .lb-map > .body > :first-child { min-height: 0 !important }
+.pg-library .netcard { position: static; width: auto; max-height: 176px; border-width: 1px 0 0; border-radius: 0; box-shadow: none; z-index: auto } .pg-library .netcard .kv { margin: 0; grid-template-columns: repeat(3, max-content minmax(0, 1fr)) }
+@container (max-width: 600px) { .pg-library .netcard .kv { grid-template-columns: repeat(2, max-content minmax(0, 1fr)) } }
+.pg-library .lb-right > .body { display: grid; grid-template-rows: auto minmax(0, 1fr) } .pg-library .lb-tab { overflow: auto; min-height: 0 } .pg-library .lb-tab.sites, .pg-library .lb-tab.links { overflow: hidden } .pg-library .lb-facts, .pg-library .lb-pad { padding: 12px }
+.pg-library .lb-table { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100% } .pg-library .lb-tools { padding: 8px 10px; border-bottom: 1px solid var(--line) } .pg-library .lb-table td { white-space: nowrap }
+.pg-library .lb-probe { padding: 12px; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--panel-2) } .pg-library .lb-probe p { margin: 0 }
+.pg-library .lb-have { display: grid; grid-template-columns: max-content minmax(50px, 1fr) max-content; gap: 3px 10px; align-items: center; font-size: var(--t-s) }
+.pg-library .lb-two { position: relative; height: 6px; border-radius: 3px; background: var(--panel-3); overflow: hidden } .pg-library .lb-two i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px } .pg-library .was { background: var(--ink-3) } .pg-library .now { background: var(--accent) }
+.pg-library .lb-key { display: inline-block; width: 14px; height: 6px; border-radius: 3px } .pg-library .row.xs { gap: 14px } .pg-library .row.xs .row { gap: 5px }
+
+.pg-library .lb-foot { gap: 6px 22px } .pg-library .kpis { grid-template-columns: repeat(8, minmax(0, 1fr)) } .pg-library .kpi .s, .pg-library .kpi .l { overflow: hidden; text-overflow: ellipsis }
+
+/* ---------------------------------------------------------------- narrow windows */
+@media (max-width: 1240px) { .pg-library .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)) } }
+@media (max-width: 900px) { .pg-library .split { height: auto; grid-template-columns: minmax(0, 1fr) !important; gap: var(--g-3) } .pg-library .split > .bar { display: none } .pg-library .lb-map { height: 62vh !important } .pg-library .lb-right { height: 76vh !important } .pg-library .lb-bar .seg { overflow-x: auto } }

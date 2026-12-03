@@ -1,0 +1,357 @@
+Live trace of mw-unified.cc for the dashboard (DESIGN.md section 5).
+
+The Dockerfile applies this file to its own copy of the source (build argument LIVE_TRACE); the source in the repository
+stays as it is.  It only adds lines: the struct LiveTrace and three short hooks marked [LIVE].  The trace reads the state
+of the engine after each simulated second.  It draws no random number, schedules no ns-3 event and writes only the file
+named by MWU_LIVE_TRACE, so every file of the bundle is byte-identical with and without it.
+Made for the simulator v8 of this repository (patch --fuzz=0).
+
+--- a/scratch/mw-unified.cc
++++ b/scratch/mw-unified.cc
+@@ -14740,6 +14740,317 @@
+ };
+ 
+ // ------------------------------------------------------------------------------------------
++// [LIVE] live trace for the dashboard (patches/live_trace.patch, records: DESIGN.md section 5).
++// MWU_LIVE_TRACE=<file> switches it on: JSON lines, flushed at every tick.  It reads engine state after a second is
++// complete.  It draws no random number, schedules no ns-3 event and changes no engine state, so the bundle is
++// byte-identical with and without it.  Without the variable the cost is one pointer test per simulated second.
++// ------------------------------------------------------------------------------------------
++struct LiveTrace
++{
++    Engine& E;
++    std::FILE* f;
++    size_t seen = 0;                             // events[0, seen) are written or wait in `later`
++    std::vector<size_t> open, later;             // raised and not cleared yet; raise time still in the future
++    std::vector<char> act, power, routed, reach; // last written state of faults, NEs, links, NEs
++    std::vector<int> watch;                      // radio links of the faults (record rf)
++    std::vector<Ptr<ns3::PacketSink>> sinks;     // high fidelity: receivers, for the delivered rate
++    size_t nEv = 0;
++    int64_t secs = 0, secsTick = 0;              // simulated seconds complete, now and at the last tick
++    double wTick = 0, offered = 0, delivered = 0; // wall time and traffic sums at the last tick
++
++    LiveTrace(Engine& e, std::FILE* file)
++        : E(e),
++          f(file),
++          act(e.faults.size(), 0),
++          power(e.ns.size(), 1),
++          routed(e.ls.size(), 1),
++          reach(e.ns.size(), 1)
++    {
++        std::set<int> w; // the faults' own links, else the links of the root NEs; at most 24
++        for (const Fault& F : e.faults)
++        {
++            std::set<int> l = F.rootLink;
++            if (F.link >= 0)
++            {
++                l.insert(F.link);
++            }
++            for (int n : F.rootNe)
++            {
++                if (F.link < 0)
++                {
++                    l.insert(e.T.ne[n].links.begin(), e.T.ne[n].links.end());
++                }
++            }
++            w.insert(l.begin(), l.end());
++        }
++        for (int l : w)
++        {
++            if (e.T.lk[l].isRadio && watch.size() < 24)
++            {
++                watch.push_back(l);
++            }
++        }
++    }
++
++    double Wall() const
++    {
++        return std::chrono::duration<double>(std::chrono::steady_clock::now() - E.wall0).count();
++    }
++
++    std::string LinkStr(int l) const
++    {
++        return "\"l\":\"" + JsonEsc(E.T.lk[l].id) + "\"";
++    }
++
++    static std::string Num(double v, int prec)
++    {
++        return std::isfinite(v) ? Fmt(v, prec) : "null";
++    }
++
++    void Init()
++    {
++        using namespace ns3;
++        uint32_t dev = 0, apps = 0;
++        for (auto n = NodeList::Begin(); n != NodeList::End(); ++n)
++        {
++            dev += (*n)->GetNDevices();
++            apps += (*n)->GetNApplications();
++            for (uint32_t a = 0; a < (*n)->GetNApplications(); ++a)
++            {
++                if (Ptr<PacketSink> s = DynamicCast<PacketSink>((*n)->GetApplication(a)))
++                {
++                    sinks.push_back(s);
++                }
++            }
++        }
++        TypeIdValue sched;
++        GlobalValue::GetValueByName("SchedulerType", sched);
++        size_t flows = E.flows.size() + E.vflows.size(), tcp = 0;
++        if (E.high)
++        {
++            flows = E.high->fl.size();
++            for (const auto& h : E.high->fl)
++            {
++                tcp += h.tcp;
++            }
++        }
++        std::string s;
++        for (const Fault& F : E.faults)
++        {
++            const bool ramp = F.id == "P-16" && F.S("drift") == "ramp"; // as truth.json
++            s += (s.empty() ? "" : ",") + std::string("{\"i\":") + std::to_string(F.idx) + ",\"id\":\"" + F.id + "\",\"spec\":\"" +
++                 JsonEsc(F.spec) + "\",\"t0\":" + std::to_string(F.t0) + ",\"t1\":" +
++                 std::to_string(ramp ? E.simS : std::min(E.simS, F.t1)) + "}";
++        }
++        std::fprintf(f,
++                     "{\"k\":\"init\",\"v\":1,\"sim_s\":%lld,\"start_epoch\":%lld,\"fidelity\":\"%s\",\"seed\":%llu,\"legacy\":%d,"
++                     "\"nes\":%zu,\"links\":%zu,\"carriers\":%zu,\"bins\":%d,\"faults\":[%s],\"ns3\":{\"version\":\"3.45\","
++                     "\"impl\":\"%s\",\"scheduler\":\"%s\",\"nodes\":%u,\"devices\":%u,\"apps\":%u,\"tcp_flows\":%zu},"
++                     "\"flows\":%zu,\"vpns\":%zu}\n",
++                     static_cast<long long>(E.simS), static_cast<long long>(E.cfg.startEpoch), E.cfg.fidelity.c_str(),
++                     static_cast<unsigned long long>(E.cfg.seed), E.cfg.legacy, E.T.ne.size(), E.T.lk.size(), E.cd.size() / 2, E.nBins,
++                     s.c_str(), Simulator::GetImplementation()->GetInstanceTypeId().GetName().c_str(),
++                     sched.Get().GetName().c_str(), NodeList::GetNNodes(), dev, apps, tcp, flows, E.vpns.size());
++    }
++
++    void Al(size_t i)
++    {
++        const Event& e = E.events[i];
++        const std::string key = e.key >= 0 && e.keyStr.empty() ? kAlarmKeys[e.key] : e.keyStr; // as events.csv
++        std::string s = e.link >= 0 ? "," + LinkStr(e.link) : "";
++        s += e.car > 0 ? ",\"c\":" + std::to_string(e.car) : "";
++        std::fprintf(f, "{\"k\":\"al\",\"t\":%lld,\"i\":%zu,\"ne\":%d%s,\"key\":\"%s\"%s}\n", static_cast<long long>(e.raised), i,
++                     E.T.ne[e.ne].id, s.c_str(), JsonEsc(key).c_str(), e.instant ? ",\"inst\":1" : "");
++        ++nEv;
++        if (!e.instant)
++        {
++            open.push_back(i);
++        }
++    }
++
++    // raise and clear times can lie before or after the second in which the engine writes them: an alarm is written once
++    // its time has come, with its own time
++    void Events(int64_t t)
++    {
++        for (; seen < E.events.size(); ++seen)
++        {
++            if (E.events[seen].raised > t)
++            {
++                later.push_back(seen);
++            }
++            else
++            {
++                Al(seen);
++            }
++        }
++        size_t k = 0;
++        for (size_t i : later)
++        {
++            if (E.events[i].raised > t)
++            {
++                later[k++] = i;
++            }
++            else
++            {
++                Al(i);
++            }
++        }
++        later.resize(k);
++        k = 0;
++        for (size_t i : open)
++        {
++            const int64_t c = E.events[i].cleared;
++            if (c < 0 || c > t)
++            {
++                open[k++] = i;
++            }
++            else
++            {
++                std::fprintf(f, "{\"k\":\"cl\",\"t\":%lld,\"i\":%zu}\n", static_cast<long long>(c), i);
++            }
++        }
++        open.resize(k);
++    }
++
++    void Tick(int64_t t)
++    {
++        const double w = Wall(), s = static_cast<double>(secs - secsTick); // rates: mean since the last tick
++        double off = E.offeredSum + E.vpnOffered, del = E.deliveredSum + E.vpnDelivered;
++        std::string hi;
++        if (E.high)
++        {
++            const HighNet& H = *E.high;
++            uint64_t bytes = 0, queued = 0, tcp = 0;
++            for (const auto& x : sinks)
++            {
++                bytes += x->GetTotalRx();
++            }
++            for (int d = 0; d < 2; ++d)
++            {
++                for (const auto& x : H.dev[d])
++                {
++                    queued += x->GetQueue()->GetNPackets();
++                }
++            }
++            for (const auto& h : H.fl)
++            {
++                tcp += h.tcp && !h.dead;
++            }
++            del = static_cast<double>(bytes) * 8.0 / 1e6 * H.rs;
++            hi = ",\"tx\":" + std::to_string(H.sent) + ",\"rx\":" + std::to_string(H.Received()) + ",\"drop\":" +
++                 std::to_string(H.Drops()) + ",\"tcp\":" + std::to_string(tcp) + ",\"q\":" + std::to_string(queued) +
++                 ",\"shed\":" + std::to_string(H.appDrops + H.tcpDownDrops + H.splitDrops);
++        }
++        auto zeros = [](const std::vector<char>& v) { return static_cast<long long>(std::count(v.begin(), v.end(), 0)); };
++        std::fprintf(f,
++                     "{\"k\":\"tick\",\"t\":%lld,\"w\":%.2f,\"ev\":%zu,\"on\":%zu,\"ld\":%lld,\"un\":%lld,\"off\":%lld,\"offered\":%s,"
++                     "\"delivered\":%s,\"rc\":%d,\"ns\":%llu%s}\n",
++                     static_cast<long long>(t), w, nEv, open.size(), zeros(routed), zeros(reach), zeros(power),
++                     Num((off - offered) / s, 1).c_str(), Num((del - delivered) / s, 1).c_str(), E.routeChanges,
++                     static_cast<unsigned long long>(ns3::Simulator::GetEventCount()), hi.c_str());
++        // per direction: the weakest carrier, then capacity (br) and traffic (tp) of the whole link.  A receiving site
++        // without power measures nothing: rsl, mse, prof and br are null, as its rows are missing in the PM files
++        for (int l : watch)
++        {
++            for (int d = 0; d < 2; ++d)
++            {
++                double rsl = NAN, mse = NAN;
++                int prof = 99;
++                const bool dark = E.ov.neOff[E.cd[E.CdIndex(l, 0, d)].rxNe];
++                for (int k = 0; k < E.T.lk[l].nCar; ++k)
++                {
++                    const CD& c = E.cd[E.CdIndex(l, k, d)];
++                    rsl = std::fmin(rsl, c.rsl);
++                    mse = std::fmax(mse, c.mse);
++                    prof = std::min(prof, c.prof);
++                }
++                std::fprintf(f, "{\"k\":\"rf\",\"t\":%lld,%s,\"d\":%d,\"rsl\":%s,\"mse\":%s,\"prof\":%s,\"br\":%s,\"tp\":%s}\n",
++                             static_cast<long long>(t), LinkStr(l).c_str(), d, Num(dark ? NAN : rsl, 1).c_str(),
++                             Num(dark ? NAN : mse, 1).c_str(), dark ? "null" : std::to_string(prof).c_str(),
++                             Num(dark ? NAN : E.ls[l].cap[d], 1).c_str(), Num(E.ls[l].tput[d], 1).c_str());
++            }
++        }
++        std::fflush(f);
++        secsTick = secs;
++        wTick = w;
++        offered = off;
++        delivered = del;
++    }
++
++    // second t is complete; within one second causes come before effects: faults, power, links, reach, alarms
++    void Step(int64_t t)
++    {
++        if (t == 0)
++        {
++            Init();
++        }
++        const long long tt = t;
++        ++secs;
++        for (size_t i = 0; i < E.faults.size(); ++i)
++        {
++            const char v = E.Active(E.faults[i], t) ? 1 : 0;
++            if (v != act[i])
++            {
++                std::fprintf(f, "{\"k\":\"fa\",\"t\":%lld,\"i\":%zu,\"on\":%d}\n", tt, i, act[i] = v);
++            }
++        }
++        for (size_t n = 0; n < E.ns.size(); ++n)
++        {
++            const char v = E.ov.neOff[n] ? 0 : 1;
++            if (v != power[n])
++            {
++                std::fprintf(f, "{\"k\":\"pw\",\"t\":%lld,\"ne\":%d,\"on\":%d}\n", tt, E.T.ne[n].id, power[n] = v);
++            }
++        }
++        for (size_t l = 0; l < E.ls.size(); ++l)
++        {
++            const char v = E.ls[l].routeUp ? 1 : 0;
++            if (v != routed[l])
++            {
++                std::fprintf(f, "{\"k\":\"ln\",\"t\":%lld,%s,\"up\":%d}\n", tt, LinkStr(static_cast<int>(l)).c_str(), routed[l] = v);
++            }
++        }
++        for (size_t n = 0; n < E.ns.size(); ++n)
++        {
++            const char v = E.ns[n].reach ? 1 : 0;
++            if (v != reach[n])
++            {
++                std::fprintf(f, "{\"k\":\"re\",\"t\":%lld,\"ne\":%d,\"up\":%d}\n", tt, E.T.ne[n].id, reach[n] = v);
++            }
++        }
++        Events(t);
++        if (t == 0 || (E.high ? secs - secsTick >= 10 && Wall() - wTick >= 1.0 : t % 300 == 0))
++        {
++            Tick(t);
++        }
++    }
++
++    void End()
++    {
++        Events(std::numeric_limits<int64_t>::max()); // everything events.csv has
++        Tick(E.simS); // the rates are null when the last second had a tick already
++        std::fprintf(f, "{\"k\":\"end\",\"t\":%lld,\"w\":%.2f,\"ev\":%zu}\n", static_cast<long long>(E.simS), Wall(), nEv);
++        std::fclose(f);
++    }
++};
++
++static LiveTrace* g_live = nullptr; // nullptr: no trace
++
++static void LiveOpen(Engine& E)
++{
++    const char* path = std::getenv("MWU_LIVE_TRACE");
++    std::FILE* f = path && *path ? std::fopen(path, "w") : nullptr;
++    if (f)
++    {
++        g_live = new LiveTrace(E, f);
++    }
++    else if (path && *path)
++    {
++        Warn("MWU_LIVE_TRACE: cannot write " + std::string(path) + "; the run goes on without a live trace");
++    }
++}
++
++// ------------------------------------------------------------------------------------------
+ // Engine: loop, power, finish, manifest
+ // ------------------------------------------------------------------------------------------
+ static void UpdateNePower(Engine& E, int64_t t, int slot)
+@@ -14871,6 +15182,10 @@
+             WriteBin(k);
+         }
+     }
++    if (g_live) // [LIVE]
++    {
++        g_live->Step(t);
++    }
+     if (t + 1 < simS)
+     {
+         ns3::Simulator::Schedule(ns3::Seconds(1), &Engine::Step, this, t + 1);
+@@ -15230,12 +15545,17 @@
+         high->Build();
+     }
+     WriteStatic();
++    LiveOpen(*this); // [LIVE]
+     ns3::Simulator::Schedule(ns3::Seconds(0), &Engine::Step, this, 0);
+     ns3::Simulator::Stop(ns3::Seconds(static_cast<double>(simS)) + ns3::MilliSeconds(500));
+     ns3::Simulator::Run();
+     Finish();
+     double w = std::chrono::duration<double>(std::chrono::steady_clock::now() - wall0).count();
+     WriteManifest(w);
++    if (g_live) // [LIVE]
++    {
++        g_live->End();
++    }
+     std::cout << "[MWU] fidelity=" << cfg.fidelity << " devices=" << T.ne.size() << " links=" << T.lk.size()
+               << " carriers=" << cd.size() / 2 << " bins=" << nBins << " radio_rows=" << g_rowsRadio
+               << " eth_rows=" << g_rowsEth << " events=" << events.size() << " wall_s=" << Fmt(w, 2)

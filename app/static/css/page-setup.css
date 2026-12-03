@@ -1,0 +1,159 @@
+/* Page "New run" (js/pages/setup.js and js/pages/setup/).  Colours come from tokens.css.
+   Order: frame, tools and spine, sections, fields, networks, cases, palette, targets, stage, time, bar, guide, narrow windows. */
+.page.pg-setup { padding: var(--g-4); gap: 10px; grid-template-rows: minmax(0, 1fr) auto }
+.pg-setup .left { display: flex; flex-direction: column; gap: 8px; min-height: 0 } .pg-setup .left > div:empty { display: none } .pg-setup .left .note > div { flex: 1; min-width: 0 }
+.pg-setup .cols2 { flex: 1; min-height: 0; display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: 8px }
+.pg-setup .form-side { display: flex; flex-direction: column; gap: 8px; min-height: 0 }
+.pg-setup .sections { flex: 1; min-height: 0; overflow: hidden auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; align-content: start; padding: 1px 6px 1px 1px; outline: 0; scroll-padding: 8px }
+.pg-setup .stack { grid-template-columns: minmax(0, 1fr) } .pg-setup .grow { flex: 1; min-width: 0 } .pg-setup .row.tight { gap: 4px; flex-wrap: nowrap }
+
+/* ---------------------------------------------------------------- tools and spine */
+.pg-setup .tools { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-height: 32px } .pg-setup .tools .sp { flex: 1; min-width: 0 }
+.pg-setup .find { position: relative; flex: 1 1 200px; max-width: 340px } .pg-setup .find svg { position: absolute; left: 9px; top: 8px; color: var(--ink-3); pointer-events: none }
+.pg-setup .find input { padding-left: 29px }
+.pg-setup .spine { position: relative; display: flex; flex-direction: column; gap: 1px; padding: 2px 0; overflow: hidden auto }
+.pg-setup .tomap { display: none !important }
+.pg-setup button.sp:not(:nth-last-child(-n+2))::after { content: ""; position: absolute; left: 13px; top: 28px; height: 11px; width: 1px; background: var(--line-2) }
+.pg-setup .sp[type=button], .pg-setup button.sp { display: flex; flex: none; align-items: center; gap: 9px; height: 33px; padding: 0 4px 0 2px; border: 0; background: none; color: var(--ink-3); font-size: var(--t-s); text-align: left; cursor: pointer; position: relative }
+.pg-setup button.sp:hover, .pg-setup button.sp[aria-current] { color: var(--ink) } .pg-setup button.sp:disabled { opacity: .35; cursor: default }
+.pg-setup button.sp > span { overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.25; padding-bottom: 2px }
+.pg-setup .node { flex: none; display: grid; place-items: center; width: 23px; height: 23px; border: 1.5px solid var(--line-2); border-radius: 50%; background: var(--bg); font: 600 var(--t-xs)/1 var(--f-head); z-index: 1 }
+.pg-setup .sp[aria-current] .node { border-color: var(--accent); color: var(--accent); box-shadow: var(--glow) }
+.pg-setup .sp.mod .node { border-color: var(--accent); background: var(--accent-soft) }
+.pg-setup .sp.warn .node { border-color: var(--warn); color: var(--warn) } .pg-setup .sp.bad .node { border-color: var(--crit); color: var(--crit); background: var(--crit-soft) }
+.pg-setup .about { flex: none } .pg-setup .about > .field { padding: 7px 12px; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px }
+.pg-setup .about .err, .pg-setup .about .btn, .pg-setup .about .changed { display: none }
+
+/* ---------------------------------------------------------------- sections */
+.pg-setup .sec > h2 { font: inherit; display: block }
+.pg-setup .sec-head { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 6px 12px; border: 0; background: none; cursor: pointer; text-align: left; border-radius: var(--r-m) }
+.pg-setup .sec-head:hover { background: var(--panel-2) } .pg-setup .sec-head[aria-expanded=true] { border-bottom: 1px solid var(--line); border-radius: var(--r-m) var(--r-m) 0 0 }
+.pg-setup .sec-head .no { font: 600 var(--t-l)/1 var(--f-head); color: var(--accent); min-width: 18px } .pg-setup .sec-head .t { font: 600 var(--t-l)/1.2 var(--f-head); white-space: nowrap }
+.pg-setup .sec-head .sum { flex: 1; color: var(--ink-3); font-size: var(--t-s); text-align: right; min-width: 0 }
+.pg-setup .sec-head::after { content: ""; flex: none; width: 7px; height: 7px; margin: 0 3px 3px; border-right: 1.5px solid var(--ink-3); border-bottom: 1.5px solid var(--ink-3); transform: rotate(45deg); transition: transform .15s }
+.pg-setup .sec-head[aria-expanded=true]::after { transform: rotate(-135deg); margin-bottom: -3px }
+.pg-setup .sec-head[aria-expanded=true] .marks { margin-left: auto } .pg-setup .marks { display: flex; gap: 5px }
+.pg-setup .marks .badge { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap } .pg-setup .badge.mod { background: var(--accent-soft); color: var(--accent) }
+.pg-setup .badge.bad { background: var(--crit-soft); color: var(--crit) } .pg-setup .badge.warn { background: var(--warn-soft); color: var(--warn) }
+.pg-setup .sec .stack > h3 { color: var(--ink-2); display: flex; align-items: center; gap: 10px }
+.pg-setup .sec .stack > h3::after { content: ""; flex: 1; height: 1px; background: var(--line) }
+
+/* ---------------------------------------------------------------- fields */
+.pg-setup .form { grid-template-columns: repeat(auto-fill, minmax(206px, 1fr)); gap: 14px 18px } .pg-setup .form:empty { display: none }
+.pg-setup .flag { font: var(--t-xs)/1.35 var(--f-mono); color: var(--ink-3) } .pg-setup .hint { color: var(--accent); font-size: var(--t-xs); max-width: 62ch } .pg-setup .hint.weak { color: var(--warn) }
+.pg-setup .slot { display: grid; gap: 4px; align-content: start; min-width: 0 } .pg-setup .slot.hit .lab { color: var(--accent) } .pg-setup .field .seg { flex-wrap: wrap }
+.pg-setup .field .seg button { padding: 4px 9px }
+.pg-setup .blink { animation: pgs-blink 1.6s } @keyframes pgs-blink { 0%, 45% { box-shadow: 0 0 0 6px var(--accent-soft); background: var(--accent-soft); border-radius: var(--r-s) } }
+.pg-setup .changed-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent) }
+.pg-setup .more { font-weight: 400; font-family: var(--f-ui); min-width: 0 } .pg-setup summary > .row { flex-wrap: nowrap }
+.pg-setup .sec details .row input[type=search] { flex: 1 1 140px; width: auto; max-width: 240px }
+.pg-setup .steps-list { max-height: 300px; overflow: auto; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--bg) } .pg-setup .steps-list > p { padding: 10px }
+.pg-setup .step { display: grid; grid-template-columns: 36px 42px minmax(0, 1fr) auto 24px; align-items: center; gap: 8px; padding: 3px 8px; border-bottom: 1px solid var(--line) }
+.pg-setup .step:last-child { border: 0 } .pg-setup .step:hover { background: var(--panel-2) }
+.pg-setup .step.off .t { color: var(--ink-3) } .pg-setup .step.mod { box-shadow: inset 2px 0 0 var(--accent) } .pg-setup .step code { color: var(--ink-2) }
+.pg-setup .step .t .badge { margin-left: 7px } .pg-setup .step input:disabled { opacity: .45; cursor: not-allowed }
+.pg-setup .logrow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 220px) 28px; gap: 6px; align-items: center }
+.pg-setup .logrow .err { grid-column: 1 / -1; color: var(--crit); font-size: var(--t-s) }
+
+/* ---------------------------------------------------------------- networks */
+.pg-setup .netbar { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 8px; align-items: center }
+.pg-setup .chip.x .pick { color: inherit; font-family: var(--f-mono); overflow: hidden; text-overflow: ellipsis } .pg-setup .chip.x { min-width: 0 }
+.pg-setup .chip.x button:hover { color: var(--accent) } .pg-setup .chip.x button:last-child { display: inline-grid; place-items: center; min-width: 24px; min-height: 24px; margin: -2px -8px -2px 0 }
+.pg-setup .name { display: block; max-width: 230px; position: relative; top: 1px } .pg-setup .sec[data-sec=network] .tw { border: 1px solid var(--line); border-radius: var(--r-s); background: var(--bg) }
+.pg-setup .sec p.dim { margin: 0 }
+.pg-setup .sec[data-sec=network] td, .pg-setup table.t td input[type=checkbox] { vertical-align: middle }
+
+/* ---------------------------------------------------------------- planned cases */
+.pg-setup .cases { display: grid; gap: 5px } .pg-setup .case { border: 1px solid var(--line); border-radius: var(--r-s); background: var(--bg); min-width: 0 }
+.pg-setup .case.line { display: flex; align-items: center; gap: 9px; padding: 5px 10px; min-height: 34px } .pg-setup .case.undo { border-style: dashed }
+.pg-setup .dia { flex: none; width: 9px; height: 9px; margin: 0 2px; transform: rotate(45deg); background: var(--truth); outline: 1.5px solid var(--truth); outline-offset: 2px }
+.pg-setup .dia.au { background: none } .pg-setup .dia.no { border-radius: 50%; background: none; outline-color: var(--ink-3) }
+.pg-setup .case-head { display: flex; align-items: center; gap: 9px; width: 100%; padding: 5px 10px; min-height: 34px; border: 0; background: none; cursor: pointer; text-align: left; min-width: 0 }
+.pg-setup .case-head:hover { background: var(--panel-2) } .pg-setup .case-head b { max-width: 190px }
+.pg-setup .case.open { border-color: var(--truth); background: var(--panel) } .pg-setup .case.open > .case-head { border-bottom: 1px solid var(--line); background: var(--truth-soft) }
+.pg-setup .case-body { display: grid; gap: 12px; padding: 12px } .pg-setup .case-body > .form, .pg-setup .fault .form { gap: 10px 16px; grid-template-columns: repeat(auto-fill, minmax(184px, 1fr)) }
+.pg-setup .fault { display: grid; gap: 10px; padding: 10px; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--bg) } .pg-setup .fault-head { flex-wrap: nowrap }
+.pg-setup .chip.fa { border-color: var(--truth); color: var(--truth-ink); background: var(--truth-soft); font-family: var(--f-head) }
+.pg-setup .target { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 6px 10px; padding: 8px 10px; border: 1px solid var(--line-2); border-radius: var(--r-s); background: var(--panel-2) }
+.pg-setup .target > svg { color: var(--truth-ink) } .pg-setup .target > .mono { font-size: var(--t-l) } .pg-setup .target > .row { grid-column: 1 / -1 }
+.pg-setup .nodef .changed, .pg-setup .nodef .ctl > .btn { display: none } .pg-setup .param > label.lab { font-family: var(--f-mono) }
+.pg-setup .answer { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; padding: 3px 0 } .pg-setup .answer .xs { flex-basis: 100% }
+
+/* ---------------------------------------------------------------- palette */
+.pg-setup .tabs { margin-bottom: 10px }
+.pg-setup .palette { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 5px }
+.pg-setup .palette section { display: grid; gap: 4px; align-content: start; min-width: 0; grid-column: span var(--n) }
+.pg-setup .palette h4 { color: var(--ink-3); font-weight: 600; letter-spacing: .04em }
+.pg-setup .tiles { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 5px } .pg-setup .tile { position: relative; height: 57px }
+.pg-setup .tile .go { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; justify-content: flex-start; width: 100%; height: 100%; padding: 5px 7px; border: 1px solid var(--line-2); border-radius: var(--r-s); background: var(--bg); cursor: pointer; text-align: left; overflow: hidden; transition: border-color .12s, box-shadow .12s, background .12s }
+.pg-setup .tile .go b { font: 600 var(--t-m)/1 var(--f-head); color: var(--truth-ink) }
+.pg-setup .tile .go span { font-size: var(--t-xs); line-height: 1.25; padding-bottom: 2px; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
+.pg-setup .tile:hover .go, .pg-setup .tile .go:focus-visible { border-color: var(--truth); background: var(--truth-soft); box-shadow: 0 0 14px var(--truth-soft) }
+.pg-setup .tile .q { position: absolute; right: 3px; top: 3px; background: var(--bg) } .pg-setup .tile .q:hover { color: var(--accent); border-color: var(--accent) }
+.pg-setup .tile .kinds { position: absolute; right: 28px; top: 7px; pointer-events: none } .pg-setup .kinds { display: inline-flex; gap: 3px; color: var(--ink-3) }
+.pg-setup .tile.off .go { opacity: .45; cursor: not-allowed }
+.pg-setup .readout { min-height: 36px; padding: 6px 10px; border-left: 2px solid var(--truth); background: var(--truth-soft); color: var(--ink-2) } .pg-setup .readout b { color: var(--ink) }
+
+/* ---------------------------------------------------------------- targets and automatic faults */
+.pg-setup .pickbox { display: grid; gap: 10px; padding: 12px; border: 1px solid var(--accent); border-radius: var(--r-s); background: var(--bg); box-shadow: var(--glow) }
+.pg-setup .pickbox input[type=search] { width: 150px } .pg-setup .pickbox .tw { border: 1px solid var(--line); border-radius: var(--r-s) }
+.pg-setup .pickbox td svg { color: var(--truth); margin-right: 2px }
+.pg-setup .notes { margin: 0; padding-left: 18px; display: grid; gap: 2px } .pg-setup .groups { max-height: 110px; overflow: auto } .pg-setup .groups .chip { font-family: var(--f-mono) }
+.pg-setup .auto { display: grid; gap: 10px } .pg-setup .auto section { border: 1px solid var(--line); border-radius: var(--r-s); background: var(--bg); overflow: hidden }
+.pg-setup .ahead { display: flex; align-items: center; gap: 9px; padding: 6px 10px; background: var(--panel-2); cursor: pointer } .pg-setup .ahead .sp { flex: 1 }
+.pg-setup .arow { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 8px; padding: 5px 8px 6px 10px; border-top: 1px solid var(--line) }
+.pg-setup .arow:hover { background: var(--panel-2) } .pg-setup .arow label { display: flex; align-items: center; gap: 9px; cursor: pointer; min-width: 0 }
+.pg-setup .arow .lab { color: var(--truth-ink); font-family: var(--f-head); min-width: 34px }
+.pg-setup .arow .rule { grid-column: 1 / -1; padding-left: 67px; color: var(--ink-3) }
+.pg-setup .arow .notes { grid-column: 1 / -1; margin: 4px 0 2px 67px; color: var(--ink-2); padding-left: 14px } .pg-setup .arow.off .t, .pg-setup .arow.off .lab { color: var(--ink-3) }
+
+/* ---------------------------------------------------------------- map, sketches, time */
+.pg-setup .stage { display: flex; flex-direction: column; gap: 8px; min-height: 0; height: 100%; overflow: hidden auto }
+.pg-setup .stage > .panel { flex: 1 0 345px }
+.pg-setup .stage > .time { flex: none; min-height: 0 } .pg-setup .stage > .time .body { padding: 10px 8px 6px }
+.pg-setup .stage > .many { flex: none; max-height: 18%; min-height: 98px } .pg-setup .many > .body { padding: 8px }
+.pg-setup .sketches { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px }
+.pg-setup .sk { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; align-items: center; padding: 5px 8px 5px 5px; border: 1px solid var(--line-2); border-radius: var(--r-s); background: var(--bg); cursor: pointer; text-align: left; min-width: 0 }
+.pg-setup .sk:hover { border-color: var(--accent-line) } .pg-setup .sk[aria-pressed=true] { border-color: var(--accent); box-shadow: var(--glow) }
+.pg-setup .sk .pic { height: 70px; display: grid; place-items: center; min-width: 0 } .pg-setup .sk .txt { display: grid; gap: 3px; min-width: 0; overflow: hidden }
+.pg-setup .sk canvas { width: 100%; height: 100%; display: block } .pg-setup .sk .chip { font-size: var(--t-xs); padding: 0 6px; white-space: nowrap }
+.pg-setup .shows { position: absolute; z-index: 2; left: 50%; bottom: 34px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; max-width: calc(100% - 24px); padding: 4px 6px 4px 12px; border: 1px solid var(--accent); border-radius: var(--r-s); background: var(--panel-2); box-shadow: var(--shadow); font-size: var(--t-s) }
+.pg-setup .glow { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent) }
+.pg-setup .tl-box { position: relative } .pg-setup .wh { position: absolute; height: 13px; touch-action: none; border-radius: 2px } .pg-setup .wh.body { cursor: grab }
+.pg-setup .wh.body:hover { background: var(--accent-soft) } .pg-setup .wh.body:active { cursor: grabbing }
+.pg-setup .wh.edge { width: 12px; margin-left: -6px; cursor: ew-resize }
+.pg-setup .wh.edge::after { content: ""; position: absolute; left: 5px; top: 1px; bottom: 1px; width: 3px; border-radius: 1px; background: var(--accent) }
+.pg-setup .wh.edge:hover::after { box-shadow: 0 0 8px var(--accent) }
+
+/* ---------------------------------------------------------------- bar */
+.pg-setup .setupbar { flex-direction: row; align-items: center; gap: 14px; padding: 7px 12px; min-height: 64px }
+.pg-setup .verdict .pill { font-size: var(--t-m); padding: 4px 12px 4px 9px; border-radius: 14px }
+.pg-setup .figs { display: flex } .pg-setup .fig { display: grid; padding: 0 14px; border-left: 1px solid var(--line); cursor: help }
+.pg-setup .fig b { font: 600 var(--t-xl)/1.15 var(--f-head); white-space: nowrap; font-variant-numeric: tabular-nums }
+.pg-setup .fig span { color: var(--ink-3); font-size: var(--t-xs); white-space: nowrap }
+.pg-setup .probs { flex: 1 1 200px; min-width: 0; display: grid; gap: 1px }
+.pg-setup .prob { display: flex; align-items: center; gap: 6px; padding: 1px 4px; border: 0; background: none; color: var(--ink-2); font-size: var(--t-s); text-align: left; cursor: pointer; min-width: 0; border-radius: 3px }
+.pg-setup .prob:hover { background: var(--panel-3); color: var(--ink) } .pg-setup .prob svg { flex: none } .pg-setup .prob.fail svg { color: var(--crit) }
+.pg-setup .prob.warn svg { color: var(--warn) } .pg-setup .prob.more { color: var(--ink-3) }
+.pg-setup .send { display: flex; align-items: flex-end; gap: 10px; margin-left: auto } .pg-setup .send .field { width: 250px; gap: 2px } .pg-setup .send .field .btn { display: none }
+.pg-setup .send .field .changed { display: none } .pg-setup .send .err { display: none } .pg-setup .send .lab .sp { flex: 1 }
+.pg-setup .send .auto { border: 0; background: none; padding: 0 2px; color: var(--ink-3); font-size: var(--t-xs); cursor: pointer }
+.pg-setup .send .auto:hover, .pg-setup .send .isauto .auto { color: var(--accent) } .pg-setup .send .go { min-height: 34px; padding: 4px 18px }
+
+/* ---------------------------------------------------------------- help drawer */
+.pg-setup .md { display: grid; gap: 6px; min-width: 0 } .pg-setup .md p { margin: 0 } .pg-setup .md ul { margin: 0; padding-left: 18px; display: grid; gap: 4px }
+.pg-setup .md li { color: var(--ink-2) } .pg-setup .md b { color: var(--ink) }
+.pg-setup .md code { color: var(--ink); background: var(--panel-3); padding: 0 4px; border-radius: 3px; overflow-wrap: anywhere }
+
+/* ---------------------------------------------------------------- narrow windows */
+@media (min-height: 900px) and (min-width: 981px) { .pg-setup .stage > .many { max-height: 30% } .pg-setup .sk { grid-template-columns: 112px minmax(0, 1fr) } .pg-setup .sk .pic { height: 88px } }
+@media (max-width: 1420px) { .pg-setup .cols2 { grid-template-columns: 30px minmax(0, 1fr) } .pg-setup button.sp > span { display: none } .pg-setup .fig { padding: 0 10px } .pg-setup .send .field { width: 210px } }
+@media (max-width: 980px) {
+  .page.pg-setup.fill { height: auto; grid-template-rows: auto auto } .pg-setup .split { display: flex !important; flex-direction: column; gap: 10px }
+  .pg-setup .split > .bar { display: none }
+  .pg-setup .tomap { display: flex !important } .pg-setup .spine { position: sticky; top: 10px; align-self: start }
+  .pg-setup .sections { overflow: visible } .pg-setup .stage { height: auto; overflow: visible } .pg-setup .stage > .panel { flex: none; height: 440px }
+  .pg-setup .stage > .many { height: auto; max-height: 300px } .pg-setup .stage > .time { height: auto }
+  .pg-setup .setupbar { position: sticky; bottom: 0; z-index: 5; flex-wrap: wrap; box-shadow: var(--shadow) } .pg-setup .send { flex: 1; margin: 0 }
+  .pg-setup .send .field { flex: 1; width: auto }
+}

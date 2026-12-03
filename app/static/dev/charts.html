@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charts test page</title>
+<script src="/js/theme.js"></script>
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/app.css">
+<link rel="stylesheet" href="/css/charts.css">
+<style>
+html, body { height: auto; overflow: auto }
+body { padding: 12px 16px 60px }
+.dev { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.dev > .w { grid-column: 1 / -1 }
+.dev .body { display: grid; gap: 14px }
+.tiles { display: grid; gap: 1px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); background: var(--line); border: 1px solid var(--line); border-radius: var(--r-m) }
+.tiles > div { background: var(--panel); padding: 10px 12px; min-width: 0 }
+@media (max-width: 900px) { .dev { grid-template-columns: minmax(0, 1fr) } }
+</style>
+<!-- the page code is in its own file because the dashboard's content security policy allows no inline script -->
+<script type="module" src="/dev/charts_page.js"></script>
+</head>
+<body>
+<div class="row" style="margin-bottom:12px"><h1>Charts</h1><span class="mut">Test page of js/charts.js with real data of the experiment e2e. Not shipped.</span><span class="sp"></span>
+<button class="btn sm" id="theme" type="button">Light or dark</button><button class="btn sm" id="check" type="button">Run checks</button><button class="btn sm" id="live" type="button">Start live append</button><span class="mut num" id="stat"></span></div>
+<main class="dev" id="dev"></main>
+</body>
+</html>

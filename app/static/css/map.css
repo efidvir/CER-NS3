@@ -1,0 +1,67 @@
+/* Network map (js/map.js).  Colours come from tokens.css only. */
+.nm { position: absolute; inset: 0; overflow: hidden; background: var(--map-water); color: var(--ink); font: var(--t-s)/1.4 var(--f-ui); border-radius: inherit; isolation: isolate; container: nm / size }
+.nm [hidden] { display: none !important }
+.nm button { font: inherit; color: inherit; cursor: pointer }
+/* base and net are larger than the view; map.js sets place and size and slides them while the user pans */
+.nm-canvas { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; pointer-events: none }
+.nm-edge { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, color-mix(in srgb, var(--bg) 55%, transparent) 100%) }
+:root[data-theme="light"] .nm-edge { opacity: .5 }
+.nm-in { animation: nm-in .5s ease-out }
+@keyframes nm-in { from { opacity: 0 } }
+.nm-glow { opacity: .95 }
+.nm-picking .nm-glow { animation: nm-breathe 1.1s ease-in-out infinite alternate }
+@keyframes nm-breathe { from { opacity: .5 } to { opacity: 1 } }
+.nm-pad { position: absolute; inset: 0; cursor: grab; touch-action: none; user-select: none; outline: 0 }
+.nm-pad.nm-drag { cursor: grabbing !important } .nm-picking .nm-pad { cursor: crosshair }
+.nm-pad:focus-visible { box-shadow: inset 0 0 0 2px var(--accent) }
+
+/* controls */
+.nm-ctl { position: absolute; top: 10px; right: 10px; display: grid; gap: 8px; justify-items: end }
+.nm-group { display: grid; border: 1px solid var(--line-2); border-radius: var(--r-s); overflow: hidden; background: var(--panel); box-shadow: var(--shadow) }
+.nm-btn { display: grid; place-items: center; width: 32px; height: 30px; padding: 0; border: 0; border-top: 1px solid var(--line); background: none; color: var(--ink-2) }
+.nm-btn:first-child { border-top: 0 }
+.nm-btn:hover { color: var(--ink); background: var(--panel-3) } .nm-btn:focus-visible, .nm-item:focus-visible, .nm-legend-head:focus-visible, .nm-mini:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px }
+.nm-btn[aria-pressed=true], .nm-btn[aria-expanded=true] { color: var(--accent); background: var(--accent-soft) } .nm-btn.nm-off { opacity: .45 } .nm-btn.nm-fault { color: var(--truth-ink) }
+.nm-menu { position: absolute; top: 68px; right: 42px; width: 252px; padding: 4px; display: grid; gap: 2px; border: 1px solid var(--line-2); border-radius: var(--r-m); background: var(--panel); box-shadow: var(--shadow); z-index: 3 }
+.nm-item { display: grid; gap: 1px; text-align: left; padding: 7px 10px 7px 28px; border: 0; border-radius: var(--r-s); background: none; position: relative }
+.nm-item b { font-family: var(--f-head); font-weight: 600 } .nm-item small { color: var(--ink-3); font-size: var(--t-xs) } .nm-item:hover { background: var(--panel-3) }
+.nm-item::before { content: ""; position: absolute; left: 9px; top: 10px; width: 9px; height: 9px; border: 1.5px solid var(--ink-3); border-radius: 50% }
+.nm-item[aria-checked=true]::before { border-color: var(--accent); background: var(--accent); box-shadow: inset 0 0 0 2px var(--panel) } .nm-item[aria-disabled=true] { cursor: not-allowed } .nm-item[aria-disabled=true] b { color: var(--ink-3) }
+
+/* legend */
+.nm-legend { position: absolute; top: 10px; left: 10px; max-width: min(270px, calc(100% - 70px)); border: 1px solid var(--line-2); border-radius: var(--r-s); background: color-mix(in srgb, var(--panel) 93%, transparent); box-shadow: var(--shadow) }
+.nm-legend-head { display: flex; align-items: center; gap: 8px; justify-content: space-between; width: 100%; min-height: 24px; padding: 4px 9px; border: 0; background: none; color: var(--ink-2) !important; font-family: var(--f-head) !important; font-size: var(--t-xs) !important }
+.nm-legend-head svg { transition: transform .15s } .nm-legend-head[aria-expanded=true] svg { transform: rotate(180deg) } .nm-legend-head:hover { color: var(--ink) !important }
+.nm-legend-body { padding: 1px 10px 7px 8px; display: grid; gap: 3px; max-height: 60cqh; overflow: auto }
+.nm-legend-net { display: grid; grid-template-columns: auto auto; gap: 3px 12px; justify-content: start } .nm-legend-body > .nm-legend-row + .nm-legend-net { border-top: 1px solid var(--line); padding-top: 4px; margin-top: 2px }
+.nm-legend-row { display: grid; grid-template-columns: 24px auto; align-items: center; gap: 1px 7px; line-height: 1.25 } .nm-legend-row canvas { width: 24px; height: 16px } .nm-legend-row small { grid-column: 2; color: var(--ink-3); font-size: var(--t-xs); font-variant-numeric: tabular-nums }
+
+/* status strip */
+.nm-strip { position: absolute; left: 0; right: 0; bottom: 0; height: 22px; padding: 0 10px; display: flex; align-items: center; gap: 14px; pointer-events: none; white-space: nowrap; overflow: hidden;
+  background: color-mix(in srgb, var(--panel) 86%, transparent); border-top: 1px solid var(--line); color: var(--ink-2); font-size: var(--t-xs) }
+.nm-strip a { color: var(--ink-2); pointer-events: auto; text-decoration: none } .nm-strip a:hover { color: var(--ink); text-decoration: underline }
+.nm-coord { font-family: var(--f-mono); color: var(--ink-3) } .nm-coord:empty { display: none } .nm-info { overflow: hidden; text-overflow: ellipsis } .nm-sp { flex: 1 } .nm-credit { display: flex; gap: 10px; flex: none }
+.nm-scale { display: flex; align-items: center; gap: 7px; font-family: var(--f-head); font-variant-numeric: tabular-nums; flex: none } .nm-scale i { display: block; height: 6px; border: 1.5px solid var(--ink-2); border-top: 0 }
+
+/* messages */
+.nm-hint, .nm-note { position: absolute; left: 50%; transform: translateX(-50%); max-width: min(560px, calc(100% - 110px)); border-radius: var(--r-m); background: var(--panel); box-shadow: var(--shadow); padding: 7px 12px }
+/* at the lower edge: the legend and the controls stay free */
+.nm-hint { bottom: 34px; display: flex; align-items: center; gap: 10px; border: 1px solid var(--accent); box-shadow: var(--glow) } .nm-hint svg { color: var(--accent); flex: none }
+.nm-mini { border: 1px solid var(--line-2); border-radius: var(--r-s); background: var(--panel-2); padding: 2px 9px; white-space: nowrap; font-size: var(--t-xs) !important } .nm-mini:hover { background: var(--panel-3) }
+.nm-picking .nm-note { bottom: 84px }
+.nm-note { bottom: 34px; border: 1px solid var(--line-2); border-left: 3px solid var(--accent) }
+.nm-tip { position: absolute; left: 0; top: 0; max-width: 310px; min-width: 150px; padding: 8px 11px; display: grid; gap: 3px; pointer-events: none; z-index: 4; border: 1px solid var(--line-2); border-radius: var(--r-m); background: color-mix(in srgb, var(--panel) 96%, transparent); box-shadow: var(--shadow) }
+.nm-tip > b { font-family: var(--f-head); font-size: var(--t-m); font-weight: 600; overflow-wrap: anywhere }
+.nm-tip-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px } .nm-tip-row span:first-child { color: var(--ink-3) } .nm-tip-row span:last-child { text-align: right; overflow-wrap: anywhere; font-variant-numeric: tabular-nums }
+.nm-tip-mark { border-left: 3px solid var(--c); padding-left: 7px } .nm-tip-extra { color: var(--ink-2); border-top: 1px solid var(--line); padding-top: 4px; margin-top: 2px }
+.nm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+
+/* what stands instead of a network (parts/netpanel.js empty()): readable over the world map */
+.netempty > .empty { background: color-mix(in srgb, var(--panel) 92%, transparent); border: 1px solid var(--line-2); border-radius: var(--r-m); max-width: min(460px, calc(100% - 110px)) }
+
+/* small maps keep the network visible; their legend starts closed (map.js) */
+@container nm (width < 620px) { .nm-info, .nm-coord { display: none } .nm-strip { gap: 8px } }
+@container nm (width < 600px) { .nm-scale { display: none } .nm-strip { height: auto; min-height: 22px } .nm-sp { display: none } .nm-credit { flex: 1; flex-wrap: wrap; justify-content: flex-end; gap: 0 10px } }
+@container nm (width < 430px) { .nm-legend-body { max-height: 70cqh } .nm-scale i { max-width: 70px } .nm-hint { left: 10px; right: 56px; transform: none; max-width: none } }
+@container nm (height < 300px) { .nm-legend-body { max-height: calc(100cqh - 72px) } .nm-ctl { gap: 4px } .nm-btn { height: 25px } }
+@media (prefers-reduced-motion: reduce) { .nm-in, .nm-picking .nm-glow { animation: none } .nm-legend-head svg { transition: none } }

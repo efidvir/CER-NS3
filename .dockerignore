@@ -1,0 +1,7 @@
+.git
+.env
+topologies/
+**/__pycache__/
+third_party/*.oci.tar
+app/static/dev/
+tests/

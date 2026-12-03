@@ -1,0 +1,14 @@
+{
+    "modelled_symptoms": [
+        {
+            "type": "packet_loss",
+            "category": "Alarm",
+            "parameter_bounds": {
+                "loss_percent": {
+                    "lb": 0.5,
+                    "ub": 30
+                }
+            }
+        }
+    ]
+}

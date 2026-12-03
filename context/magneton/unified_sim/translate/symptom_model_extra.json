@@ -1,0 +1,17 @@
+{
+  "provenance": {
+    "about": "Extra modelled-symptom entries for the Magneton diagnoser, covering the canonical types that unified_sim/translate/alarm_type_map.json emits and that magneton_runner/symptom_model.json does not model. Same entry shape as magneton_runner/symptom_model.json 'modelled_symptoms'. Merged at run time by unified_sim/translate/magneton_insight.py (that package is not edited). With the stock 'magneton' adapter these types are simply counted as 'unmodelled' and contribute no error.",
+    "error_scale": "categorical_error is relative to a causal code (1.0). These are informational/operational notifications (config backups, card insertions, licence, EMS session events, sync quality changes); they are kept small so a scheduled-operation storm (N-6) does not dominate the error vector, but non-zero so the diagnoser can see them when they are the only evidence.",
+    "generated": "hand-written",
+    "sim_orig": "eth_cong_up and eth_bkp_up are raw original codes of the opt-in sim-orig source, which keeps raw codes as symptom types. They take the entries of their vocabulary bases eth_cong and eth_bkp in magneton_runner/symptom_model.json; the other 43 raise codes of the layer are modelled there already. The nm-db source never emits them, so default runs do not change."
+  },
+  "modelled_symptoms": [
+    {"type": "sync_info", "class": "default", "categorical_error": 0.2},
+    {"type": "equipment_event", "class": "default", "categorical_error": 0.2},
+    {"type": "config_event", "class": "default", "categorical_error": 0.1},
+    {"type": "license_event", "class": "default", "categorical_error": 0.1},
+    {"type": "ems_event", "class": "default", "categorical_error": 0.2},
+    {"type": "eth_cong_up", "class": "default", "categorical_error": 0.4},
+    {"type": "eth_bkp_up", "class": "default", "categorical_error": 0.4}
+  ]
+}

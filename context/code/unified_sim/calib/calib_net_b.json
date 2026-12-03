@@ -1,0 +1,2758 @@
+{
+ "population": "net_b",
+ "schema": "calibration file of the simulator",
+ "method_version": "1.0",
+ "link": {
+  "rsl_nominal_dbm": {
+   "p10": -47.0,
+   "p25": -44.0,
+   "p50": -42.0,
+   "p75": -39.0,
+   "p90": -38.0,
+   "mean": -42.308
+  },
+  "tsl_dbm": {
+   "p10": 8.0,
+   "p25": 16.0,
+   "p50": 20.0,
+   "p75": 22.0,
+   "p90": 25.0,
+   "mean": 18.295
+  },
+  "mse_nominal_db": {
+   "p10": -40.7,
+   "p25": -40.069,
+   "p50": -39.157,
+   "p75": -38.178,
+   "p90": -37.26,
+   "mean": -38.98
+  },
+  "xpi_nominal_db": {
+   "p10": 25.6,
+   "p25": 26.5,
+   "p50": 28.0,
+   "p75": 29.375,
+   "p90": 30.05,
+   "mean": 27.875
+  },
+  "xpic_share": 0.0256,
+  "carriers_hist": {
+   "1": 0.8485,
+   "2": 0.1364,
+   "4": 0.0152
+  },
+  "freq_mhz_hist": {
+   "6000": 0.0256,
+   "7000": 0.1282,
+   "10000": 0.0256,
+   "11000": 0.359,
+   "12000": 0.0769,
+   "13000": 0.0769,
+   "18000": 0.1026,
+   "19000": 0.2051
+  },
+  "bandwidth_mhz_hist": {
+   "28": 0.2308,
+   "40": 0.5897,
+   "56": 0.1795
+  },
+  "xpic_share_inventory": 0.0152,
+  "protection_hist": {
+   "1+0": 0.8485,
+   "1+1": 0.0455,
+   "2+0": 0.0909,
+   "4+0": 0.0152
+  },
+  "device_type_hist": {
+   "IP20C": 0.4545,
+   "IP20G": 0.4091,
+   "IP20N": 0.1364
+  },
+  "device_profiles": {
+   "by_device": {
+    "IP-20C": {
+     "band_center_mhz": {
+      "11000": 11100.0,
+      "13000": 13100.0,
+      "18000": 19100.0,
+      "6000": 6500.0,
+      "7000": 6700.0
+     },
+     "bw_by": {
+      "single|leaf": {
+       "28.0": 0.3,
+       "40.0": 0.7
+      },
+      "single|trunk": {
+       "40.0": 0.6,
+       "56.0": 0.4
+      }
+     },
+     "config": {
+      "1|0|1+0": 1.0
+     },
+     "config_min_links": 2,
+     "freq_by_class": {
+      "leaf|short": {
+       "11000": 0.6,
+       "13000": 0.3,
+       "6000": 0.05,
+       "7000": 0.05
+      },
+      "trunk|short": {
+       "11000": 0.2,
+       "18000": 0.4,
+       "7000": 0.4
+      }
+     },
+     "max_profile_by_pos": {
+      "leaf": {
+       "3": 0.1,
+       "4": 0.2,
+       "5": 0.2,
+       "6": 0.5
+      },
+      "trunk": {
+       "4": 0.2,
+       "5": 0.2,
+       "6": 0.6
+      }
+     },
+     "tx_dbm_q": null
+    },
+    "IP-20G": {
+     "band_center_mhz": {
+      "10000": 10200.0,
+      "11000": 11100.0,
+      "18000": 19000.0,
+      "7000": 6700.0
+     },
+     "bw_by": {
+      "multi|leaf": {
+       "28.0": 0.33333,
+       "40.0": 0.33333,
+       "56.0": 0.33333
+      },
+      "single|leaf": {
+       "28.0": 0.2,
+       "40.0": 0.6,
+       "56.0": 0.2
+      },
+      "single|trunk": {
+       "40.0": 1.0
+      }
+     },
+     "config": {
+      "1|0|1+0": 0.66667,
+      "2|0|1+1": 0.11111,
+      "2|0|2+0": 0.22222
+     },
+     "config_min_links": 2,
+     "freq_by_class": {
+      "leaf|short": {
+       "10000": 0.05263,
+       "11000": 0.42105,
+       "18000": 0.47368,
+       "7000": 0.05263
+      },
+      "trunk|short": {
+       "11000": 0.5,
+       "7000": 0.5
+      }
+     },
+     "max_profile_by_pos": {
+      "leaf": {
+       "10": 0.07143,
+       "4": 0.03571,
+       "5": 0.25,
+       "6": 0.5,
+       "7": 0.14286
+      },
+      "trunk": {
+       "5": 0.5,
+       "6": 0.5
+      }
+     },
+     "tx_dbm_q": null
+    },
+    "IP-20N": {
+     "band_center_mhz": {
+      "11000": 11200.0,
+      "18000": 18100.0
+     },
+     "bw_by": {
+      "multi|trunk": {
+       "56.0": 1.0
+      },
+      "single|trunk": {
+       "28.0": 0.25,
+       "40.0": 0.75
+      }
+     },
+     "config": {
+      "1|0|1+0": 1.0
+     },
+     "config_min_links": 2,
+     "freq_by_class": {
+      "trunk|short": {
+       "11000": 0.66667,
+       "18000": 0.33333
+      }
+     },
+     "max_profile_by_pos": {
+      "trunk": {
+       "6": 0.91667,
+       "9": 0.08333
+      }
+     },
+     "tx_dbm_q": null
+    }
+   },
+   "device": {
+    "IP-20C": 0.45455,
+    "IP-20G": 0.40909,
+    "IP-20N": 0.13636
+   },
+   "far_device": {
+    "IP-20C": {
+     "IP-20C": 1.0
+    },
+    "IP-20G": {
+     "IP-20G": 0.92593,
+     "IP-20N": 0.07407
+    },
+    "IP-20N": {
+     "IP-20N": 1.0
+    }
+   },
+   "length_split_km": 10.0,
+   "radio_ports": {
+    "IP-10": 3,
+    "IP-20A": 2,
+    "IP-20C": 2,
+    "IP-20G": 2,
+    "IP-20GX": 1,
+    "IP-20N": 8,
+    "IP-20S": 1,
+    "IP-50E": 1
+   },
+   "unit": "logical link; device = A end"
+  }
+ },
+ "acm": {
+  "profiles": [
+   {
+    "profile": 0,
+    "bitrate_mbps": 58.224,
+    "bitrate_p10": 43.389,
+    "bitrate_p90": 82.864
+   },
+   {
+    "profile": 1,
+    "bitrate_mbps": 86.31,
+    "bitrate_p10": 62.566,
+    "bitrate_p90": 122.837
+   },
+   {
+    "profile": 2,
+    "bitrate_mbps": 117.129,
+    "bitrate_p10": 87.496,
+    "bitrate_p90": 166.704
+   },
+   {
+    "profile": 3,
+    "bitrate_mbps": 153.976,
+    "bitrate_p10": 153.976,
+    "bitrate_p90": 153.976
+   },
+   {
+    "profile": 4,
+    "bitrate_mbps": 188.84,
+    "bitrate_p10": 188.84,
+    "bitrate_p90": 282.473
+   },
+   {
+    "profile": 5,
+    "bitrate_mbps": 228.19,
+    "bitrate_p10": 169.562,
+    "bitrate_p90": 324.634
+   },
+   {
+    "profile": 6,
+    "bitrate_mbps": 245.223,
+    "bitrate_p10": 194.851,
+    "bitrate_p90": 371.103
+   },
+   {
+    "profile": 7,
+    "bitrate_mbps": 268.515,
+    "bitrate_p10": 268.515,
+    "bitrate_p90": 402.861
+   },
+   {
+    "profile": 8,
+    "bitrate_mbps": 226.286,
+    "bitrate_p10": 226.286,
+    "bitrate_p90": 226.286
+   },
+   {
+    "profile": 9,
+    "bitrate_mbps": 239.656,
+    "bitrate_p10": 239.656,
+    "bitrate_p90": 239.656
+   },
+   {
+    "profile": 10,
+    "bitrate_mbps": 349.341,
+    "bitrate_p10": 349.341,
+    "bitrate_p90": 349.341
+   }
+  ],
+  "share_bins_profile_change": 0.00149,
+  "share_bins_profile_change_per_link": {
+   "p10": 3e-05,
+   "p25": 0.0002,
+   "p50": 0.00039,
+   "p75": 0.00123,
+   "p90": 0.0018,
+   "mean": 0.00145
+  },
+  "max_profile_hist": {
+   "3": 0.0256,
+   "4": 0.0385,
+   "5": 0.2179,
+   "6": 0.5577,
+   "7": 0.109,
+   "9": 0.0256,
+   "10": 0.0256
+  },
+  "profiles_by_bandwidth_mhz": {
+   "28": [
+    {
+     "profile": 0,
+     "bitrate_mbps": 43.389
+    },
+    {
+     "profile": 3,
+     "bitrate_mbps": 114.825
+    },
+    {
+     "profile": 4,
+     "bitrate_mbps": 282.473
+    },
+    {
+     "profile": 5,
+     "bitrate_mbps": 169.562
+    },
+    {
+     "profile": 6,
+     "bitrate_mbps": 194.851
+    },
+    {
+     "profile": 8,
+     "bitrate_mbps": 226.286
+    },
+    {
+     "profile": 9,
+     "bitrate_mbps": 239.656
+    }
+   ],
+   "40": [
+    {
+     "profile": 0,
+     "bitrate_mbps": 58.224
+    },
+    {
+     "profile": 3,
+     "bitrate_mbps": 153.976
+    },
+    {
+     "profile": 4,
+     "bitrate_mbps": 188.84
+    },
+    {
+     "profile": 5,
+     "bitrate_mbps": 228.19
+    },
+    {
+     "profile": 6,
+     "bitrate_mbps": 245.223
+    },
+    {
+     "profile": 7,
+     "bitrate_mbps": 268.515
+    },
+    {
+     "profile": 10,
+     "bitrate_mbps": 349.341
+    }
+   ],
+   "56": [
+    {
+     "profile": 0,
+     "bitrate_mbps": 82.864
+    },
+    {
+     "profile": 4,
+     "bitrate_mbps": 268.771
+    },
+    {
+     "profile": 5,
+     "bitrate_mbps": 324.634
+    },
+    {
+     "profile": 6,
+     "bitrate_mbps": 371.103
+    },
+    {
+     "profile": 7,
+     "bitrate_mbps": 402.861
+    }
+   ]
+  },
+  "bandwidth_join_share_of_rows": 1.0,
+  "xpic_capacity_penalty_by_profile": [
+   [
+    0,
+    0.024
+   ],
+   [
+    4,
+    0.026
+   ],
+   [
+    8,
+    0.01
+   ],
+   [
+    10,
+    0.0001
+   ],
+   [
+    12,
+    0.0
+   ]
+  ]
+ },
+ "mse_vs_depth": [
+  [
+   1.0,
+   -39.0
+  ],
+  [
+   3.0,
+   -38.5
+  ],
+  [
+   5.0,
+   -38.2
+  ],
+  [
+   7.0,
+   -37.7
+  ],
+  [
+   9.0,
+   -38.8
+  ],
+  [
+   11.0,
+   -36.2
+  ],
+  [
+   13.0,
+   -36.0
+  ],
+  [
+   15.0,
+   -35.0
+  ],
+  [
+   17.0,
+   -32.0
+  ],
+  [
+   19.0,
+   -30.1
+  ],
+  [
+   21.0,
+   -28.5
+  ],
+  [
+   23.0,
+   -26.0
+  ],
+  [
+   25.0,
+   -24.4
+  ],
+  [
+   27.0,
+   -27.6
+  ],
+  [
+   29.0,
+   -24.2
+  ],
+  [
+   31.0,
+   -21.8
+  ],
+  [
+   33.0,
+   -20.2
+  ],
+  [
+   35.0,
+   -18.8
+  ],
+  [
+   37.0,
+   -16.4
+  ],
+  [
+   39.0,
+   -14.2
+  ]
+ ],
+ "wander": {
+  "sigma_db": 0.724,
+  "sigma_db_per_link": {
+   "p10": 0.429,
+   "p25": 0.548,
+   "p50": 0.724,
+   "p75": 0.899,
+   "p90": 1.436,
+   "mean": 0.907
+  },
+  "tau_s": 43700.0,
+  "tau_s_per_link": {
+   "p10": 11681.0,
+   "p25": 21177.0,
+   "p50": 43700.0,
+   "p75": 124727.0,
+   "p90": 302004.0,
+   "mean": 103465.0,
+   "max_lag_s": 604800
+  },
+  "fast_sigma_db": 0.191,
+  "intra_bin_range_db": {
+   "p10": 0.0,
+   "p50": 1.0,
+   "p90": 2.0,
+   "p99": 5.0,
+   "mean": 1.23
+  },
+  "bin_to_bin_step_sd_db": 0.306,
+  "diurnal_db_by_hour": [
+   0.003,
+   0.004,
+   0.008,
+   0.011,
+   0.015,
+   0.011,
+   0.017,
+   0.019,
+   0.021,
+   0.012,
+   0.002,
+   -0.005,
+   -0.013,
+   -0.027,
+   -0.045,
+   -0.049,
+   -0.021,
+   -0.001,
+   0.008,
+   0.012,
+   0.011,
+   0.005,
+   0.002,
+   0.001
+  ],
+  "hour_clock": "hour of PM_TIMESTAMP_NE minus 15 min"
+ },
+ "fades": {
+  "threshold_db": 10.0,
+  "rate_per_link_day": 0.13719,
+  "rate_per_link_day_ge20db": 0.03024,
+  "rate_per_link_day_per_link": {
+   "p10": 0.02127,
+   "p25": 0.04253,
+   "p50": 0.07847,
+   "p75": 0.15768,
+   "p90": 0.27869,
+   "mean": 0.1392
+  },
+  "depth_db": {
+   "p10": 10.0,
+   "p25": 10.0,
+   "p50": 12.0,
+   "p75": 18.0,
+   "p90": 29.0,
+   "p99": 51.0,
+   "mean": 16.2
+  },
+  "duration_min": {
+   "p10": 15.0,
+   "p25": 15.0,
+   "p50": 30.0,
+   "p75": 45.0,
+   "p90": 90.0,
+   "p99": 867.1,
+   "mean": 77.0
+  },
+  "true_duration_min": {
+   "p0": 0.25,
+   "p1": 0.25,
+   "p2.5": 0.26,
+   "p5": 0.3,
+   "p7.5": 0.36,
+   "p10": 0.42,
+   "p15": 0.59,
+   "p20": 0.83,
+   "p25": 1.2,
+   "p30": 1.75,
+   "p35": 2.63,
+   "p40": 4.06,
+   "p45": 6.41,
+   "p50": 9.89,
+   "p55": 14.32,
+   "p60": 19.12,
+   "p65": 23.97,
+   "p70": 28.97,
+   "p75": 34.67,
+   "p80": 42.11,
+   "p85": 55.72,
+   "p90": 91.74,
+   "p92.5": 115.0,
+   "p95": 358.4,
+   "p97.5": 800.04,
+   "p99": 1868.07,
+   "p99.5": 2382.33,
+   "p100": 3000.0
+  },
+  "rate_coupling": {
+   "len_exp": 0.48,
+   "freq_exp": 0.29,
+   "rho": -1
+  },
+  "cluster": {
+   "share": 0.47,
+   "join": 0.6,
+   "lag_mean_s": 600,
+   "hops": 2,
+   "radius_km": {
+    "p0": 2,
+    "p10": 5,
+    "p21": 10,
+    "p37": 20,
+    "p71": 50,
+    "p100": 100
+   },
+   "size": {
+    "p0": 2,
+    "p75": 2,
+    "p90": 3,
+    "p100": 10
+   }
+  },
+  "start_hour_profile": [
+   0.5693,
+   0.1898,
+   0.167,
+   0.1822,
+   0.2125,
+   0.1898,
+   0.2581,
+   0.3188,
+   0.4478,
+   0.5541,
+   0.6907,
+   0.8425,
+   0.9867,
+   1.2068,
+   1.4345,
+   2.0797,
+   2.1328,
+   2.4364,
+   1.9658,
+   1.9127,
+   1.5104,
+   1.4042,
+   1.3359,
+   0.9715
+  ]
+ },
+ "g826": {
+  "es_gt0_share": 0.001917,
+  "ses_gt0_share": 0.000194,
+  "uas_gt0_share": 0.00113,
+  "bbe_gt0_share": 0.001885,
+  "es_given_depth": [
+   [
+    1.0,
+    0.00194
+   ],
+   [
+    3.0,
+    0.00161
+   ],
+   [
+    5.0,
+    0.00135
+   ],
+   [
+    7.0,
+    0.00129
+   ],
+   [
+    9.0,
+    0.00112
+   ],
+   [
+    11.0,
+    0.00218
+   ],
+   [
+    13.0,
+    0.00611
+   ],
+   [
+    15.0,
+    0.01679
+   ],
+   [
+    17.0,
+    0.00919
+   ],
+   [
+    19.0,
+    0.0045
+   ],
+   [
+    21.0,
+    0.0053
+   ],
+   [
+    23.0,
+    0.01117
+   ],
+   [
+    25.0,
+    0.03935
+   ],
+   [
+    27.0,
+    0.03309
+   ],
+   [
+    29.0,
+    0.09524
+   ],
+   [
+    31.0,
+    0.11917
+   ],
+   [
+    33.0,
+    0.16788
+   ],
+   [
+    35.0,
+    0.20183
+   ],
+   [
+    37.0,
+    0.16327
+   ],
+   [
+    39.0,
+    0.21782
+   ],
+   [
+    41.0,
+    0.02698
+   ],
+   [
+    43.0,
+    0.00476
+   ],
+   [
+    45.0,
+    0.04583
+   ],
+   [
+    47.0,
+    0.01546
+   ],
+   [
+    49.0,
+    0.12821
+   ],
+   [
+    51.0,
+    0.00933
+   ],
+   [
+    53.0,
+    0.16667
+   ]
+  ],
+  "uas_given_depth": [
+   [
+    1.0,
+    4e-05
+   ],
+   [
+    3.0,
+    2e-05
+   ],
+   [
+    5.0,
+    5e-05
+   ],
+   [
+    7.0,
+    4e-05
+   ],
+   [
+    9.0,
+    0.0
+   ],
+   [
+    11.0,
+    0.0
+   ],
+   [
+    13.0,
+    0.00041
+   ],
+   [
+    15.0,
+    0.00619
+   ],
+   [
+    17.0,
+    0.00145
+   ],
+   [
+    19.0,
+    0.0018
+   ],
+   [
+    21.0,
+    0.00059
+   ],
+   [
+    23.0,
+    0.00559
+   ],
+   [
+    25.0,
+    0.00271
+   ],
+   [
+    27.0,
+    0.00576
+   ],
+   [
+    29.0,
+    0.00866
+   ],
+   [
+    31.0,
+    0.07772
+   ],
+   [
+    33.0,
+    0.13869
+   ],
+   [
+    35.0,
+    0.13761
+   ],
+   [
+    37.0,
+    0.38095
+   ],
+   [
+    39.0,
+    0.33663
+   ],
+   [
+    41.0,
+    0.92266
+   ],
+   [
+    43.0,
+    0.9875
+   ],
+   [
+    45.0,
+    0.91667
+   ],
+   [
+    47.0,
+    0.9893
+   ],
+   [
+    49.0,
+    0.91667
+   ],
+   [
+    51.0,
+    0.99497
+   ],
+   [
+    53.0,
+    0.96296
+   ]
+  ],
+  "uas_gt0_share_when_rsl_sentinel": 0.8567,
+  "rsl_sentinel_bin_share": 0.000225,
+  "mse_unlocked_share_given_depth": [
+   [
+    1.0,
+    0.0001
+   ],
+   [
+    3.0,
+    0.0001
+   ],
+   [
+    5.0,
+    0.0001
+   ],
+   [
+    7.0,
+    0.0001
+   ],
+   [
+    9.0,
+    0.0
+   ],
+   [
+    11.0,
+    0.0002
+   ],
+   [
+    13.0,
+    0.0006
+   ],
+   [
+    15.0,
+    0.0115
+   ],
+   [
+    17.0,
+    0.0053
+   ],
+   [
+    19.0,
+    0.0022
+   ],
+   [
+    21.0,
+    0.0018
+   ],
+   [
+    23.0,
+    0.0067
+   ],
+   [
+    25.0,
+    0.0068
+   ],
+   [
+    27.0,
+    0.0144
+   ],
+   [
+    29.0,
+    0.0433
+   ],
+   [
+    31.0,
+    0.1192
+   ],
+   [
+    33.0,
+    0.1533
+   ],
+   [
+    35.0,
+    0.1468
+   ],
+   [
+    37.0,
+    0.4082
+   ],
+   [
+    39.0,
+    0.3366
+   ],
+   [
+    41.0,
+    0.9209
+   ],
+   [
+    43.0,
+    0.9875
+   ],
+   [
+    45.0,
+    0.9167
+   ],
+   [
+    47.0,
+    0.9905
+   ],
+   [
+    49.0,
+    0.9487
+   ],
+   [
+    51.0,
+    0.9957
+   ],
+   [
+    53.0,
+    1.0
+   ]
+  ],
+  "es_s_when_gt0": {
+   "p10": 1.0,
+   "p25": 1.0,
+   "p50": 2.0,
+   "p75": 8.0,
+   "p90": 39.0,
+   "mean": 21.7
+  },
+  "uas_s_when_gt0": {
+   "p10": 213.0,
+   "p25": 900.0,
+   "p50": 900.0,
+   "p75": 900.0,
+   "p90": 900.0,
+   "mean": 798.3
+  }
+ },
+ "pm_gaps": {
+  "missing_share": 0.00117,
+  "run_bins": {
+   "p10": 1.0,
+   "p25": 4.0,
+   "p50": 4.0,
+   "p75": 4.0,
+   "p90": 11.8,
+   "p99": 230.4,
+   "mean": 11.5,
+   "max": 494
+  },
+  "network_gap_share": 0.1898,
+  "network_gap_timestamp_share": 0.00021,
+  "network_gap_run_bins": {
+   "p50": 4.0,
+   "p90": 4.0,
+   "p99": 4.0,
+   "mean": 4.0,
+   "max": 4
+  },
+  "incomplete_integrity_flag_share": 0.00154
+ },
+ "eth": {
+  "util_avg_pct": {
+   "p10": 3.0,
+   "p25": 66.0,
+   "p50": 80.0,
+   "p75": 95.0,
+   "p90": 97.0,
+   "p99": 99.0,
+   "mean": 72.41
+  },
+  "util_avg_pct_per_link_median": {
+   "p10": 28.5,
+   "p25": 65.0,
+   "p50": 80.0,
+   "p75": 94.0,
+   "p90": 97.0,
+   "mean": 72.61
+  },
+  "diurnal_by_hour": [
+   1.0,
+   0.9998,
+   0.9996,
+   0.9996,
+   0.9994,
+   0.9993,
+   0.9994,
+   0.9993,
+   0.9993,
+   0.9994,
+   0.9998,
+   0.9998,
+   1.0002,
+   1.0004,
+   1.0004,
+   1.0004,
+   1.0004,
+   1.0004,
+   1.0005,
+   1.0005,
+   1.0006,
+   1.0007,
+   1.0005,
+   1.0003
+  ],
+  "weekend_factor": 1.0,
+  "peak_to_avg_util_ratio": {
+   "p10": 1.0,
+   "p50": 1.0,
+   "p90": 1.0,
+   "mean": 1.025
+  },
+  "capacity_avg_mbps": {
+   "p10": 118.0,
+   "p25": 179.0,
+   "p50": 199.0,
+   "p75": 219.0,
+   "p90": 239.0,
+   "mean": 192.3
+  },
+  "diurnal_definition": "mean AU in hour h divided by overall mean AU",
+  "idle_site_share": 0.13,
+  "level_logsd": 0.0,
+  "peak_ratio_rho": 0.9,
+  "peak_window_s": 1,
+  "l2_overhead_bytes": 18,
+  "ack_every_segments": 2,
+  "tcp_loss_backoff": 0.12,
+  "tcp_recovery_tau_s": 400,
+  "frozen_port_share": 0.66,
+  "idle_port_target": 0.069,
+  "idle_site_mbps_lo": 0.02,
+  "idle_site_mbps_hi": 0.3,
+  "level_cap_util": 0,
+  "level_cap_peak_factor": 2.0,
+  "hour_clock": "hour/weekday of PM_TIMESTAMP_NE minus 15 min"
+ },
+ "alarms": {
+  "rate_per_ne_day_by_key": {
+   "605": 15.993628,
+   "606": 15.974072,
+   "1501": 1.49978,
+   "604": 1.077346,
+   "1733": 0.827291,
+   "1008": 0.349923,
+   "603": 0.24588,
+   "1727": 0.099209,
+   "601": 0.07372,
+   "407": 0.047572,
+   "1756": 0.046583,
+   "15": 0.043617,
+   "401": 0.04109,
+   "1112": 0.036146,
+   "11": 0.031641,
+   "40000": 0.031532,
+   "1703": 0.021753,
+   "32001": 0.020545,
+   "1102": 0.019666,
+   "408": 0.018348,
+   "1602": 0.017469,
+   "32000": 0.017249,
+   "1721": 0.01637,
+   "1006": 0.014722,
+   "5013": 0.013623,
+   "2200": 0.008899,
+   "32004": 0.00846,
+   "1777": 0.006043,
+   "1735": 0.005383,
+   "100": 0.004724,
+   "1765": 0.004175,
+   "3000": 0.004065,
+   "29": 0.003845,
+   "40002": 0.002857,
+   "1150": 0.002527,
+   "1151": 0.002527,
+   "2204": 0.002527,
+   "903": 0.002087,
+   "1701": 0.001978,
+   "1156": 0.001978,
+   "1157": 0.001978,
+   "901": 0.001758,
+   "1159": 0.001648,
+   "101": 0.001538,
+   "904": 0.000659,
+   "906": 0.000659,
+   "907": 0.000659,
+   "2220": 0.000549,
+   "1734": 0.000549,
+   "1167": 0.000439,
+   "40014": 0.000439,
+   "1746": 0.00033,
+   "1751": 0.00033,
+   "2219": 0.00033,
+   "1745": 0.00011,
+   "200": 0.00011
+  },
+  "duration_s_by_key": {
+   "606": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "604": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0,
+     "p99": 37.0,
+     "mean": 2.2
+    }
+   },
+   "605": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "1501": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0,
+     "p99": 0.0,
+     "mean": 19.7
+    }
+   },
+   "40000": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 152.0,
+     "p50": 1211.0,
+     "p90": 9612.0,
+     "p99": 67830.4,
+     "mean": 6739.8
+    }
+   },
+   "11": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0,
+     "p99": 1159.4,
+     "mean": 28.2
+    }
+   },
+   "15": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "101": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0,
+     "p99": 0.0,
+     "mean": 0.0
+    }
+   },
+   "100": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0,
+     "p99": 0.0,
+     "mean": 0.0
+    }
+   },
+   "603": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0,
+     "p99": 225.4,
+     "mean": 23.8
+    }
+   },
+   "601": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 48.0,
+     "p99": 191.8,
+     "mean": 44.9
+    }
+   },
+   "401": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0,
+     "p99": 55.3,
+     "mean": 163.1
+    }
+   },
+   "407": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "40002": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 732.5,
+     "p50": 2774.0,
+     "p90": 71135.0,
+     "p99": 80182.8,
+     "mean": 23630.4
+    }
+   },
+   "5013": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "32004": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "1727": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0,
+     "p99": 474.0,
+     "mean": 53.5
+    }
+   },
+   "904": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "906": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "1777": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "408": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "901": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 1.0,
+     "p99": 939.6,
+     "mean": 49.7
+    }
+   },
+   "1102": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "903": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "29": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "1112": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "1735": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 1.0,
+     "p99": 1.0,
+     "mean": 0.1
+    }
+   },
+   "1150": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "1167": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "1151": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "1721": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "32001": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0,
+     "p99": 1340.5,
+     "mean": 141.4
+    }
+   },
+   "1703": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0,
+     "p99": 0.0,
+     "mean": 5.6
+    }
+   },
+   "1756": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0,
+     "p99": 0.0,
+     "mean": 2.6
+    }
+   },
+   "1602": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0,
+     "p99": 4451.9,
+     "mean": 112.0
+    }
+   },
+   "32000": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0,
+     "p99": 701.2,
+     "mean": 99.0
+    }
+   },
+   "1746": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "1751": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "1745": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "907": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0,
+     "p99": 0.0,
+     "mean": 0.0
+    }
+   },
+   "2220": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 32.0,
+     "p99": 60.8,
+     "mean": 10.7
+    }
+   },
+   "2204": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0,
+     "p99": 0.0,
+     "mean": 0.0
+    }
+   },
+   "2219": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0,
+     "p99": 0.0,
+     "mean": 0.0
+    }
+   },
+   "1765": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "2200": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 121.0,
+     "p99": 1959.6,
+     "mean": 114.7
+    }
+   },
+   "1733": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0,
+     "p99": 0.0,
+     "mean": 0.0
+    }
+   },
+   "200": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0
+   },
+   "1701": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 1.0,
+     "p99": 1.0,
+     "mean": 0.2
+    }
+   },
+   "1006": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "1008": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "1156": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "1159": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "1157": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "3000": {
+    "share_event": 1.0,
+    "share_cleared": 0.0,
+    "share_open": 0.0
+   },
+   "40014": {
+    "share_event": 0.0,
+    "share_cleared": 0.5556,
+    "share_open": 0.4444
+   },
+   "1734": {
+    "share_event": 0.0,
+    "share_cleared": 1.0,
+    "share_open": 0.0,
+    "cleared": {
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 26534.4,
+     "p99": 42455.0,
+     "mean": 8844.8
+    }
+   }
+  },
+  "key_description": {
+   "606": "Radio interface is down",
+   "604": "Radio signal degrade",
+   "605": "Radio interface is up",
+   "1501": "Remote communication failure",
+   "40000": "LOST CONTACT",
+   "11": "NTP locked on local clock",
+   "15": "NTP locked on server X.X.X.X",
+   "101": "LAG operational state is down",
+   "100": "LAG is not fully functional - LAG Degraded",
+   "603": "Radio loss of frame",
+   "601": "Radio excessive BER",
+   "401": "Loss of Carrier",
+   "407": "Ethernet interface is up",
+   "40002": "NE UTC time is not in sync with server time",
+   "5013": "System sync reference T0 quality has changed",
+   "32004": "Unit Performed Power up",
+   "1727": "RFU RX level out of range",
+   "904": "Demo mode is stopped",
+   "906": "Activation key loaded successfully",
+   "1777": "RFU TX Mute with timeout",
+   "408": "Ethernet interface is down",
+   "901": "Demo mode is active",
+   "1102": "Software installation status:",
+   "903": "Demo mode is started",
+   "29": "Unit Reset",
+   "1112": "Software download status:",
+   "1735": "RFU TX Mute",
+   "1150": "Configuration file backup generation started",
+   "1167": "Unit info file creation status:",
+   "1151": "Configuration file backup created",
+   "1721": "RFU reset",
+   "32001": "Over voltage",
+   "1703": "RFU communication failure",
+   "1756": "Extreme Temperature",
+   "1602": "IF synthesizer is unlocked",
+   "32000": "Under voltage",
+   "1746": "Card operational state is Up",
+   "1751": "Card on slot was Reset",
+   "1745": "Card operational state is Down",
+   "907": "Activation key violation",
+   "2220": "Multi Carrier ABC Channel Id Mismatch Ch2",
+   "2204": "LVDS RX Error slot N",
+   "2219": "Multi Carrier ABC Channel Id Mismatch Ch1",
+   "1765": "Main Board was reset",
+   "2200": "Multi Carrier ABC LOF",
+   "1733": "RFU synthesizer unlocked",
+   "200": "Protection communication is down",
+   "1701": "Cable open",
+   "1006": "Radio protection switchover - reason",
+   "1008": "Remote switchover request was sent - reason",
+   "1156": "User issued command for transfer of configuration file",
+   "1159": "Configuration file transfer in progress",
+   "1157": "Configuration file transfer successful",
+   "3000": "Chassis was reset",
+   "40014": "RADIO ACTIVE",
+   "1734": "RFU TX level out of range"
+  },
+  "key_convention": "ALARM_ID string; LOST CONTACT = 40000; 'noid:<description>' when ALARM_ID is absent",
+  "device_share_by_key": {
+   "a1102_software_installation_status": {
+    "IP-20C": 0.40223,
+    "IP-20G": 0.59777
+   },
+   "a1112_software_download_status": {
+    "IP-20C": 0.52174,
+    "IP-20G": 0.47826
+   },
+   "a1167_unit_info_file_creation_status": {
+    "IP-20G": 1.0
+   },
+   "a15_ntp_locked_on_server": {
+    "IP-20C": 0.65297,
+    "IP-20G": 0.34703
+   },
+   "a1602_if_synthesizer_is_unlocked": {
+    "IP-20G": 1.0
+   },
+   "a1777_rfu_tx_mute_with_timeout": {
+    "IP-20C": 1.0
+   },
+   "a2204_lvds_rx_error_slot_3": {
+    "IP-20G": 1.0
+   },
+   "a2220_multi_carrier_abc_channel_id_mismatch_ch2": {
+    "IP-20G": 1.0
+   },
+   "a40002_ne_utc_time_is_not_in_sync_with_server_time": {
+    "IP-20C": 0.55556,
+    "IP-20G": 0.44444
+   },
+   "a901_demo_mode_is_active": {
+    "IP-20C": 0.96154,
+    "IP-20G": 0.03846
+   },
+   "a903_demo_mode_is_started": {
+    "IP-20C": 0.96,
+    "IP-20G": 0.04
+   },
+   "a907_activation_key_violation": {
+    "IP-20C": 0.9,
+    "IP-20G": 0.1
+   },
+   "card_down": {
+    "IP-20N": 1.0
+   },
+   "card_reset": {
+    "IP-20N": 1.0
+   },
+   "card_up": {
+    "IP-20N": 1.0
+   },
+   "chassis_reset": {
+    "IP-20G": 1.0
+   },
+   "config_backup_created": {
+    "IP-20C": 0.76,
+    "IP-20G": 0.24
+   },
+   "config_backup_started": {
+    "IP-20C": 0.76,
+    "IP-20G": 0.24
+   },
+   "config_transfer_command": {
+    "IP-20C": 0.88889,
+    "IP-20G": 0.11111
+   },
+   "config_transfer_in_progress": {
+    "IP-20C": 0.86667,
+    "IP-20G": 0.13333
+   },
+   "config_transfer_successful": {
+    "IP-20C": 0.88889,
+    "IP-20G": 0.11111
+   },
+   "eth_interface_down": {
+    "IP-20C": 0.73529,
+    "IP-20G": 0.20168,
+    "IP-20N": 0.06303
+   },
+   "eth_interface_up": {
+    "IP-20C": 0.6636,
+    "IP-20G": 0.30882,
+    "IP-20N": 0.02757
+   },
+   "eth_loss_of_carrier": {
+    "IP-20C": 0.68876,
+    "IP-20G": 0.28514,
+    "IP-20N": 0.0261
+   },
+   "if_cable_open": {
+    "IP-20G": 1.0
+   },
+   "lag_degraded": {
+    "IP-20N": 1.0
+   },
+   "lag_down": {
+    "IP-20N": 1.0
+   },
+   "lost_contact": {
+    "IP-20C": 0.35024,
+    "IP-20G": 0.58213,
+    "IP-20N": 0.06763
+   },
+   "main_board_reset": {
+    "IP-20G": 1.0
+   },
+   "mc_abc_lof": {
+    "IP-20G": 0.66279,
+    "IP-20N": 0.33721
+   },
+   "ntp_local_clock": {
+    "IP-20C": 0.52252,
+    "IP-20G": 0.45045,
+    "IP-20N": 0.02703
+   },
+   "power_over_voltage": {
+    "IP-20C": 0.00495,
+    "IP-20G": 0.99505
+   },
+   "power_under_voltage": {
+    "IP-20C": 0.00595,
+    "IP-20G": 0.99405
+   },
+   "protection_comm_down": {
+    "IP-20C": 1.0
+   },
+   "protection_remote_switch_request": {
+    "IP-20G": 1.0
+   },
+   "protection_switch": {
+    "IP-20G": 1.0
+   },
+   "radio_excessive_ber": {
+    "IP-20C": 0.48378,
+    "IP-20G": 0.23156,
+    "IP-20N": 0.28466
+   },
+   "radio_interface_down": {
+    "IP-20C": 0.7077,
+    "IP-20G": 0.28372,
+    "IP-20N": 0.00857
+   },
+   "radio_interface_up": {
+    "IP-20C": 0.70744,
+    "IP-20G": 0.28398,
+    "IP-20N": 0.00857
+   },
+   "radio_lof": {
+    "IP-20C": 0.47011,
+    "IP-20G": 0.32726,
+    "IP-20N": 0.20263
+   },
+   "radio_signal_degrade": {
+    "IP-20C": 0.10023,
+    "IP-20G": 0.85259,
+    "IP-20N": 0.04718
+   },
+   "remote_comm_failure": {
+    "IP-20C": 0.04318,
+    "IP-20G": 0.94573,
+    "IP-20N": 0.01109
+   },
+   "rfu_comm_failure": {
+    "IP-20G": 0.98643,
+    "IP-20N": 0.01357
+   },
+   "rfu_reset": {
+    "IP-20G": 0.98225,
+    "IP-20N": 0.01775
+   },
+   "rfu_synthesizer_unlocked": {
+    "IP-20C": 0.00447,
+    "IP-20G": 0.99553
+   },
+   "rfu_tx_mute": {
+    "IP-20C": 1.0
+   },
+   "rsl_out_of_range": {
+    "IP-20C": 0.39357,
+    "IP-20G": 0.27108,
+    "IP-20N": 0.33534
+   },
+   "sync_source_change": {
+    "IP-20C": 0.64286,
+    "IP-20G": 0.35714
+   },
+   "temperature_extreme": {
+    "IP-20G": 1.0
+   },
+   "tsl_out_of_range": {
+    "IP-20G": 1.0
+   },
+   "unit_power_up_32004": {
+    "IP-20C": 1.0
+   },
+   "unit_reset": {
+    "IP-20C": 1.0
+   }
+  },
+  "bg_spont": {
+   "rfu_comm_failure": {
+    "dur_s": {
+     "p10": 13,
+     "p25": 16,
+     "p50": 26,
+     "p75": 44,
+     "p90": 78,
+     "p95": 120
+    },
+    "rate_per_ne_day": 0.02241,
+    "rate_all_per_ne_day": 0.02241,
+    "chronic_share": 0.0
+   },
+   "eth_loss_of_carrier": {
+    "dur_s": {
+     "p10": 14,
+     "p25": 15,
+     "p50": 19,
+     "p75": 68,
+     "p90": 900,
+     "p97": 3600
+    },
+    "rate_per_ne_day": 0.04066,
+    "rate_all_per_ne_day": 0.04066,
+    "chronic_share": 0.0
+   },
+   "sync_holdover": {
+    "dur_s": {
+     "p10": 10,
+     "p50": 60,
+     "p90": 600,
+     "p99": 3600
+    },
+    "rate_per_ne_day": 0.0,
+    "rate_all_per_ne_day": 0.0,
+    "chronic_share": 0.0
+   },
+   "temperature_extreme": {
+    "dur_s": {
+     "p10": 300,
+     "p25": 1800,
+     "p50": 9624,
+     "p75": 16228,
+     "p90": 28383
+    },
+    "rate_per_ne_day": 0.04886,
+    "rate_all_per_ne_day": 0.04886,
+    "chronic_share": 0.0
+   },
+   "power_under_voltage": {
+    "dur_s": {
+     "p10": 43,
+     "p25": 95,
+     "p50": 360,
+     "p75": 1619,
+     "p90": 4899,
+     "p95": 11600
+    },
+    "rate_per_ne_day": 0.01802,
+    "rate_all_per_ne_day": 0.01802,
+    "chronic_share": 0.0
+   },
+   "protection_switch": {
+    "dur_s": {
+     "p50": 0
+    },
+    "rate_per_ne_day": 0.00855,
+    "rate_all_per_ne_day": 0.00855,
+    "chronic_share": 0.0
+   }
+  },
+  "chronic_rf": {
+   "rsl_out_of_range": {
+    "share": 0.0,
+    "top10pct_share_target": 0.5536,
+    "gini_target": 0.6723
+   },
+   "radio_lof": {
+    "share": 0.02703,
+    "rate_per_day": {
+     "p10": 2.4444,
+     "p25": 3.0085,
+     "p50": 3.9487,
+     "p75": 4.8889,
+     "p90": 5.453,
+     "p99": 5.7915
+    },
+    "top10pct_share_target": 0.6792,
+    "gini_target": 0.7536
+   },
+   "radio_signal_degrade": {
+    "share": 0.06757,
+    "rate_per_day": {
+     "p10": 2.3573,
+     "p25": 4.2393,
+     "p50": 7.5726,
+     "p75": 30.6496,
+     "p90": 31.5675,
+     "p99": 32.1183
+    },
+    "top10pct_share_target": 0.947,
+    "gini_target": 0.9477
+   }
+  },
+  "physical": {
+   "lof_episode_with_ber": 0.1314,
+   "ber_row_with_lof": 0.4929,
+   "ber_rate_per_ne_day": 0.03782,
+   "ber_rate_all_per_ne_day": 0.06468,
+   "ip20n_lof_episode_with_ew": 0.0,
+   "ip20n_degrade_episode_with_ew": 0.0,
+   "loc_with_eth_if_down": 0.2869,
+   "loc_with_eth_if_up": 0.804,
+   "keep": {
+    "radio_excessive_ber": 0.0,
+    "radio_early_warning": 0.103,
+    "eth_interface_down": 0.1307,
+    "eth_interface_up": 0.1912
+   },
+   "lof_to_ber_lag_s": {
+    "p10": -11.0,
+    "p25": -1.0,
+    "p50": 4.0,
+    "p75": 17.5,
+    "p90": 39.5,
+    "p99": 55.7
+   },
+   "ber_dur_s": {
+    "p10": 12,
+    "p25": 13,
+    "p50": 16,
+    "p75": 22,
+    "p90": 39,
+    "p95": 57,
+    "p99": 134
+   }
+  },
+  "hour_profile_by_key": {
+   "radio_interface_down": [
+    1.829,
+    0.707,
+    0.456,
+    0.944,
+    0.636,
+    0.501,
+    0.463,
+    0.522,
+    0.712,
+    0.966,
+    0.759,
+    1.001,
+    0.432,
+    0.67,
+    1.141,
+    0.998,
+    1.296,
+    0.699,
+    1.437,
+    0.754,
+    2.474,
+    3.16,
+    0.874,
+    0.567
+   ],
+   "radio_signal_degrade": [
+    2.895,
+    1.308,
+    0.956,
+    1.644,
+    0.874,
+    0.531,
+    0.824,
+    0.645,
+    0.579,
+    0.647,
+    0.626,
+    0.701,
+    0.622,
+    0.513,
+    0.584,
+    0.528,
+    0.677,
+    0.84,
+    1.059,
+    0.925,
+    1.193,
+    2.163,
+    1.625,
+    1.039
+   ],
+   "radio_lof": [
+    2.297,
+    1.086,
+    0.411,
+    0.629,
+    0.579,
+    0.377,
+    0.506,
+    0.339,
+    0.846,
+    1.326,
+    0.649,
+    2.04,
+    0.719,
+    1.084,
+    1.18,
+    1.082,
+    0.649,
+    0.423,
+    0.842,
+    0.344,
+    1.973,
+    3.006,
+    1.198,
+    0.416
+   ],
+   "remote_comm_failure": [
+    1.502,
+    0.991,
+    0.675,
+    1.613,
+    1.499,
+    0.566,
+    0.548,
+    0.687,
+    0.88,
+    0.907,
+    1.262,
+    1.455,
+    0.671,
+    1.234,
+    0.936,
+    0.87,
+    0.988,
+    0.811,
+    1.042,
+    0.874,
+    1.212,
+    1.148,
+    0.756,
+    0.872
+   ],
+   "radio_excessive_ber": [
+    3.619,
+    2.337,
+    0.233,
+    1.924,
+    1.89,
+    1.722,
+    0.911,
+    0.286,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.095,
+    0.0,
+    0.0,
+    3.808,
+    6.128,
+    0.0,
+    1.048
+   ],
+   "protection_remote_switch_request": [
+    12.0,
+    0.053,
+    0.013,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.027,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.013,
+    11.893,
+    0.0,
+    0.0
+   ],
+   "rsl_out_of_range": [
+    3.902,
+    1.315,
+    0.152,
+    0.0,
+    0.354,
+    0.108,
+    0.0,
+    0.054,
+    0.0,
+    0.864,
+    0.413,
+    1.305,
+    0.0,
+    1.055,
+    2.804,
+    1.904,
+    0.267,
+    0.108,
+    0.384,
+    0.108,
+    0.99,
+    4.031,
+    3.882,
+    0.0
+   ],
+   "temperature_extreme": [
+    0.805,
+    1.003,
+    1.745,
+    1.42,
+    1.048,
+    0.797,
+    0.721,
+    1.203,
+    0.676,
+    0.786,
+    0.892,
+    0.811,
+    1.046,
+    1.16,
+    0.805,
+    0.674,
+    0.906,
+    0.59,
+    0.917,
+    0.78,
+    0.917,
+    1.481,
+    1.003,
+    1.812
+   ]
+  }
+ },
+ "propagation": {
+  "poll_delay_s_per_hop": {
+   "1": {
+    "p10": 9.0,
+    "p50": 97.0,
+    "p90": 295.0,
+    "mean": 148.0
+   },
+   "2": {
+    "p10": 26.0,
+    "p50": 151.0,
+    "p90": 318.0,
+    "mean": 156.0
+   },
+   "3": {
+    "p10": 83.0,
+    "p50": 142.0,
+    "p90": 308.0,
+    "mean": 180.0
+   }
+  },
+  "poll_delay_s_per_hop_all_lc_bursts": {
+   "1": {
+    "p10": 9.0,
+    "p50": 97.0,
+    "p90": 295.0,
+    "mean": 148.0
+   },
+   "2": {
+    "p10": 26.0,
+    "p50": 151.0,
+    "p90": 318.0,
+    "mean": 156.0
+   },
+   "3": {
+    "p10": 83.0,
+    "p50": 142.0,
+    "p90": 308.0,
+    "mean": 180.0
+   }
+  },
+  "mgmt_outage_min": {
+   "p10": 2.53,
+   "p25": 19.83,
+   "p50": 20.18,
+   "p75": 79.85,
+   "p90": 160.2,
+   "p99": 1130.51,
+   "mean": 112.33
+  },
+  "lc_burst": {
+   "onset_spread_s": {
+    "p10": 53.0,
+    "p50": 208.0,
+    "p90": 440.0,
+    "mean": 281.0
+   },
+   "size_ne": {
+    "p50": 6.5,
+    "p90": 18.0,
+    "mean": 11.9,
+    "max": 63
+   },
+   "duration_to_last_clear_min": {
+    "p10": 19.5,
+    "p50": 68.5,
+    "p90": 423.0,
+    "mean": 133.2
+   },
+   "lcc_frac": {
+    "p50": 0.817,
+    "mean": 0.828
+   }
+  },
+  "rf_lof_to_lc_by_hop": {
+   "0": {
+    "hit_share": 0.0722,
+    "baseline_hit_share_plus1day": 0.0023,
+    "delay_s": {
+     "p10": 42.0,
+     "p50": 197.0,
+     "p90": 641.0,
+     "mean": 277.0
+    }
+   },
+   "1": {
+    "hit_share": 0.1264,
+    "baseline_hit_share_plus1day": 0.0045,
+    "delay_s": {
+     "p10": 32.0,
+     "p50": 190.0,
+     "p90": 564.0,
+     "mean": 244.0
+    }
+   },
+   "2": {
+    "hit_share": 0.0232,
+    "baseline_hit_share_plus1day": 0.0023,
+    "delay_s": {
+     "p10": 38.0,
+     "p50": 120.0,
+     "p90": 574.0,
+     "mean": 214.0
+    }
+   },
+   "3": {
+    "hit_share": 0.0126,
+    "baseline_hit_share_plus1day": 0.0
+   },
+   "4": {
+    "hit_share": 0.0098,
+    "baseline_hit_share_plus1day": 0.0
+   }
+  },
+  "definitions": "LC = LOST CONTACT (40000); onsets de-flapped per NE (1800 s); LC bursts = LC onsets chained with gaps <= 120 s covering >= 3 sites; per-hop delay = first LC onset at a site minus the burst's first LC onset, hop = radio-site-graph distance from that first site; poll_delay_s_per_hop uses bursts whose sites form a connected radio subgraph (LCC fraction >= 0.6).",
+  "lc_clear": {
+   "cycle_s": 1190,
+   "early_share": 0.19,
+   "jitter_s": {
+    "p5": -3,
+    "p25": -1,
+    "p50": 0,
+    "p75": 6,
+    "p95": 12
+   }
+  },
+  "lc_detect": {
+   "max_s": 900
+  }
+ },
+ "scheduled_ops": [
+  {
+   "alarm_key": "1501",
+   "period_s": 3600,
+   "phase_s": 437,
+   "jitter_s": 14.0,
+   "share_ne": 0.0541,
+   "cycles_active_share": 0.4472,
+   "slot": "minute 07 of every hour",
+   "description": "Remote communication failure"
+  },
+  {
+   "alarm_key": "1756",
+   "period_s": 3600,
+   "phase_s": 438,
+   "jitter_s": 27.0,
+   "share_ne": 0.0135,
+   "cycles_active_share": 0.0755,
+   "slot": "minute 07 of every hour",
+   "description": "Extreme Temperature"
+  }
+ ],
+ "not_supported": {
+  "link.length_km": "no path length or usable A/Z geolocation for >= 10 links",
+  "link.planned_rx_dbm": "no NON_NMS_INFO planned RX value other than the -99 sentinel in cm_link",
+  "link.planned_tx_dbm": "no NON_NMS_INFO planned TX value other than the -99 sentinel in cm_link"
+ },
+ "realism_2_1": {
+  "shared_var_share": 0.49
+ },
+ "realism_2_4": {
+  "bg_log_offset_sd": 0.135
+ },
+ "realism_6_3": {
+  "carrier_log_sd": 0.1,
+  "rcf_fast_share": 0.35,
+  "rcf_slow_s": 3600
+ },
+ "realism_2_9": {
+  "link_share": 0.02,
+  "min_db": 10,
+  "max_db": 20,
+  "duty": 0.15,
+  "on_mean_s": 10800
+ },
+ "realism_2_2": {
+  "scint_sigma_db": 0.16,
+  "scint_tau_s": 1.0,
+  "scint_link_logsd": 0.9,
+  "scint_fade_per_db": 0.0,
+  "scint_fade_tau_s": 180.0
+ },
+ "realism_2_6": {
+  "mse_sigma_db": 0.14,
+  "mse_link_logsd": 0.4,
+  "xpi_sigma_db": 0.9,
+  "xpi_link_logsd": 0.3,
+  "xpi_tau_s": 60.0
+ },
+ "realism_2_8": {
+  "bbe_per_es_s": {
+   "p10": 1.0,
+   "p25": 1.0,
+   "p50": 2.0,
+   "p75": 6.7,
+   "p90": 13.6,
+   "p95": 22.0,
+   "p99": 46.8
+  },
+  "ses_given_es_by_depth": [
+   [
+    1.5,
+    0.0773
+   ],
+   [
+    4.5,
+    0.0773
+   ],
+   [
+    8.0,
+    0.0773
+   ],
+   [
+    12.5,
+    0.0773
+   ],
+   [
+    17.5,
+    0.0773
+   ],
+   [
+    25.0,
+    0.7692
+   ],
+   [
+    35.0,
+    0.8182
+   ]
+  ]
+ },
+ "realism_3_3": {
+  "mse_th_exc_db": -34.0
+ },
+ "realism_3_4": {
+  "mse_th_exc_stuck_share": 0.0,
+  "rsl_t1_stuck_share": 0.0
+ },
+ "model": {
+  "acm_mode": {
+   "share_by_device": {
+    "IP-20G": {
+     "Fixed": 0.0286,
+     "Adaptive": 0.9714
+    },
+    "IP-20C": {
+     "Fixed": 0.0,
+     "Adaptive": 1.0
+    },
+    "IP-20N": {
+     "Fixed": 0.5385,
+     "Adaptive": 0.4615
+    },
+    "default": {
+     "Fixed": 0.1026,
+     "Adaptive": 0.8974
+    }
+   },
+   "fixed_ses_excess_db": 2.0,
+   "fixed_bbe_per_es": 10
+  },
+  "atpc": {
+   "share_by_device": {
+    "IP-20G": 0.4571,
+    "IP-20C": 0.2833,
+    "IP-20N": 0.4615,
+    "default": 0.391
+   },
+   "range_db": 15,
+   "deadband_db": 3,
+   "guard_db": 3
+  },
+  "hifi_queue_ms": 20,
+  "hifi_queue_min_pkts": 8,
+  "c3": {
+   "hold_share": 0.31,
+   "lag_s": {
+    "p0": 0,
+    "p52": 0,
+    "p53": 1,
+    "p84": 1,
+    "p90": 6,
+    "p92": 10,
+    "p100": 60
+   },
+   "hits": {
+    "p0": 1,
+    "p60": 1,
+    "p90": 3,
+    "p98": 8,
+    "p100": 20
+   },
+   "gap_s": {
+    "p0": 1,
+    "p10": 1,
+    "p50": 24,
+    "p90": 789,
+    "p100": 1799
+   },
+   "hold_s": {
+    "p0": 1,
+    "p30": 60,
+    "p68": 1065,
+    "p90": 2600,
+    "p100": 5523
+   },
+   "fanout": {
+    "p0": 0,
+    "p82.8": 0,
+    "p82.9": 1,
+    "p91.4": 1,
+    "p91.5": 2,
+    "p97.1": 2,
+    "p97.2": 3,
+    "p98.5": 3,
+    "p98.6": 4,
+    "p100": 4
+   }
+  },
+  "c4": {
+   "rate_per_15min": {
+    "p0": 45,
+    "p10": 52,
+    "p50": 64,
+    "p90": 95,
+    "p100": 125
+   },
+   "dwell_s": 5,
+   "dwell_max_s": 9,
+   "gap_min_s": 2,
+   "overshoot_db": {
+    "p0": 0.4,
+    "p50": 1.0,
+    "p90": 4.2,
+    "p100": 6.0
+   },
+   "es_p": 0.0008,
+   "es_len_s": 12,
+   "margin_db": 1.0,
+   "hyst_db": 0.0
+  },
+  "c4b": {
+   "link_share": 0.006,
+   "cover": {
+    "p0": 0.03,
+    "p50": 0.15,
+    "p90": 0.45,
+    "p100": 0.81
+   },
+   "run_s": 2400,
+   "dir_both_share": 0.36
+  },
+  "rsl_oor_threshold": {
+   "share_tight": 0.005,
+   "tight_offset_db_q": {
+    "p10": 6.0,
+    "p25": 8.0,
+    "p50": 10.5,
+    "p75": 13.5,
+    "p90": 15.0
+   },
+   "abs_dbm_q": {
+    "p5": -97.0,
+    "p10": -94.0,
+    "p25": -90.0,
+    "p50": -87.0,
+    "p75": -84.0,
+    "p90": -81.0,
+    "p95": -78.0
+   },
+   "min_headroom_db": 12.0
+  }
+ },
+ "realism_6_4": {
+  "boot_s": 165.0,
+  "powerup_lag_s": -122,
+  "bg_off_s_q": {
+   "p50": 4.0,
+   "p75": 92.0,
+   "p90": 639.7,
+   "p95": 948.4
+  },
+  "bg_radio_share": 0.3371
+ },
+ "realism_6_5": {
+  "hold_s_q": {
+   "p10": 43.0,
+   "p25": 95.2,
+   "p50": 361.0,
+   "p75": 1626.8,
+   "p90": 5070.0,
+   "p95": 12205.7
+  },
+  "hold_max_share": 0.5,
+  "bg_cycle_uv_share": 0.0
+ },
+ "realism_6_6": {
+  "mode_mix": {
+   "reboot": 0.124,
+   "rx": 0.3553,
+   "comm": 0.5207
+  }
+ },
+ "realism_6_7": {
+  "if_share": 0.4257
+ },
+ "realism_6_8": {
+  "offset_max_s": 30
+ },
+ "realism_6_9": {
+  "r3_floor": 1.1,
+  "r4_share": 0.5
+ },
+ "radio": {
+  "standing_outage_share": 0.0,
+  "standing_outage_bin_share": 0.97
+ },
+ "routing": {
+  "adjacency": {
+   "dead_s_q": {
+    "p0": 1,
+    "p10": 5,
+    "p50": 42,
+    "p90": 131,
+    "p100": 180
+   },
+   "hold_s_q": {
+    "p0": 10,
+    "p10": 20,
+    "p50": 119,
+    "p90": 707,
+    "p100": 900
+   },
+   "hello_s": 10
+  },
+  "flaps": {
+   "trains_per_end_day_q": {
+    "p0": 0.0,
+    "p95": 0.0,
+    "p97.5": 0.2857,
+    "p99": 0.5714,
+    "p99.5": 0.8164,
+    "p100": 9.18
+   },
+   "rows_per_train_q": {
+    "p0": 1,
+    "p50": 1,
+    "p65": 1,
+    "p70": 2,
+    "p75": 2,
+    "p80": 3,
+    "p85": 3,
+    "p90": 4,
+    "p95": 8,
+    "p97.5": 10,
+    "p99": 13,
+    "p99.5": 15.5,
+    "p100": 22
+   },
+   "row_s_q": {
+    "p0": 0.5,
+    "p10": 0.5,
+    "p25": 4.5,
+    "p50": 13.0,
+    "p75": 19.5,
+    "p90": 27.5,
+    "p95": 31.3,
+    "p99": 41.0,
+    "p100": 58.5
+   },
+   "gap_s_q": {
+    "p0": 0.0,
+    "p10": 4,
+    "p25": 12,
+    "p50": 24,
+    "p75": 37,
+    "p90": 50,
+    "p100": 60
+   },
+   "far_end_share": 0.25,
+   "dip_below_thr_db": 3
+  }
+ },
+ "source": {
+  "kind": "anonymised statistics"
+ }
+}

@@ -1,0 +1,11 @@
+/* Styles of the shared parts (js/parts/) and of single pages.  Colours come from tokens.css. */
+/* the lines of the runner in the note of a failed case (failure.js) */
+.note pre.cmd { font: var(--t-xs)/1.5 var(--f-mono); max-height: 110px; overflow: auto; margin: 6px 0 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--bg); white-space: pre-wrap; overflow-wrap: anywhere }
+.netcard { position: absolute; left: 12px; bottom: 12px; width: min(310px, calc(100% - 24px)); max-height: calc(100% - 80px); overflow: auto; padding: 10px 12px; background: var(--panel); border: 1px solid var(--line-2); border-radius: var(--r-m); box-shadow: var(--shadow); display: grid; gap: 8px; z-index: 4 }
+.netempty { position: absolute; inset: 0; display: grid; place-items: center }
+.timeline { display: block; width: 100%; user-select: none; touch-action: none }
+.timeline .tl-grid { stroke: var(--grid-2) } .timeline .tl-axis { stroke: var(--line-2) } .timeline text { font: var(--t-xs)/1 var(--f-ui); fill: var(--ink-2) } .timeline .tl-tick { fill: var(--ink-3); font-variant-numeric: tabular-nums }
+.timeline .tl-band { fill: var(--band-base); stroke: var(--line-2) } .timeline .tl-band.window { fill: var(--accent-soft); stroke: var(--accent-line) } .timeline .tl-band.onset { fill: var(--crit-soft); stroke: var(--crit) } .timeline .tl-marks rect { fill: var(--crit); opacity: .6 }
+.timeline .tl-fault > rect:first-child { fill: var(--truth-soft); stroke: var(--truth); stroke-width: 1.5 } .timeline .tl-fault text { fill: var(--ink); font-family: var(--f-head) } .timeline .tl-fault { outline-offset: 2px } .timeline .tl-fault.edit { cursor: grab } .timeline .tl-fault.edit:hover > rect:first-child { fill: var(--truth); fill-opacity: .34 }
+.timeline .tl-handle { fill: transparent; cursor: ew-resize } .timeline .tl-fault:hover .tl-handle, .timeline .tl-fault:focus .tl-handle { fill: var(--truth); fill-opacity: .55 }
+.timeline .tl-line { stroke: var(--accent); stroke-width: 1.5; pointer-events: none } .timeline .tl-cursor path { fill: var(--accent) } .timeline .tl-cursor .tl-now { fill: var(--accent); font-variant-numeric: tabular-nums; font-family: var(--f-head); paint-order: stroke; stroke: var(--panel); stroke-width: 7px } .timeline .tl-cursor.seek { cursor: ew-resize }

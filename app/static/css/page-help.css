@@ -1,0 +1,28 @@
+/* Help page (js/pages/help.js) and the text of documents (js/parts/markdown.js, class md-doc).  Colours come from tokens.css. */
+.md-doc { max-width: 1180px; line-height: 1.6; overflow-wrap: break-word }
+.md-doc > :first-child, .md-doc blockquote > :first-child { margin-top: 0 }
+.md-doc h1, .md-doc h2, .md-doc h3, .md-doc h4, .md-doc h5 { scroll-margin-top: 14px; outline: 0 } .md-doc h1 { font-size: var(--t-2xl); margin: 0 0 12px }
+.md-doc h2 { font-size: var(--t-xl); margin: 34px 0 10px; padding-top: 16px; border-top: 1px solid var(--line) } .md-doc h3 { font-size: var(--t-l); margin: 24px 0 8px } .md-doc h4, .md-doc h5 { font-size: var(--t-m); margin: 18px 0 6px }
+.md-doc :is(h1, h2, h3, h4):focus-visible { box-shadow: -8px 0 0 var(--panel), -10px 0 0 var(--accent) }
+.md-doc p { max-width: 88ch; margin: 0 0 10px } .md-doc ul, .md-doc ol { max-width: 92ch; margin: 0 0 12px; padding-left: 22px } .md-doc li { margin: 3px 0 } .md-doc li > ul, .md-doc li > ol { margin: 3px 0 5px } .md-doc li::marker { color: var(--ink-3) }
+.md-doc code { padding: 1px 4px; border: 1px solid var(--line); border-radius: 3px; background: var(--panel-2); overflow-wrap: anywhere }
+.md-doc .tw { margin: 0 0 14px; border: 1px solid var(--line); border-radius: var(--r-s) } .md-doc table.t { font-size: var(--t-s) } .md-doc table.t td { line-height: 1.5; min-width: 9ch } .md-doc table.t th { white-space: normal }
+.md-doc blockquote { margin: 0 0 12px; padding: 9px 14px; max-width: 92ch; border-left: 3px solid var(--accent); background: var(--panel-2) } .md-doc blockquote > :last-child { margin-bottom: 0 } .md-doc hr:has(+ h2) { display: none } .md-doc hr { border: 0; border-top: 1px solid var(--line); margin: 20px 0 }
+.md-doc .md-code { position: relative; margin: 0 0 14px } .md-doc .md-code pre { margin: 0; padding: 10px 46px 10px 12px; overflow: auto; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--bg); font-size: var(--t-s); line-height: 1.5; tab-size: 4 } .md-doc .md-code .btn { position: absolute; top: 6px; right: 6px }
+
+.pg-help.page { grid-template-columns: 286px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) }
+.pg-help .hp-side { display: flex; flex-direction: column; gap: var(--g-3); min-height: 0 }
+.pg-help .hp-docs { display: grid; gap: 2px; padding: 5px; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--panel); flex: none }
+.pg-help .hp-docs a { display: grid; padding: 5px 10px 6px; border-radius: var(--r-s); color: var(--ink-2); border-left: 2px solid transparent } .pg-help .hp-docs a b { font-family: var(--f-head); font-weight: 600 } .pg-help .hp-docs a small { color: var(--ink-3); font-size: var(--t-xs); line-height: 1.35 }
+.pg-help .hp-docs a:hover { background: var(--panel-2); text-decoration: none; color: var(--ink) } .pg-help .hp-docs a[aria-current] { background: var(--accent-soft); color: var(--ink); border-color: var(--accent) } .pg-help .hp-docs a[aria-current] small { color: var(--ink-2) }
+.pg-help .hp-toc { overflow: auto; min-height: 0; padding: 6px 5px; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--panel) }
+.pg-help .hp-toc a { display: block; padding: 3px 10px; min-height: 24px; color: var(--ink-2); border-left: 1px solid var(--line); font-size: var(--t-s) } .pg-help .hp-toc a.l3 { padding-left: 24px; color: var(--ink-3) } .pg-help .hp-toc a:hover { color: var(--ink); text-decoration: none; background: var(--panel-2) } .pg-help .hp-toc a[aria-current] { color: var(--ink); border-color: var(--accent); box-shadow: inset 1px 0 0 var(--accent); background: var(--accent-soft) }
+.pg-help .hp-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--panel) }
+.pg-help .hp-bar { display: flex; align-items: center; gap: var(--g-2); padding: 6px 14px; border-bottom: 1px solid var(--line); flex-wrap: wrap } .pg-help .hp-bar h2 { font-size: var(--t-m); min-width: 0 } .pg-help .hp-bar .sp { flex: 1 }
+.pg-help .hp-find { position: relative; width: min(250px, 100%) } .pg-help .hp-find svg { position: absolute; left: 9px; top: 8px; color: var(--ink-3); pointer-events: none } .pg-help .hp-find input { padding-left: 29px }
+.pg-help .hp-text { overflow: auto; flex: 1; min-height: 0; padding: 20px 26px 60px; outline: 0; display: grid; gap: 22px; align-content: start } .pg-help .hp-text > * { min-width: 0 } .pg-help .hp-text > div:empty { display: none }
+.pg-help mark { background: color-mix(in srgb, var(--warn) 34%, transparent); color: inherit; border-radius: 2px } .pg-help mark.now { background: var(--accent); color: var(--accent-ink) }
+.pg-help .hp-file { all: unset; cursor: pointer; color: var(--accent) } .pg-help .hp-file:hover { text-decoration: underline } .pg-help .hp-file:focus-visible { outline: 2px solid var(--accent) }
+.pg-help .hp-words dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px 26px } .pg-help .hp-words dt { font-family: var(--f-head); font-weight: 600; color: var(--ink); margin-bottom: 2px } .pg-help .hp-words dd { margin: 0; color: var(--ink-2); line-height: 1.5; font-size: var(--t-s) }
+@media (max-width: 1100px) { .pg-help.page { grid-template-columns: 220px minmax(0, 1fr) } .pg-help .hp-docs a small { display: none } .pg-help .hp-text { padding: 16px 16px 50px } }
+@media (max-width: 760px) { .pg-help.page { height: auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto } .pg-help .hp-toc { max-height: 190px } .pg-help .hp-text { overflow: visible } .pg-help .hp-docs { grid-template-columns: repeat(2, minmax(0, 1fr)) } }

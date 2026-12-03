@@ -1,0 +1,694 @@
+{
+ "link_derived": {
+  "device_display": {
+   "IP20C": {
+    "product_type": "IP20C",
+    "model_for_display": "IP20C",
+    "dist": {
+     "IP20C|IP20C": 1110,
+     "IP20CHP|IP20C R2 HP": 1
+    }
+   },
+   "IP50E": {
+    "product_type": "IP50E",
+    "model_for_display": "IP50E",
+    "dist": {
+     "IP50E|IP50E": 6
+    }
+   },
+   "IP10": {
+    "product_type": "IP10R2",
+    "model_for_display": "IP10G SA",
+    "dist": {
+     "IP10R2|IP10G SA": 177,
+     "IP10G|IP10G XC": 38
+    }
+   },
+   "IP20N": {
+    "product_type": "IP20N2RU",
+    "model_for_display": "IP20N 2RU",
+    "dist": {
+     "IP20N2RU|IP20N 2RU": 196,
+     "IP20N1RU|IP20N 1RU": 18
+    }
+   },
+   "IP20A": {
+    "product_type": "IP20A2RU",
+    "model_for_display": "IP20A 2RU",
+    "dist": {
+     "IP20A2RU|IP20A 2RU": 3
+    }
+   },
+   "IP20G": {
+    "product_type": "IP20G",
+    "model_for_display": "IP20G",
+    "dist": {
+     "IP20G|IP20G": 410
+    }
+   },
+   "IP20S": {
+    "product_type": "IP20S",
+    "model_for_display": "IP20S",
+    "dist": {
+     "IP20S|IP20S": 537
+    }
+   },
+   "IP20GX": {
+    "product_type": "IP20GX",
+    "model_for_display": "IP20GX",
+    "dist": {
+     "IP20GX|IP20GX": 8
+    }
+   }
+  },
+  "radio_ports": {
+   "IP20C": [
+    {
+     "if_description": "Radio-2.2",
+     "if_index": "268451970",
+     "slot": 2,
+     "port": 2,
+     "count": 740
+    },
+    {
+     "if_description": "Radio-2.1",
+     "if_index": "268451969",
+     "slot": 2,
+     "port": 1,
+     "count": 721
+    }
+   ],
+   "IP50E": [
+    {
+     "if_description": "Radio-1.1",
+     "if_index": "268451905",
+     "slot": 1,
+     "port": 1,
+     "count": 6
+    }
+   ],
+   "IP10": [
+    {
+     "if_description": "Radio-1",
+     "if_index": "0",
+     "slot": 1,
+     "port": 1,
+     "count": 177
+    },
+    {
+     "if_description": "Radio-1",
+     "if_index": "1",
+     "slot": 1,
+     "port": 1,
+     "count": 26
+    },
+    {
+     "if_description": "Radio-2",
+     "if_index": "2",
+     "slot": 2,
+     "port": 1,
+     "count": 8
+    },
+    {
+     "if_description": "Radio-3",
+     "if_index": "3",
+     "slot": 3,
+     "port": 1,
+     "count": 5
+    }
+   ],
+   "IP20N": [
+    {
+     "if_description": "Radio-3.1",
+     "if_index": "268452033",
+     "slot": 3,
+     "port": 1,
+     "count": 178
+    },
+    {
+     "if_description": "Radio-4.1",
+     "if_index": "268452097",
+     "slot": 4,
+     "port": 1,
+     "count": 170
+    },
+    {
+     "if_description": "Radio-5.1",
+     "if_index": "268452161",
+     "slot": 5,
+     "port": 1,
+     "count": 122
+    },
+    {
+     "if_description": "Radio-6.1",
+     "if_index": "268452225",
+     "slot": 6,
+     "port": 1,
+     "count": 89
+    },
+    {
+     "if_description": "Radio-7.1",
+     "if_index": "268452289",
+     "slot": 7,
+     "port": 1,
+     "count": 31
+    },
+    {
+     "if_description": "Radio-8.1",
+     "if_index": "268452353",
+     "slot": 8,
+     "port": 1,
+     "count": 23
+    },
+    {
+     "if_description": "Radio-9.1",
+     "if_index": "268452417",
+     "slot": 9,
+     "port": 1,
+     "count": 8
+    },
+    {
+     "if_description": "Radio-10.1",
+     "if_index": "268452481",
+     "slot": 10,
+     "port": 1,
+     "count": 8
+    }
+   ],
+   "IP20A": [
+    {
+     "if_description": "Radio-7.1",
+     "if_index": "268452289",
+     "slot": 7,
+     "port": 1,
+     "count": 3
+    },
+    {
+     "if_description": "Radio-8.1",
+     "if_index": "268452353",
+     "slot": 8,
+     "port": 1,
+     "count": 3
+    }
+   ],
+   "IP20G": [
+    {
+     "if_description": "Radio-1.1",
+     "if_index": "268451905",
+     "slot": 1,
+     "port": 1,
+     "count": 373
+    },
+    {
+     "if_description": "Radio-1.2",
+     "if_index": "268451906",
+     "slot": 1,
+     "port": 2,
+     "count": 209
+    },
+    {
+     "if_description": "Radio-1.1",
+     "if_index": "268451906",
+     "slot": 1,
+     "port": 2,
+     "count": 11
+    },
+    {
+     "if_description": "Radio-1.2",
+     "if_index": "268451905",
+     "slot": 1,
+     "port": 1,
+     "count": 1
+    }
+   ],
+   "IP20S": [
+    {
+     "if_description": "Radio-2.1",
+     "if_index": "268451969",
+     "slot": 2,
+     "port": 1,
+     "count": 537
+    }
+   ],
+   "IP20GX": [
+    {
+     "if_description": "Radio-1.1",
+     "if_index": "268451905",
+     "slot": 1,
+     "port": 1,
+     "count": 8
+    }
+   ]
+  },
+  "group_if_index": {
+   "MCABC.1": {
+    "if_index": "268562561",
+    "dist": {
+     "268562561": 756
+    }
+   },
+   "MCABC.1 / XPIC.1": {
+    "if_index": "268562561",
+    "dist": {
+     "268562561": 631
+    }
+   },
+   "XPIC.1": {
+    "if_index": "268451970",
+    "dist": {
+     "268451970": 11,
+     "268451969": 6,
+     "268451905": 3
+    }
+   },
+   "EMCABC.1": {
+    "if_index": "268533825",
+    "dist": {
+     "268533825": 3
+    }
+   },
+   "LAG.1 / XPIC.1": {
+    "if_index": "268562433",
+    "dist": {
+     "268562433": 3
+    }
+   },
+   "RPG.1": {
+    "if_index": "268562689",
+    "dist": {
+     "268562689": 20
+    }
+   },
+   "MCABC.1 / MIMO.1": {
+    "if_index": "268562561",
+    "dist": {
+     "268562561": 3
+    }
+   },
+   "LAG.1": {
+    "if_index": "268562433",
+    "dist": {
+     "268562433": 3
+    }
+   }
+  },
+  "group_types": [
+   {
+    "group_description": "MCABC.1 / XPIC.1",
+    "group_type": "ABC 2+0 / XPIC 2+0",
+    "n_nested": 2,
+    "nested_group_type": "XPIC.1",
+    "count": 247
+   },
+   {
+    "group_description": "MCABC.1",
+    "group_type": "ABC 2+0",
+    "n_nested": 1,
+    "nested_group_type": "None",
+    "count": 195
+   },
+   {
+    "group_description": "MCABC.1",
+    "group_type": "ABC 1+0",
+    "n_nested": 1,
+    "nested_group_type": "None",
+    "count": 82
+   },
+   {
+    "group_description": "MCABC.1",
+    "group_type": "ABC 2+0",
+    "n_nested": 2,
+    "nested_group_type": "None",
+    "count": 49
+   },
+   {
+    "group_description": "MCABC.1",
+    "group_type": "ABC 3+0",
+    "n_nested": 3,
+    "nested_group_type": "None",
+    "count": 13
+   },
+   {
+    "group_description": "MCABC.1",
+    "group_type": "ABC 4+0",
+    "n_nested": 4,
+    "nested_group_type": "None",
+    "count": 11
+   },
+   {
+    "group_description": "MCABC.1 / XPIC.1",
+    "group_type": "ABC 4+0 / XPIC 2+0",
+    "n_nested": 4,
+    "nested_group_type": "XPIC.1",
+    "count": 11
+   },
+   {
+    "group_description": "MCABC.1 / XPIC.1",
+    "group_type": "ABC 2+0 / XPIC 2+0",
+    "n_nested": 1,
+    "nested_group_type": "XPIC.1",
+    "count": 8
+   },
+   {
+    "group_description": "RPG.1",
+    "group_type": "RPG 1+1",
+    "n_nested": 2,
+    "nested_group_type": "None",
+    "count": 8
+   },
+   {
+    "group_description": "XPIC.1",
+    "group_type": "XPIC 2+0",
+    "n_nested": 1,
+    "nested_group_type": "None",
+    "count": 6
+   },
+   {
+    "group_description": "MCABC.1 / XPIC.1",
+    "group_type": "ABC 1+0 / XPIC 2+0",
+    "n_nested": 1,
+    "nested_group_type": "XPIC.1",
+    "count": 6
+   },
+   {
+    "group_description": "MCABC.1",
+    "group_type": "ABC 5+0",
+    "n_nested": 5,
+    "nested_group_type": "None",
+    "count": 5
+   },
+   {
+    "group_description": "XPIC.1",
+    "group_type": "XPIC 2+0",
+    "n_nested": 2,
+    "nested_group_type": "None",
+    "count": 3
+   },
+   {
+    "group_description": "MCABC.1",
+    "group_type": "ABC 6+0",
+    "n_nested": 6,
+    "nested_group_type": "None",
+    "count": 3
+   },
+   {
+    "group_description": "MCABC.1 / XPIC.1",
+    "group_type": "ABC 3+0 / XPIC 2+0",
+    "n_nested": 3,
+    "nested_group_type": "None|XPIC.1",
+    "count": 3
+   },
+   {
+    "group_description": "EMCABC.1",
+    "group_type": "E-MC-ABC 2+0",
+    "n_nested": 1,
+    "nested_group_type": "None",
+    "count": 1
+   },
+   {
+    "group_description": "LAG.1 / XPIC.1",
+    "group_type": "RLAG 2+0 / XPIC 2+0",
+    "n_nested": 2,
+    "nested_group_type": "XPIC.1",
+    "count": 1
+   },
+   {
+    "group_description": "MCABC.1 / MIMO.1",
+    "group_type": "MIMO 2x2 / ABC 2+0",
+    "n_nested": 2,
+    "nested_group_type": "None",
+    "count": 1
+   },
+   {
+    "group_description": "LAG.1",
+    "group_type": "RLAG 3+0",
+    "n_nested": 2,
+    "nested_group_type": "None",
+    "count": 1
+   },
+   {
+    "group_description": "MCABC.1",
+    "group_type": "ABC 6+0",
+    "n_nested": 4,
+    "nested_group_type": "None",
+    "count": 1
+   },
+   {
+    "group_description": "MCABC.1",
+    "group_type": "ABC 3+0",
+    "n_nested": 2,
+    "nested_group_type": "None",
+    "count": 1
+   },
+   {
+    "group_description": "MCABC.1",
+    "group_type": "ABC 4+0",
+    "n_nested": 4,
+    "nested_group_type": "None|XPIC.1",
+    "count": 1
+   },
+   {
+    "group_description": "MCABC.1 / XPIC.1",
+    "group_type": "ABC 8+0 / XPIC 2+0",
+    "n_nested": 8,
+    "nested_group_type": "XPIC.1",
+    "count": 1
+   },
+   {
+    "group_description": "MCABC.1 / XPIC.1",
+    "group_type": "ABC 8+0 / XPIC 2+0",
+    "n_nested": 7,
+    "nested_group_type": "XPIC.1",
+    "count": 1
+   },
+   {
+    "group_description": "MCABC.1 / XPIC.1",
+    "group_type": "ABC 3+0 / XPIC 2+0",
+    "n_nested": 2,
+    "nested_group_type": "None|XPIC.1",
+    "count": 1
+   },
+   {
+    "group_description": "MCABC.1 / XPIC.1",
+    "group_type": "ABC 4+0 / XPIC 2+0",
+    "n_nested": 3,
+    "nested_group_type": "XPIC.1",
+    "count": 1
+   },
+   {
+    "group_description": "MCABC.1 / XPIC.1",
+    "group_type": "ABC 4+0 / XPIC 2+0",
+    "n_nested": 4,
+    "nested_group_type": "None|XPIC.1",
+    "count": 1
+   },
+   {
+    "group_description": "MCABC.1 / XPIC.1",
+    "group_type": "MC-ABC 2+0 / XPIC 2+0",
+    "n_nested": 2,
+    "nested_group_type": "XPIC.1",
+    "count": 1
+   }
+  ],
+  "config_modes": {
+   "ATPC_ENABLED": {
+    "Disabled": 2060,
+    "Enabled": 161,
+    "False": 112,
+    "True": 74
+   },
+   "MRMC_SCRIPT_PROFILE": {
+    "N/A": 1630,
+    "3": 372,
+    "4": 330,
+    "5": 89,
+    "0": 79,
+    "6": 57
+   },
+   "MRMC_SCRIPT_OPERATION_MODE": {
+    "Adaptive": 1370,
+    "Fixed": 1130,
+    "Regular": 155
+   },
+   "LINK_CONFIGURATION_STATUS_MISMATCH": {
+    "Normal": 676,
+    "Mismatch: Site A/Z vs Planned": 172,
+    "Mismatch: Site A vs Site Z": 5,
+    "Mismatch: Site A vs Site Z vs Planned": 1
+   },
+   "NMS_PRESENCE_DURING_IMPORT": {
+    "ACTIVE": 935,
+    "OBSOLETE": 7
+   },
+   "NMS_PRESENCE_AT_LAST_IMPORT": {
+    "ACTIVE": 935,
+    "OBSOLETE": 7
+   },
+   "NON_NMS_INFO__PLANNED_LINK_CONFIGURATION": {
+    "": 369,
+    "1+0": 252,
+    "2+0": 137,
+    "4+0": 18,
+    "3+0": 15,
+    "6+0": 3
+   }
+  },
+  "source": "anonymised statistics"
+ },
+ "alarm_derived": {
+  "sys_object_id": {
+   "IP20G": {
+    "mode": "1.3.6.1.4.1.2281.1.20.1.3.1",
+    "dist": {
+     "1.3.6.1.4.1.2281.1.20.1.3.1": 2050000
+    }
+   },
+   "IP20S": {
+    "mode": "1.3.6.1.4.1.2281.1.20.2.2.2",
+    "dist": {
+     "1.3.6.1.4.1.2281.1.20.2.2.2": 1620000
+    }
+   },
+   "IP20N": {
+    "mode": "1.3.6.1.4.1.2281.1.20.1.2",
+    "dist": {
+     "1.3.6.1.4.1.2281.1.20.1.2": 1230000,
+     "1.3.6.1.4.1.2281.1.20.1.1": 128000
+    }
+   },
+   "IP20C": {
+    "mode": "1.3.6.1.4.1.2281.1.20.2.2",
+    "dist": {
+     "1.3.6.1.4.1.2281.1.20.2.2": 1100000,
+     "1.3.6.1.4.1.2281.1.20.2.2.8": 3020
+    }
+   },
+   "IP10": {
+    "mode": "1.3.6.1.4.1.2281.1.7.2",
+    "dist": {
+     "1.3.6.1.4.1.2281.1.7.2": 14400,
+     "1.3.6.1.4.1.2281.1.7.3": 2480
+    }
+   },
+   "IP20A": {
+    "mode": "1.3.6.1.4.1.2281.1.20.1.2.2",
+    "dist": {
+     "1.3.6.1.4.1.2281.1.20.1.2.2": 6280
+    }
+   },
+   "IP50E": {
+    "mode": "1.3.6.1.4.1.2281.1.20.2.2.10",
+    "dist": {
+     "1.3.6.1.4.1.2281.1.20.2.2.10": 2340
+    }
+   },
+   "IP20GX": {
+    "mode": "1.3.6.1.4.1.2281.1.20.1.3.2",
+    "dist": {
+     "1.3.6.1.4.1.2281.1.20.1.3.2": 1350
+    }
+   }
+  },
+  "if_index": {
+   "IP20S": {
+    "ETY-1.1": "268443713",
+    "ETY-1.2": "268443714",
+    "Radio-2.1": "268451969"
+   },
+   "IP20G": {
+    "ETY-1.1": "268443713",
+    "ETY-1.2": "268443714",
+    "ETY-1.5": "268443717",
+    "ETY-1.6": "268443718",
+    "MC-ABC.1": "268562561",
+    "Radio-1.1": "268451905",
+    "Radio-1.1-XPIC.1": "268451905",
+    "Radio-1.2": "268451906",
+    "Radio-1.2-XPIC.1": "268451906",
+    "Radio-RPG.1(1.1-1.2)": "268562689"
+   },
+   "IP20C": {
+    "ETY-1.1": "268443713",
+    "ETY-1.2": "268443714",
+    "ETY-1.3": "268443715",
+    "MC-ABC.1": "268562561",
+    "Radio-2.1": "268451969",
+    "Radio-2.1-MIMO-2*2.1": "268451969",
+    "Radio-2.1-XPIC.1": "268451969",
+    "Radio-2.2": "268451970",
+    "Radio-2.2-MIMO-2*2.1": "268451970",
+    "Radio-2.2-XPIC.1": "268451970"
+   },
+   "IP20N": {
+    "ETY-1.1": "268443713",
+    "ETY-1.2": "268443714",
+    "ETY-12.1": "268444417",
+    "ETY-12.2": "268444418",
+    "ETY-12.3": "268444419",
+    "ETY-12.4": "268444420",
+    "ETY-2.1": "268443777",
+    "ETY-2.2": "268443778",
+    "ETY-2.3": "268443779",
+    "ETY-2.4": "268443780",
+    "LAG.1": "268562433",
+    "MC-ABC.1": "268562561",
+    "Radio-10.1": "268452481",
+    "Radio-10.1-XPIC.4": "268452481",
+    "Radio-3.1": "268452033",
+    "Radio-3.1-XPIC.1": "268452033",
+    "Radio-4.1": "268452097",
+    "Radio-4.1-XPIC.1": "268452097",
+    "Radio-5.1": "268452161",
+    "Radio-5.1-XPIC.1": "268452161",
+    "Radio-5.1-XPIC.2": "268452161",
+    "Radio-6.1": "268452225",
+    "Radio-6.1-XPIC.1": "268452225",
+    "Radio-6.1-XPIC.2": "268452225",
+    "Radio-7.1": "268452289",
+    "Radio-7.1-XPIC.1": "268452289",
+    "Radio-7.1-XPIC.2": "268452289",
+    "Radio-7.1-XPIC.3": "268452289",
+    "Radio-8.1": "268452353",
+    "Radio-8.1-XPIC.1": "268452353",
+    "Radio-8.1-XPIC.2": "268452353",
+    "Radio-8.1-XPIC.3": "268452353",
+    "Radio-9.1": "268452417",
+    "Radio-9.1-XPIC.4": "268452417",
+    "Radio-RPG.1(3.1-5.1)": "268562689",
+    "Radio-RPG.1(3.1-6.1)": "268562689"
+   },
+   "IP10": {
+    "Radio-1": "1",
+    "Radio-2": "2",
+    "Radio-3": "3"
+   },
+   "IP20GX": {
+    "ETY-1.1": "268443713",
+    "Radio-1.1": "268451905"
+   },
+   "IP50E": {
+    "ETY-1.7": "268443719",
+    "Radio-1.1": "268451905"
+   },
+   "IP20A": {
+    "ETY-1.1": "268443713",
+    "ETY-1.2": "268443714",
+    "ETY-12.1": "268444417",
+    "ETY-12.2": "268444418",
+    "ETY-12.4": "268444420",
+    "ETY-2.1": "268443777",
+    "ETY-2.2": "268443778",
+    "ETY-2.3": "268443779",
+    "LAG.1": "268562433",
+    "MC-ABC.1": "268562561",
+    "Radio-3.1": "268452033",
+    "Radio-3.1-XPIC.1": "268452033",
+    "Radio-4.1-XPIC.1": "268452097",
+    "Radio-7.1": "268452289",
+    "Radio-8.1": "268452353",
+    "Radio-9.1": "268452417"
+   }
+  },
+  "source": "anonymised statistics"
+ }
+}

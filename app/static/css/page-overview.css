@@ -1,0 +1,24 @@
+/* Overview (js/pages/overview.js).  Every rule stands below .pg-overview; colours come from tokens.css. */
+.pg-overview .ov-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 18px; position: relative }
+.pg-overview .ov-steps::before { content: ""; position: absolute; left: 17px; right: 18%; top: 17px; border-top: 1px dashed var(--accent-line) }
+.pg-overview .ov-steps li { min-width: 0; position: relative } .pg-overview .ov-steps li > * { display: grid; justify-items: start; gap: 4px; height: 100%; align-content: start; color: var(--ink); border-radius: var(--r-s) }
+.pg-overview .ov-steps .ic { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--accent-line); background: var(--panel); color: var(--accent); box-shadow: 0 0 0 6px var(--panel); margin-bottom: 4px; transition: background .12s, color .12s }
+.pg-overview .ov-steps b { font-family: var(--f-head); font-size: var(--t-m); white-space: pre-wrap } .pg-overview .ov-steps a:hover { text-decoration: none } .pg-overview .ov-steps a:hover b { color: var(--accent) } .pg-overview .ov-steps a:hover .ic { background: var(--accent); color: var(--accent-ink) }
+.pg-overview .ov-steps div > .ic { color: var(--ink-3); border-color: var(--line-2) }
+.pg-overview .ov-two { grid-template-columns: minmax(230px, 1fr) minmax(0, 4fr) } .pg-overview .ov-last { align-self: start }
+.pg-overview .ov-pic canvas { display: block; width: 100%; height: 150px } .pg-overview .ov-pic p { padding: 12px; margin: 0 } .pg-overview .ov-about { padding: 12px }
+.pg-overview .ov-list .tw { max-height: max(300px, calc(100vh - 300px)) } .pg-overview .ov-list input[type=search] { width: 170px; min-height: 26px }
+.pg-overview .ov-list td { vertical-align: middle } .pg-overview .ov-list td, .pg-overview .ov-list th { padding-left: 8px; padding-right: 8px } .pg-overview .ov-name { min-width: 110px } .pg-overview .ov-cases { min-width: 120px } .pg-overview .ov-cases .progress { margin-top: 3px }
+.pg-overview .ov-share { display: inline-grid; justify-items: end; line-height: 1.25 } .pg-overview .ov-list .chips { flex-wrap: nowrap } .pg-overview .chip { white-space: nowrap }
+.pg-overview .ov-run { grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)) }
+.pg-overview .ov-foot { margin-top: calc(-1 * var(--g-1)); min-height: 0 } .pg-overview .ov-foot:empty { display: none }
+.pg-overview .ov-map { position: relative; height: max(340px, calc(100vh - 620px)) } .pg-overview .ov-facts { padding: 6px 12px; border-top: 1px solid var(--line); min-height: 42px }
+@media (max-width: 1440px) { .pg-overview .ov-list tr > :nth-child(3) { display: none } .pg-overview .ov-list .chips { flex-wrap: wrap } }
+@media (max-width: 1200px) {
+  .pg-overview .ov-two { grid-template-columns: minmax(0, 1fr) } .pg-overview .ov-last > .body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center }
+}
+@media (max-width: 800px) {
+  .pg-overview .ov-guide > header > .dim { display: none } .pg-overview .ov-steps { grid-template-columns: minmax(0, 1fr); gap: 12px } .pg-overview .ov-steps::before { display: none }
+  .pg-overview .ov-steps li > * { grid-template-columns: 34px minmax(0, 1fr); gap: 2px 12px } .pg-overview .ov-steps .ic { grid-row: 1 / 4; margin: 0 }
+  .pg-overview .ov-list tr > :nth-child(8) { display: none } .pg-overview .ov-cases { min-width: 92px }
+}

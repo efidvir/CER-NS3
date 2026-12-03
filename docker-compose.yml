@@ -1,0 +1,24 @@
+# docker compose up -d   ->  http://localhost:8090
+# Every ${NAME:-default} is a setting: copy .env.example to .env and change it there (README section 9).
+name: ${MWU_NAME:-cer-ns3}
+services:
+  simulator:
+    image: ${MWU_IMAGE:-cer-ns3:v8}
+    build:
+      context: .
+      args:
+        BASE_IMAGE: ${BASE_IMAGE:-ubuntu:24.04}
+        JOBS: ${MWU_BUILD_JOBS:-}
+    init: true
+    ports:
+      - "${MWU_BIND:-127.0.0.1}:${MWU_PORT:-8090}:8080"    # 127.0.0.1: this machine only; there is no login
+    environment:
+      MWU_ALLOWED_HOSTS: ${MWU_ALLOWED_HOSTS:-}     # further host names the server answers to: pc1,pc2
+    cpus: ${MWU_CPUS:-0}                            # 0: all processors
+    mem_limit: ${MWU_MEMORY:-0}                     # 0: no limit
+    volumes:
+      - ${MWU_DATA:-simdata}:/data                  # all experiments; kept when the container is replaced
+      - ${MWU_TOPOLOGIES:-./topologies}:/topologies:ro   # optional extra sets: one folder per set, each with an index.csv
+    restart: unless-stopped
+volumes:
+  simdata:

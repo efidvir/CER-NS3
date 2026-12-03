@@ -1,0 +1,67 @@
+Wording of the report tools in the image (DESIGN.md section 5).
+
+The reports wrote "6-h window", "12:00-18:00" and "14:00-14:15" for every experiment, also when its analysis window has another
+length or place.  The numbers stay as they are.  The Dockerfile applies this file to the copied code (build argument
+REPORT_PATCH); the files in the repository and in context/ stay as they are.
+
+--- a/unified_sim/report/common.py
++++ b/unified_sim/report/common.py
+@@ -26,11 +26,10 @@
+ SETS = ("real_anon", "generator_orig", "generator_real")
+ 
+ # Evaluation protocols (runner/run_case.py PROTOCOLS).  "window": every alarm of
+-# the 6-h analysis window (blind).  "onset": only the alarms of the 15 min after the injected
+-# fault start, KPIs of the window; it uses the known fault time, so it is an UPPER-BOUND
+-# protocol.
++# the analysis window (blind).  "onset": only the alarms of the 15 min after the injected
++# fault start, KPIs of the window; it uses the known fault time, which nobody has in the field.
+ PROTOCOLS = ("window", "onset")
+-PROTO_LABEL = {"window": "6-h window", "onset": "15-min onset (upper bound)"}
++PROTO_LABEL = {"window": "analysis window", "onset": "15-min onset (known start)"}
+ PROTO_SHORT = {"window": "win", "onset": "onset"}
+ # A "series" is one arm under one protocol, key "<arm>|<protocol>"; reports show the two
+ # protocols of an arm side by side.
+--- a/unified_sim/report/make_dashboard.py
++++ b/unified_sim/report/make_dashboard.py
+@@ -142,9 +142,9 @@
+ <div class="note" style="margin-top:8px">Scoring: rank = best 1-based rank of any true root site (truth roots mapped to translator sites); a non-answer
+ (degenerate / crashed / timeout / missing) or an unranked root counts as universe + 1. BASE and N-6 have no root and are not scored.
+ Top-k = share of scored cases with rank &le; k. Median rank includes misses.<br>
+-Protocols (each algorithm appears twice when the batch has both): <b>win</b> = all alarms of the 6-h window (blind);
++Protocols (each algorithm appears twice when the batch has both): <b>win</b> = all alarms of the analysis window (blind);
+ <b>onset</b> = only the alarms of the 15 min after the injected fault start, KPIs of the window.
+-The onset protocol uses the known fault time, so it is an upper bound.
++The onset protocol uses the known start of the fault, which nobody has in the field.
+ Group <b>silent (KPI-only)</b> = faults that raise no alarm (P-3/4/5/9/10/11, N-2, and P-15 when it raised none).</div></div>
+ <div class="tiles" id="tiles"></div>
+ <div class="card">
+--- a/unified_sim/report/make_summary_doc.py
++++ b/unified_sim/report/make_summary_doc.py
+@@ -183,10 +183,10 @@
+                  bold_prefix="Answer rate.")
+     if has_onset:
+         mo = overall.get(M_O, {})
+-        D.bullet(doc, f" every case is scored twice from the same simulation: on the whole 6-h window (blind) and on the "
++        D.bullet(doc, f" every case is scored twice from the same simulation: on the whole analysis window (blind) and on the "
+                       f"15 min after the injected fault start. "
+                       f"Magneton top-1 {pct(m.get('top1'))} (window) vs {pct(mo.get('top1'))} (onset). The onset protocol is told when the fault started, "
+-                      "so it is an upper bound for a deployed system; the window protocol is the blind one.",
++                      "which nobody knows in the field; the window protocol is the blind one.",
+                  bold_prefix="Two protocols:")
+     gtab = by(sc, "group", list(C.GROUPS))
+     if gtab:
+@@ -277,11 +277,10 @@
+         D.bullet(doc, " " + t)
+     doc.add_heading("3.2 Evaluation protocols", level=2)
+     D.para(doc, "Each case is evaluated under two protocols from one simulation (runner/run_case.py): "
+-                "'window' gives the algorithms every alarm of the 6-hour analysis window (12:00-18:00) and the KPIs; "
++                "'window' gives the algorithms every alarm of the analysis window (section 2.3) and the KPIs; "
+                 "'onset' gives them only the alarms raised in the 15 minutes after the injected fault start "
+-                "(14:00-14:15; BASE and N-6 use the same slot), with the topology and KPIs of the full window. 'onset' "
+-                "uses the known fault time, so it is an UPPER-BOUND "
+-                "protocol: a deployed system would have to find the onset itself. Tables show both protocols side by side "
++                "(BASE and N-6 use the same slot), with the topology and KPIs of the full window. 'onset' "
++                "uses the known fault time: a deployed system would have to find the onset itself. Tables show both protocols side by side "
+                 "('win' / 'onset').", size=9)
+     doc.add_heading("3.3 Scoring definition", level=2)
+     for t in ["Label: the truth.json faults whose id is not BG; true root nodes = root_ne_ids plus both endpoints of every "
