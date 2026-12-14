@@ -181,6 +181,27 @@ The volume is called `<MWU_NAME>_simdata`, the image as `MWU_IMAGE` says.
 opens it: restore, delete one for good, or empty it. It takes disk space until you empty it. A name that is in use again blocks
 the way back: move that experiment to the trash first.
 
+**Results of the v8 corpus.** The release [results-v8](https://github.com/efidvir/CER-NS3/releases/tag/results-v8) holds the
+10,865 cases of the three network sets of this repository, run with this code: the runner's scenarios on every network that has a
+place for them, 24 hours, background on, with the seeds and fault places of the v8 corpus. Each set comes as one experiment that you load into the volume; it then stands
+on the Overview like your own, with scores, maps, alarms, measurements, a second Magneton run, dataset and reports.
+
+| Pack | Cases | Full | Lite |
+|---|---|---|---|
+| `v8_generator_real` | 1,320 (253 of them high fidelity) | 3.3 GB, 2 parts | 0.25 GB |
+| `v8_generator_orig_rf` | 4,955 | 6.4 GB, 4 parts | 0.56 GB |
+| `v8_generator_orig` | 4,590 | 6.3 GB, 4 parts | 0.62 GB |
+
+The full packs hold Magneton's input of every case, and the Insight exports of a sample. *Lite* leaves out both. Scores, rank tables, faults, alarms, measurements and maps work;
+Magneton's answer on the map of one case and a new Magneton run need the full pack. Unpacked, a full pack takes
+little more space than its files. Load a pack with the container running, in the folder with its files (`SHA256SUMS` checks them first):
+
+```powershell
+docker run --rm -u 0 -v cer-ns3_simdata:/data -v "${PWD}:/in:ro" cer-ns3:v8 sh -c "cd /in && sha256sum -c --ignore-missing SHA256SUMS && cat cer-ns3-results-v8_generator_real-lite.tgz* | tar xzf - -C /data && chown -R 1000 /data/experiments"
+```
+Use the name of the pack you downloaded; `...tgz*` joins the parts of a full pack. Loading `v8_generator_real`
+took a minute and a half on a PC. Remove a loaded set like any experiment (trash).
+
 ## 5. Your own networks
 
 The image holds the sets `generator_orig` and `generator_orig_rf` (197 networks each) and `generator_real` (40 networks).
@@ -406,6 +427,7 @@ the browser loads its tiles after you choose that layer; the map starts with the
 | calibrations `calib_net_a.json` to `calib_net_e.json` | anonymised statistics of real microwave networks (rates, shares, quantiles). Names are replaced; addresses, positions, dates and records are not in the files. The number of links of a network can be estimated from the shares. Radio frequencies are rounded to 100 MHz; Networks C, D and E have the frequency plan of Network A. The hours of the daily profiles of Network E are shifted |
 | `alarm_catalog.json`, `device_conventions.json`, `device_alarm_names.json`, `real_profile_nmdb.json`, `ems_delay.json`, `clear_mask.json` | texts and formats of the Insight export and statistics about them. Counts are distorted at random or rounded: only their order has a meaning |
 | the simulated Insight exports | made by the simulator: names `S0001` (`generator_real`) or the settlement names of the network (`generator_orig`, `generator_orig_rf`), addresses 10.x, dates of January 2030 |
+| result packs of the release results-v8 | made by this code on the three network sets above, with the calibration Network A |
 
 | Part | Licence and duty |
 |---|---|
