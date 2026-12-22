@@ -7,7 +7,7 @@
 Stages (seconds of each go to ``status.json``):
 
   sim         mw-unified (low|high) -> canonical bundle in <tmp>/bundle
-  writer      writer/insight_writer.py -> Insight files in <tmp>/insight/MWU   (+ ne_map.csv)
+  writer      writer/insight_writer.py -> Insight files in <tmp>/insight/MWU   (+ ne_map.csv, wired_links.csv)
   validate    writer/validate_insight.py check on the Insight files against real_profile_nmdb.json:
               any FAIL fails the case (exit 1); WARN lines are logged in status.json["validate"].
               ``--validate warn`` (or env MWU_VALIDATE=warn) only logs the FAILs, ``off`` skips the stage
@@ -18,7 +18,7 @@ Stages (seconds of each go to ``status.json``):
   archive     gzip tar of the Insight files, only when cases.csv keep_insight=1
 
 Kept in ``<work>/cases/<case_id>/``: ``manifest.json`` (simulator), ``truth.json``,
-``ne_map.csv``, ``nodes.csv``, ``links.csv``, ``reach.csv``, ``events.csv.gz`` (for
+``ne_map.csv``, ``wired_links.csv``, ``site_map.csv``, ``nodes.csv``, ``links.csv``, ``reach.csv``, ``events.csv.gz`` (for
 ``gates.py regression``), ``provenance.json``, ``validate.json``, ``algorithm_input.json``,
 ``results/<arm>.json``, ``status.json``, logs, and ``insight.tgz`` for sampled cases.  The bundle
 and the Insight files are deleted (``--keep-bundle`` keeps the bundle as ``<case>/bundle``).
@@ -219,6 +219,30 @@ def validation_summary(log: Path, rc: int, keep: int = 30) -> dict:
     return out
 
 
+def write_site_map(case_dir: Path) -> int:
+    """site_map.csv: simulator node id (truth.json) -> site id of algorithm_input.json (COMPS id).
+
+    The translator numbers the sites 1..N in the order of their names, and truth.json uses the
+    simulator's node ids; both are joined through the NE IPs (ne_map.csv, COMPS[].ne_ips), as
+    score.py does.  A node without an NE in the input (none since the WIRED fix) gets an empty
+    site_id.  Returns the number of rows."""
+    ai = json.loads((case_dir / "algorithm_input.json").read_text())
+    site_of_ip = {ip: c for c in ai.get("COMPS") or [] for ip in c.get("ne_ips") or []}
+    nodes = {}
+    with open(case_dir / "ne_map.csv", newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            nodes.setdefault(int(r["node_id"]), [r["node_name"], set()])[1].add(r["ne_ip"])
+    with open(case_dir / "site_map.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["node_id", "node_name", "site_id", "site_name"])
+        for nid in sorted(nodes):
+            name, ips = nodes[nid]
+            cs = sorted({site_of_ip[ip]["id"] for ip in ips if ip in site_of_ip})
+            c = next((x for x in ai["COMPS"] if cs and x["id"] == cs[0]), None)
+            w.writerow([nid, name, ";".join(str(x) for x in cs), c["name"] if c else ""])
+    return len(nodes)
+
+
 def run_algorithms(case_dir: Path, case_id: str, arms=ARMS_CASE, protocol: str = "window") -> dict:
     """Run the per-case arms in-process on one protocol's input; returns {arm: {status, ...}}."""
     sub, res_name = PROTOCOLS[protocol]
@@ -358,6 +382,8 @@ def main() -> int:
             return fail("writer", f"rc={rc}\n" + tail(case_dir / "writer.log"))
         st["sizes_bytes"]["insight"] = du_bytes(insight)
         shutil.copy2(insight / "ne_map.csv", case_dir / "ne_map.csv")
+        if (insight / "wired_links.csv").is_file():   # WIRED fix: the wired / leased links (sidecar)
+            shutil.copy2(insight / "wired_links.csv", case_dir / "wired_links.csv")
         save()
 
         # ---------------------------------------------------------------- validator (10.4)
@@ -419,9 +445,10 @@ def main() -> int:
         if rc != 0 or not (case_dir / "algorithm_input.json").is_file():
             return fail("translator", f"rc={rc}\n" + tail(case_dir / "translator.log"))
         st["sizes_bytes"]["algorithm_input"] = du_bytes(case_dir / "algorithm_input.json")
+        st["site_map_rows"] = write_site_map(case_dir)
         try:
             w = json.loads((case_dir / "algorithm_input.json").read_text())["WINDOW"]
-            st["window"] = {k: w.get(k) for k in ("nodes", "nes", "links_radio", "symptoms",
+            st["window"] = {k: w.get(k) for k in ("nodes", "nes", "links_radio", "links_wired", "symptoms",
                                                   "symptoms_skipped_offtopology", "pm_records",
                                                   "kpi_nodes", "cores")}
             wo = json.loads((case_dir / "onset" / "algorithm_input.json").read_text())["WINDOW"]

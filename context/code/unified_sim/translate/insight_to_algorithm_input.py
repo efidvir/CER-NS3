@@ -4,7 +4,8 @@
 Component C of the unified simulator.  Reads ONLY
 Insight exports -- ``cm_link__<src>.jsonl``, ``cm_linkstatus_<yyyy>_w<ww>__<src>.jsonl``,
 ``cm_alarm_<yyyy>_w<ww>__<src>.jsonl`` -- plus an optional coordinates /
-topology file, and writes one analysis window (default 12 h baseline + 6 h
+topology file and the optional sidecar ``wired_links.csv`` (wired / leased links, which cm_link
+does not carry; read when present, ``--wired-links``), and writes one analysis window (default 12 h baseline + 6 h
 analysis) in the algorithm-input contract of the simulator pipeline, which
 ``magneton_runner/adapters/magneton.py`` (the Magneton arms) reads.  The same
 code runs on real Insight data and on the
@@ -321,6 +322,23 @@ def load_links(insight_dir: Path, sources: list[str], keep_obsolete: bool = Fals
                     if not (math.isnan(lat) or math.isnan(lon)) and (lat, lon) != (0.0, 0.0):
                         ne['lat'], ne['lon'] = lat, lon
     return links, nes, notes
+
+
+def load_wired_links(path: Path | None) -> list[dict]:
+    """Optional sidecar ``wired_links.csv`` -> wired / leased links (WIRED fix).
+
+    The NMS link inventory (cm_link) carries radio links only, as the real export does, so the wired
+    and leased links of a network, and every site whose links are all wired, are not in the Insight
+    files.  insight_writer.py writes them to this sidecar (one row per link: link_id, type, both end
+    NEs with ip, name, coordinates and device type, capacity_mbps); on real data the same file can come
+    from the operator's planning inventory.  Absent file -> [] (the input is unchanged).
+    """
+    if path is None or not Path(path).is_file():
+        return []
+    import csv
+    with open(path, encoding='utf-8', newline='') as fh:
+        rows = [r for r in csv.DictReader(fh) if (r.get('a_ne_ip') or '').strip() and (r.get('z_ne_ip') or '').strip()]
+    return rows
 
 
 def load_topology_file(path: Path | None) -> dict:
@@ -919,7 +937,7 @@ def build_vpns(node_ids: list[int], sd_links: list[dict], nodes: dict,
     return vpns, cores
 
 
-def add_service_paths(vpns: dict, insight_dir, nodes: dict, t0, t1) -> int:
+def add_service_paths(vpns: dict, insight_dir, nodes: dict, t0, t1, wired: list[dict] | None = None) -> int:
     """Add the simulator's leaf-to-leaf VPNs to SD.vpns.
 
     Reads the sidecars service_vpns.csv / service_vpn_paths.csv that insight_writer.py copies from a
@@ -940,6 +958,9 @@ def add_service_paths(vpns: dict, insight_dir, nodes: dict, t0, t1) -> int:
     with open(mf, encoding='utf-8') as fh:
         for r in csv.DictReader(fh):
             end_ip[(r['link_id'], int(r['node_id']))] = r['ne_ip']
+    for w in wired or []:   # WIRED: a hop over a wired / leased link maps to the NE that carries it
+        for side in ('a', 'z'):
+            end_ip.setdefault((w['link_id'], int(w[f'{side}_node'])), w[f'{side}_ne_ip'])
     def chain(sites):
         devs = []
         for a, b in zip(sites, sites[1:]):
@@ -1043,6 +1064,21 @@ def build_window(args) -> dict:
     links, nes, link_notes = load_links(insight_dir, sources, args.keep_obsolete)
     if not links:
         raise SystemExit(f'no cm_link__<src>.jsonl links found in {insight_dir} for {sources}')
+    wired_path = None
+    if getattr(args, 'wired_links', 'auto') not in (None, '', 'none'):
+        wired_path = (insight_dir / 'wired_links.csv' if args.wired_links == 'auto' else Path(args.wired_links))
+    wired = load_wired_links(wired_path)
+    n_wired_nes = 0
+    for w in wired:   # WIRED: an end NE that no radio link carries (a site with wired links only)
+        for side in ('a', 'z'):
+            ip = w[f'{side}_ne_ip'].strip()
+            if ip not in nes:
+                nes[ip] = {'ip': ip, 'name': (w.get(f'{side}_ne_name') or '').strip() or ip,
+                           'device_type': (w.get(f'{side}_device_type') or '').strip() or None,
+                           'lat': _num(w.get(f'{side}_lat')) if (w.get(f'{side}_lat') or '').strip() else None,
+                           'lon': _num(w.get(f'{side}_lon')) if (w.get(f'{side}_lon') or '').strip() else None,
+                           'n_links': 0}
+                n_wired_nes += 1
     topo = load_topology_file(Path(args.topology) if args.topology else None)
     for ip, ne in nes.items():   # coordinates file overrides cm_link geolocation
         e = topo['by_ip'].get(ip) or topo['by_name'].get(ne['name'] or '')
@@ -1097,6 +1133,18 @@ def build_window(args) -> dict:
                                  'type': 'LAN', 'datarate_kbps': 1_000_000,
                                  'ports': [new_port(nids[0]), new_port(other)]})
                 n_lan += 1
+
+    n_wired = 0
+    for w in wired:   # WIRED: after the radio and LAN links, so their ids are those of a radio-only input
+        a, b = node_of_ip[w['a_ne_ip'].strip()], node_of_ip[w['z_ne_ip'].strip()]
+        if a == b:
+            continue
+        cap = _num(w.get('capacity_mbps')) if (w.get('capacity_mbps') or '').strip() else float('nan')
+        kind = (w.get('type') or 'wired').strip().upper()
+        sd_links.append({'id': len(sd_links), 'name': f"{nodes[a]['name']}<->{nodes[b]['name']}",
+                         'type': kind, 'datarate_kbps': 0 if math.isnan(cap) else int(round(cap * 1000)),
+                         'ports': [new_port(a), new_port(b)], 'wired_link_id': w['link_id']})
+        n_wired += 1
 
     # --- alarms -------------------------------------------------------------
     al_rows, alarm_files = load_alarms(insight_dir, sources, t_lo, t1, typer,
@@ -1221,7 +1269,7 @@ def build_window(args) -> dict:
 
     core_spec = [c.strip() for c in (args.core or '').split(',') if c.strip()]
     vpns, cores = build_vpns(sorted(nodes), sd_links, nodes, core_spec)
-    n_svc = add_service_paths(vpns, insight_dir, nodes, t0, t1)
+    n_svc = add_service_paths(vpns, insight_dir, nodes, t0, t1, wired)
 
     operator = insight_dir.name
     result = {
@@ -1230,7 +1278,8 @@ def build_window(args) -> dict:
             'start_utc': str(t0), 'end_utc': str(t1), 'baseline_start_utc': str(t_lo),
             'node_mode': args.node, 'site_key': site_mode,
             'nes': len(nes), 'nodes': len(nodes), 'sites': len(set(site_of.values())),
-            'links_radio': len(link_sd), 'links_lan': n_lan,
+            'links_radio': len(link_sd), 'links_lan': n_lan, 'links_wired': n_wired,
+            'nes_wired_only': n_wired_nes,
             'cores': [nodes[c]['name'] for c in cores],
             'symptoms': len(symptoms), 'symptoms_skipped_offtopology': skipped,
             'symptoms_dropped_by_type': dropped,
@@ -1241,6 +1290,7 @@ def build_window(args) -> dict:
             'kpi_nodes': len(device_kpis), 'kpi_windows': nb + nr,
             'cm_link_notes': dict(link_notes),
             'files': {'alarm': alarm_files, 'linkstatus': pm_files,
+                      'wired_links': str(wired_path.name) if wired else None,
                       'link': [f'cm_link__{s}.jsonl' for s in sources
                                if (insight_dir / f'cm_link__{s}.jsonl').is_file()]},
             'translator': 'unified_sim/translate/insight_to_algorithm_input.py',
@@ -1321,6 +1371,9 @@ def build_parser() -> argparse.ArgumentParser:
                    help='NEs within this distance are one site (for --site-key coords)')
     p.add_argument('--no-site-links', action='store_true',
                    help='in --node ne mode, do not add intra-site LAN links between NEs of one site')
+    p.add_argument('--wired-links', default='auto',
+                   help="wired / leased links sidecar (WIRED fix): 'auto' = <insight-dir>/wired_links.csv when present, "
+                        "a path, or 'none' for the radio-only graph of cm_link")
     p.add_argument('--topology', help='optional coordinates/topology file (topology.json, JSON map, or CSV)')
     p.add_argument('--core', help='comma list of core gateways (NE ip, NE/site name or node id); '
                                   'default: from --topology, else highest degree per component')

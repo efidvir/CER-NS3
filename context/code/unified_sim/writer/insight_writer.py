@@ -9,6 +9,8 @@ Writes into <insight_dir>:
     cm_link__nm-db.jsonl                       one record per radio link (snapshot)
     cm_linkstatus_<yyyy>_w<ww>__nm-db.jsonl    15-min PM bins, filed by PM_TIMESTAMP_NE week
     cm_alarm_<yyyy>_w<ww>__nm-db.jsonl         one row per alarm occurrence, filed by RAISED_TIME_EMS week
+plus the sidecars (not Insight files) ne_map.csv (Insight NE -> simulator node) and wired_links.csv
+(the wired / leased links, which cm_link does not carry; WIRED fix).
 
 Rules:
   * every identity (NE name, IP, coordinates) comes from nodes.csv; every radio parameter from
@@ -30,7 +32,9 @@ carries the key "realism" (the simulator writes it only without --legacy=1) the 
   * writes the sidecar writer_meta.json (style, realism key, alias table): the marker that makes
     validate_insight.py's per-operator vocabulary check (B5) a FAIL-level check for this output;
   * does not write the events of a site without a radio link end (only leased / wired links): cm_link lists
-    radio links only, so no NE of cm_link belongs to that site (writer_meta.json).
+    radio links only, so no NE of cm_link belongs to that site (writer_meta.json).  Such a site's NE is
+    named "<site>-1" like the NEs of every other site and is listed, with every wired link, in
+    wired_links.csv (WIRED fix), from which the translator restores the simulated graph.
 NE-scope events with a radio link_id go to that link end's NE only, with an NE-level interface (B3), and
 CLEARED rows with cleared == raised stay CLEARED with CLEARED_TIME_NE = RAISED_TIME_NE (B4): both were
 already the behaviour of the code below and are kept for every bundle.  Bundles without "realism"
@@ -701,6 +705,14 @@ class Writer:
             ends = [(L, "A" if L.a == nid else "Z") for L in radio if nid in (L.a, L.b)]
             if self.args.ne_mode == "per-node" or not ends:
                 site.link, site.side = "", ""
+                if not ends and self.args.ne_mode != "per-node" and self.realism is not None:
+                    # WIRED: a site with wired / leased links only gets the NE name pattern of every
+                    # other site ("<site>-1"), so the translator keys it to its site; it is in no
+                    # Insight file (cm_link is radio only), only in ne_map.csv and wired_links.csv
+                    ne = Node(dict(site.row, id=f"{nid}#1", name=f"{site.name}-1"), self.conv)
+                    ne.site, ne.link, ne.side = nid, "", ""
+                    self.nes_of_site[nid].append(ne)
+                    continue
                 self.nes_of_site[nid].append(site)
                 for L, _ in ends:
                     self.ne_of_end[(L.id, nid)] = site
@@ -1493,6 +1505,7 @@ class Writer:
             for nid, nes in self.nes_of_site.items():
                 for ne in nes:
                     w.writerow([ne.ip, ne.name, nid, self.nodes[nid].name, ne.link, ne.side, ne.dt])
+        self.write_wired_links()
         radio = [L for L in self.links if L.type == "radio"]
         with open(os.path.join(self.args.out, f"cm_link__{SRC}.jsonl"), "w", encoding="utf-8", newline="\n") as fh:
             for L in radio:
@@ -1521,6 +1534,32 @@ class Writer:
         self.stats["files"] = len(files) + 1
         if self.realism is not None and (self.clear_mask is not None or self.split47 is not None):
             self.write_meta(meta)
+
+    def write_wired_links(self):
+        """Sidecar wired_links.csv (not an Insight file): the wired / leased links of the topology.
+
+        cm_link lists radio links only, as the real NMS export does, so without this file the
+        algorithm input has no wired link and no site whose links are all wired (WIRED fix).
+        One row per non-radio link; each end is the site's first NE (the NE that carries the
+        site's Ethernet ports, as for eth-scope alarms), named and addressed as in ne_map.csv.
+        The translator adds these links (and their end NEs) when the file is present.  Written always,
+        with the header only when the topology has no wired link."""
+        cols = ["link_id", "type", "a_node", "z_node", "a_ne_ip", "z_ne_ip", "a_ne_name", "z_ne_name",
+                "a_lat", "a_lon", "z_lat", "z_lon", "a_device_type", "z_device_type", "capacity_mbps",
+                "distance_km"]
+        with open(os.path.join(self.args.out, self.args.wired_links), "w", encoding="utf-8", newline="") as fh:
+            w = csv.writer(fh, lineterminator=chr(10))
+            w.writerow(cols)
+            for L in self.links:
+                if L.type == "radio":
+                    continue
+                A, Z = self.nes_of_site[L.a][0], self.nes_of_site[L.b][0]
+                w.writerow([L.id, L.type, L.a, L.b, A.ip, Z.ip, A.name, Z.name,
+                            "" if A.lat is None else A.lat, "" if A.lon is None else A.lon,
+                            "" if Z.lat is None else Z.lat, "" if Z.lon is None else Z.lon,
+                            A.display, Z.display, "" if L.capacity is None else f"{L.capacity:.3f}",
+                            "" if L.distance_km is None else L.distance_km])
+                self.stats["wired_links"] += 1
 
     def write_meta(self, meta):
         # realism v1 marker (sidecar, not an Insight file; only for bundles with manifest["realism"]):
@@ -1569,6 +1608,8 @@ def main():
     ap.add_argument("--site-alarms", choices=("all", "first"), default="all",
                     help="NE-level events of a node with several NEs: raised on all its NEs or on the first")
     ap.add_argument("--ne-map", default="ne_map.csv", help="sidecar file name for the NE -> node map")
+    ap.add_argument("--wired-links", default="wired_links.csv",
+                    help="sidecar file name for the wired / leased links (cm_link carries radio links only)")
     ap.add_argument("--no-lost-contact-from-reach", action="store_true",
                     help="do not synthesise LOST CONTACT rows from reach.csv")
     args = ap.parse_args()

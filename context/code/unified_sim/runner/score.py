@@ -10,7 +10,7 @@ Label (per case):
   * node ids -> Insight NE IPs through ``ne_map.csv`` (writer sidecar) -> translator sites
     through ``COMPS[].ne_ips`` of ``algorithm_input.json``.  The label is that set of site ids.
   * A case with no root (``BASE``, ``N-6``) is not scored.  A root node that has no NE in the
-    Insight inventory (e.g. a site whose only links are leased lines, which cm_link does not
+    Insight inventory (before the WIRED fix: a site whose only links are leased lines, which cm_link does not
     carry) cannot be named by any algorithm; it is listed in ``label_unmapped`` and counts as a
     miss when no other root maps.
 
